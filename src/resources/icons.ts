@@ -20,9 +20,14 @@ import {
   PiGridFourDuotone,
   PiBookBookmarkDuotone,
   PiImageDuotone,
+  PiBrainDuotone,
+  PiChartLineUpDuotone,
+  PiChatsCircleDuotone,
+  PiDatabaseDuotone,
+  PiTreeStructureDuotone,
 } from "react-icons/pi";
 
-import { SiJavascript, SiNextdotjs, SiFigma, SiSupabase } from "react-icons/si";
+import { SiJavascript, SiNextdotjs, SiFigma, SiSupabase, SiPython } from "react-icons/si";
 
 import {
   FaDiscord,
@@ -37,6 +42,7 @@ import {
   FaWhatsapp,
   FaReddit,
   FaTelegram,
+  FaGitAlt,
 } from "react-icons/fa6";
 
 export const iconLibrary = {
@@ -72,6 +78,13 @@ export const iconLibrary = {
   reddit: FaReddit,
   telegram: FaTelegram,
   instagram: FaInstagram,
+  python: SiPython,
+  git: FaGitAlt,
+  brain: PiBrainDuotone,
+  chart: PiChartLineUpDuotone,
+  chat: PiChatsCircleDuotone,
+  database: PiDatabaseDuotone,
+  api: PiTreeStructureDuotone,
 } satisfies Record<string, IconType>;
 
 export type IconLibrary = typeof iconLibrary;
