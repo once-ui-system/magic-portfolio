@@ -98,7 +98,7 @@ export default function About() {
             <Avatar src={person.avatar} size="xl" aria-label={person.name} />
             <Row gap="8" vertical="center">
               <Icon onBackground="accent-weak" name="globe" />
-              {person.location}
+              {person.locationLabel ?? person.location}
             </Row>
             {person.languages && person.languages.length > 0 && (
               <Row wrap gap="8">

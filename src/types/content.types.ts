@@ -25,6 +25,8 @@ export type Person = {
   email: string;
   /** IANA time zone location */
   location: IANATimeZone;
+  /** Human-readable location (e.g. "Plymouth, Minnesota"), shown instead of the time zone */
+  locationLabel?: string;
   /** Languages spoken */
   languages?: string[];
   /**
