@@ -6,8 +6,7 @@ const person: Person = {
   lastName: "Akonwie",
   name: `Blaise Akonwie`,
   role: "Machine Learning Engineer",
-  // Placeholder monogram: replace with a photo (square, at least 512px) when available
-  avatar: "/images/avatar-blaise.png",
+  avatar: "/images/blaise-avatar.jpg",
   email: "blaise.akonwie@gmail.com",
   location: "America/Chicago", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
   locationLabel: "Plymouth, Minnesota", // optional: shown instead of the time zone name
