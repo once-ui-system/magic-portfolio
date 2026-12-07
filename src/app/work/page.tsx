@@ -1,5 +1,8 @@
 import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { notFound } from "next/navigation";
+import { isRouteEnabled } from "@/utils/routes";
 import { baseURL, about, person, work } from "@/resources";
+import { canonicalAlternates } from "@/utils/seo";
 import { Projects } from "@/components/work/Projects";
 
 export async function generateMetadata() {
@@ -9,12 +12,15 @@ export async function generateMetadata() {
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,
     path: work.path,
+    alternates: canonicalAlternates(work.path),
   });
   // Meta.generate writes a canonical only alongside language alternates.
   return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
 export default function Work() {
+  if (!isRouteEnabled("/work")) notFound();
+
   return (
     <Column maxWidth="m" paddingTop="24">
       <Schema
@@ -30,7 +36,7 @@ export default function Work() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
+      <Heading marginBottom="l" textVariant="heading-strong-xl" align="center">
         {work.title}
       </Heading>
       <Projects />
