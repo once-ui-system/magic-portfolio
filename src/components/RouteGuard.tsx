@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { routes, protectedRoutes } from "@/resources";
-import { Flex, Spinner, Button, Heading, Column, PasswordInput } from "@once-ui-system/core";
+import { Flex, Spinner, Button, Heading, Column, Input } from "@once-ui-system/core";
 import NotFound from "@/app/not-found";
 
 interface RouteGuardProps {
@@ -42,8 +42,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const isPasswordRequired =
     pathname === LOCKED_PATH || Boolean(protectedRoutes[pathname as keyof typeof protectedRoutes]);
   const [password, setPassword] = useState("");
-  // The auth result is kept per path, so it never carries over to another protected page.
-  const [auth, setAuth] = useState<{ path: string; ok: boolean } | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(isPasswordRequired);
 
@@ -76,7 +75,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     });
 
     if (response.ok) {
-      setAuth({ path: pathname, ok: true });
+      setIsAuthenticated(true);
       setError(undefined);
       // The server rendered this page without its content; render it again
       // now that the access cookie is set.
@@ -88,13 +87,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     }
   };
 
-  // Switched-off pages that check `routes` on the server already render the 404 page with a 404
-  // status, so they pass through. Any other switched-off path (a page you added) gets it here.
-  if (!isRouteEnabled(pathname) && !isCheckedOnServer(pathname)) {
-    return <NotFound />;
-  }
-
-  if (isPasswordRequired && auth?.path !== pathname) {
+  if (loading) {
     return (
       <Flex fillWidth paddingY="128" horizontal="center">
         <Spinner />
@@ -108,18 +101,18 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
 
   if (isPasswordRequired && !isAuthenticated) {
     return (
-      <Column paddingY="128" maxWidth="24rem" gap="24" center>
+      <Column paddingY="128" maxWidth={24} gap="24" center>
         <Heading align="center" wrap="balance">
           This page is password protected
         </Heading>
         <Column fillWidth gap="8" horizontal="center">
           <Input
             id="password"
+            type="password"
             label="Password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
             errorMessage={error}
-            type="password"
           />
           <Button onClick={handlePasswordSubmit}>Submit</Button>
         </Column>
