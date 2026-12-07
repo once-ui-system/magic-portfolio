@@ -67,9 +67,15 @@ Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfo
 - RSS feed at `/api/rss`
 - Automatic schema and metadata generation based on the content file
 
+### Aesthetics
+- Five complete looks, switched with one line (`aesthetic` in `src/resources/once-ui.config.ts`): Classic, Editorial, Swiss, Aurora and Terminal
+- Each one sets the Once UI theme, fonts, page background and home page layout; copy a preset in `src/resources/aesthetics.ts` to make your own
+- Modular home page: heroes (centered, statement, split, terminal), a ticker, work (stack, index, bento) and posts (grid, list), reordered or swapped with `homeSections`
+- Effects from Once UI: reveal, tilt, holographic card, typing, blobs and particles. Want WebGL backgrounds? Drop a [Once UI Pro effect](https://once-ui.com/effects) into `src/components/aesthetic/ProEffect.tsx`
+- An optional switcher (`display.aestheticSwitcher`) lets visitors try every aesthetic
+
 ### Design
 - Responsive layout optimized for all screen sizes
-- Timeless design without heavy animations and motion
 - Endless customization options through [data attributes](https://once-ui.com/docs/theming)
 
 ### Content
@@ -82,6 +88,20 @@ Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfo
 ### Newsletter
 - Signups from the home page and blog go straight into your [Aveiro](https://www.aveiro.app) audience, where you also write and send the newsletter
 - Create an embed form in Aveiro under Audience → Embed and paste its public ID as `aveiroEmbedId` in `src/resources/once-ui.config.ts`
+
+### Read counts
+- Optional "12 reads" beside the date on posts and projects. Off by default: set `features.viewCounts` to `true` in `src/resources/once-ui.config.ts`
+- Counts live in [Upstash Redis](https://upstash.com). On Vercel, add the Upstash integration (Storage → Upstash → Redis) and connect it to the project; elsewhere, copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` from the Upstash console into your env (see `.env.example`). Posts are prerendered, so redeploy after adding the env
+- Without Redis env the counter renders nothing in production. `next dev` counts in memory, so you can try it locally
+- Only the production deployment writes (`VERCEL_ENV=production` on Vercel, `NODE_ENV=production` elsewhere); local dev and preview deployments connected to that Redis only read it (the in-memory store of `next dev` without Redis env does accept writes)
+- A visitor counts once per post per 24 hours, tracked by an anonymous random id in an httpOnly cookie (`vid`). Requests from other sites are refused, each IP is rate limited, and password-protected pages only count for visitors who unlocked them. Mention the cookie in your privacy notice if you have one
+
+### Likes
+- Optional like button on posts and projects. Off by default: set `features.likes` to `true` in `src/resources/once-ui.config.ts`
+- Likes live in [Upstash Redis](https://upstash.com). On Vercel, add the Upstash integration (Storage → Upstash → Redis) and connect it to the project; elsewhere, copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` from the Upstash console into your env (see `.env.example`). Posts are prerendered, so redeploy after adding the env
+- Without Redis env the button renders nothing in production. `next dev` keeps likes in memory, so you can try it locally
+- Only the production deployment writes (`VERCEL_ENV=production` on Vercel, `NODE_ENV=production` elsewhere); local dev and preview deployments connected to that Redis only read it (the in-memory store of `next dev` without Redis env does accept writes)
+- One like per visitor per post, tracked by an anonymous random id in an httpOnly cookie (`vid`). Requests from other sites are refused, each IP is rate limited, and password-protected pages only accept likes from visitors who unlocked them. Mention the cookie in your privacy notice if you have one
 
 ### Localization
 - A localized, earlier version of Magic Portfolio is available with the next-intl library

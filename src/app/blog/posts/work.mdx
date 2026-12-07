@@ -2,7 +2,7 @@
 title: "Create,edit and delete projects"
 summary: "Create, edit and delete projects in the work section of your Magic Portfolio."
 publishedAt: "2025-04-19"
-tag: "Magic Portfolio"
+tag: "Content"
 ---
 
 ## Manage projects
@@ -31,6 +31,8 @@ team:
     avatar: "/images/avatar.jpg"
     linkedIn: "https://www.linkedin.com/company/once-ui/"
 link: "https://once-ui.com/"
+related:
+  - "quick-start"
 ---`,
         language: "tsx",
         label: "src/app/work/projects/project-1.mdx"
@@ -38,9 +40,17 @@ link: "https://once-ui.com/"
     ]}
 />
 
+## Related writing
+
+List blog post slugs under `related` to show them as "Related writing" on the project page. Each of those posts gets a "From the project" card linking back. Project pages also end with links to the previous and next project, in the same order as the work page. Switch either off with `features.relatedWriting` and `features.projectNavigation` in `src/resources/once-ui.config.ts`, and change their labels with `relatedWriting` and `projectNavigation` in the `work` object in `src/resources/content.tsx`.
+
 ## MDX syntax
 
 You can use MDX to write the content of your projects. It helps you write rich and dynamic content with minimal code. Some MDX elements will be automatically transformed to Once UI components to integrate better in the design and add additional functionality.
+
+## Drafts
+
+Add `draft: true` to the frontmatter to keep a project unpublished. While you run `npm run dev`, open its URL to preview it with a Draft label. It stays out of the project lists and the sitemap, and production builds leave it out entirely, so its URL returns a 404.
 
 ## Custom components
 
@@ -48,9 +58,8 @@ You can use custom components in MDX files, but you need to import them first in
 
 <CodeBlock
     marginBottom="16"
-    highlight="11-12"
     codes={[
-      {
+      { highlight: "11-12",
         code:
 `const components = {
     p: createParagraph as any,

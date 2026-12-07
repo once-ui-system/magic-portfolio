@@ -5,26 +5,102 @@ import "@/resources/custom.css";
 import type { Viewport } from "next";
 import classNames from "classnames";
 
+import { Column, Flex, Meta, ThemeInit } from "@once-ui-system/core";
+import { BackToTop, Footer, Header, RouteGuard, Providers } from "@/components";
+import { ServerRendered } from "@/components/ServerRendered";
+import { AestheticBackground } from "@/components/aesthetic/AestheticBackground";
+import { AestheticStyles } from "@/components/aesthetic/AestheticStyles";
+import { AestheticSwitcher } from "@/components/aesthetic/AestheticSwitcher";
+import { buildSearchIndex } from "@/utils/searchIndex";
+import { NavigationProgress } from "@/components/motion";
+import { SiteSchema } from "@/components/seo";
 import {
-  Background,
-  Column,
-  Flex,
-  Meta,
-  Opacity,
-  RevealFx,
-  SpacingToken,
-} from "@once-ui-system/core";
-import { Footer, Header, RouteGuard, Providers } from "@/components";
-import { baseURL, effects, fonts, style, dataStyle, home, person } from "@/resources";
+  aesthetic,
+  baseURL,
+  dataStyle,
+  display,
+  features,
+  fontFamilies,
+  aesthetics,
+  home,
+  person,
+  style,
+  styleOverrides,
+} from "@/resources";
+
+// Theme attributes of every aesthetic (with styleOverrides applied), so the
+// init script can restore a visitor's pick before the first paint.
+function aestheticAttributes() {
+  const { theme: _theme, ...overrides } = styleOverrides;
+  return Object.fromEntries(
+    Object.entries(aesthetics).map(([name, preset]) => {
+      const merged = { ...preset.style, ...overrides };
+      return [
+        name,
+        {
+          brand: merged.brand,
+          accent: merged.accent,
+          neutral: merged.neutral,
+          solid: merged.solid,
+          "solid-style": merged.solidStyle,
+          border: merged.border,
+          surface: merged.surface,
+          transition: merged.transition,
+          scaling: merged.scaling,
+        },
+      ];
+    }),
+  );
+}
+
+// Runs right after Once UI's ThemeInit, which paints the configured theme and style first.
+function themeInitExtras() {
+  const parts: string[] = [];
+
+  // Once UI's ThemeProvider follows the device when no theme is saved, which would undo a light
+  // or dark default on hydration. Saving the default as the visitor's choice keeps it, and the
+  // theme switcher still changes it.
+  if (style.theme !== "system") {
+    parts.push(`if (!localStorage.getItem('data-theme')) {
+      localStorage.setItem('data-theme', ${JSON.stringify(style.theme)});
+    }`);
+  }
+
+  // With the aesthetic switcher on, restore the visitor's last pick.
+  if (display.aestheticSwitcher) {
+    parts.push(`const saved = localStorage.getItem('data-aesthetic');
+    const styles = ${JSON.stringify(aestheticAttributes())};
+    if (saved && styles[saved]) {
+      root.setAttribute('data-aesthetic', saved);
+      Object.entries(styles[saved]).forEach(([key, value]) => {
+        root.setAttribute('data-' + key, value);
+      });
+    }`);
+  }
+
+  if (!parts.length) return null;
+  return `(function() {
+  try {
+    const root = document.documentElement;
+    ${parts.join("\n    ")}
+  } catch (e) {}
+})();`;
+}
 
 export async function generateMetadata() {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
+  return {
+    ...Meta.generate({
+      title: home.title,
+      description: home.description,
+      baseURL: baseURL,
+      path: home.path,
+      image: home.image,
+    }),
+    // Optional: verify the site in Google Search Console (see .env.example)
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+      : {}),
+  };
 }
 
 // viewport-fit=cover lets the bottom menu sit above the home indicator
@@ -40,77 +116,31 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initScript = themeInitExtras();
+
   return (
     <Flex
       suppressHydrationWarning
       as="html"
       lang={person.locale ?? "en"}
+      data-aesthetic={aesthetic}
       fillWidth
-      className={classNames(
-        fonts.heading.variable,
-        fonts.body.variable,
-        fonts.label.variable,
-        fonts.code.variable,
-      )}
+      className={classNames(Object.values(fontFamilies).map((font) => font.variable))}
     >
       <head>
-        <script
-          id="theme-init"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  const root = document.documentElement;
-                  const defaultTheme = 'system';
-                  
-                  // Set defaults from config
-                  const config = ${JSON.stringify({
-                    brand: style.brand,
-                    accent: style.accent,
-                    neutral: style.neutral,
-                    solid: style.solid,
-                    "solid-style": style.solidStyle,
-                    border: style.border,
-                    surface: style.surface,
-                    transition: style.transition,
-                    scaling: style.scaling,
-                    "viz-style": dataStyle.variant,
-                  })};
-                  
-                  // Apply default values
-                  Object.entries(config).forEach(([key, value]) => {
-                    root.setAttribute('data-' + key, value);
-                  });
-                  
-                  // Resolve theme
-                  const resolveTheme = (themeValue) => {
-                    if (!themeValue || themeValue === 'system') {
-                      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                    }
-                    return themeValue;
-                  };
-                  
-                  // Apply saved theme
-                  const savedTheme = localStorage.getItem('data-theme');
-                  const resolvedTheme = resolveTheme(savedTheme);
-                  root.setAttribute('data-theme', resolvedTheme);
-                  
-                  // Apply any saved style overrides
-                  const styleKeys = Object.keys(config);
-                  styleKeys.forEach(key => {
-                    const value = localStorage.getItem('data-' + key);
-                    if (value) {
-                      root.setAttribute('data-' + key, value);
-                    }
-                  });
-                } catch (e) {
-                  console.error('Failed to initialize theme:', e);
-                  document.documentElement.setAttribute('data-theme', 'dark');
-                }
-              })();
-            `,
-          }}
-        />
+        <AestheticStyles />
+        <SiteSchema />
+        {/* Their server copy runs before the first paint; see ServerRendered */}
+        <ServerRendered>
+          <ThemeInit config={style} dataStyle={dataStyle} />
+          {initScript && (
+            <script
+              id="theme-init-extras"
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: runs before the first paint; the payload is our own config
+              dangerouslySetInnerHTML={{ __html: initScript }}
+            />
+          )}
+        </ServerRendered>
       </head>
       <Providers>
         <Column
@@ -122,56 +152,18 @@ export default async function RootLayout({
           padding="0"
           horizontal="center"
         >
-          <RevealFx fill position="absolute">
-            <Background
-              mask={{
-                x: effects.mask.x,
-                y: effects.mask.y,
-                radius: effects.mask.radius,
-                cursor: effects.mask.cursor,
-              }}
-              gradient={{
-                display: effects.gradient.display,
-                opacity: effects.gradient.opacity as Opacity,
-                x: effects.gradient.x,
-                y: effects.gradient.y,
-                width: effects.gradient.width,
-                height: effects.gradient.height,
-                tilt: effects.gradient.tilt,
-                colorStart: effects.gradient.colorStart,
-                colorEnd: effects.gradient.colorEnd,
-              }}
-              dots={{
-                display: effects.dots.display,
-                opacity: effects.dots.opacity as Opacity,
-                size: effects.dots.size as SpacingToken,
-                color: effects.dots.color,
-              }}
-              grid={{
-                display: effects.grid.display,
-                opacity: effects.grid.opacity as Opacity,
-                color: effects.grid.color,
-                width: effects.grid.width,
-                height: effects.grid.height,
-              }}
-              lines={{
-                display: effects.lines.display,
-                opacity: effects.lines.opacity as Opacity,
-                size: effects.lines.size as SpacingToken,
-                thickness: effects.lines.thickness,
-                angle: effects.lines.angle,
-                color: effects.lines.color,
-              }}
-            />
-          </RevealFx>
+          <AestheticBackground />
+          {(features.navigationProgress ?? true) && <NavigationProgress />}
           <Flex fillWidth minHeight="16" s={{ hide: true }} />
-          <Header />
+          {display.aestheticSwitcher && <AestheticSwitcher />}
+          <Header searchEntries={(features.search ?? true) ? buildSearchIndex() : undefined} />
           <Flex as="main" zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
             <Flex horizontal="center" fillWidth minHeight="0">
               <RouteGuard>{children}</RouteGuard>
             </Flex>
           </Flex>
           <Footer />
+          {(features.backToTop ?? true) && <BackToTop />}
         </Column>
       </Providers>
     </Flex>

@@ -2,7 +2,7 @@
 title: "Updating the content of Magic Portfolio"
 summary: "Personalize the portfolio template with your own content."
 publishedAt: "2025-04-18"
-tag: "Magic Portfolio"
+tag: "Content"
 ---
 
 ## Avatar
@@ -19,9 +19,8 @@ Replace the content in the `resources/content.js` file with your own content. Yo
 
 <CodeBlock
     marginBottom="16"
-    highlight="1-2"
     codes={[
-  {
+  { highlight: "1-2",
     code:
 `import { InlineCode } from "@once-ui-system/core";
 import Link from "next/link";
@@ -42,9 +41,8 @@ Your personal details are used across the whole app to render personalized headi
 
 <CodeBlock
     marginBottom="16"
-    highlight="2-3,7-10"
     codes={[
-  {
+  { highlight: "2-3,7-10",
     code:
 `const person = {
     firstName: "Selene",
@@ -85,6 +83,29 @@ Social links are rendered on the `/about` page and in the footer based on the ar
 ];`,
     language: "tsx",
     label: "src/app/resources/content.js"
+  }
+]} />
+
+### Footer
+
+The footer is one row by default: copyright, the Once UI attribution and your social icons. Set `variant: "columns"` for a fuller footer with your name, role and local time (from `person.location`) next to link columns for your enabled pages and social links. Rename or hide the built-in columns with `pages` and `connect`, and add your own with `columns`.
+
+<CodeBlock
+    marginBottom="16"
+    codes={[
+  {
+    code:
+`const footer: Footer = {
+  variant: "columns", // minimal | columns
+  localTime: true,
+  pages: { display: true, title: "Pages" }, // your enabled pages
+  connect: { display: true, title: "Connect" }, // your social links
+  columns: [
+    { title: "Elsewhere", links: [{ label: "Newsletter", href: "/blog" }] },
+  ],
+};`,
+    language: "tsx",
+    label: "src/resources/content.tsx"
   }
 ]} />
 
