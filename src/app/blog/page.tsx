@@ -9,7 +9,7 @@ import { baseURL, blog, features, person, newsletter } from "@/resources";
 import { canonicalAlternates } from "@/utils/seo";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: blog.title,
     description: blog.description,
     baseURL: baseURL,
@@ -17,6 +17,8 @@ export async function generateMetadata() {
     path: blog.path,
     alternates: canonicalAlternates(blog.path),
   });
+  // Meta.generate writes a canonical only alongside language alternates.
+  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
 // Topics with how many posts each has, most used first. Only the fields a post card needs are

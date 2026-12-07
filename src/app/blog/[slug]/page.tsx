@@ -21,6 +21,7 @@ import { countWords, getPosts, readingTime } from "@/utils/utils";
 import { articleMetadata } from "@/utils/seo";
 import { ArticleSchema } from "@/components/seo";
 import { ViewCount } from "@/components/blog/ViewCount";
+import { canViewPath } from "@/utils/pageAccessServer";
 import { Metadata } from "next";
 import React from "react";
 import { Posts } from "@/components/blog/Posts";
@@ -88,6 +89,11 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
 
   if (!post || !isRouteEnabled("/blog")) {
     notFound();
+  }
+
+  // Password-protected: render nothing without access (RouteGuard shows the form).
+  if (!(await canViewPath(`${blog.path}/${post.slug}`))) {
+    return null;
   }
 
   const avatars =

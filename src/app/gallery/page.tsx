@@ -8,7 +8,7 @@ import { isRouteEnabled } from "@/utils/routes";
 import { canonicalAlternates } from "@/utils/seo";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: gallery.title,
     description: gallery.description,
     baseURL: baseURL,
@@ -16,6 +16,8 @@ export async function generateMetadata() {
     path: gallery.path,
     alternates: canonicalAlternates(gallery.path),
   });
+  // Meta.generate writes a canonical only alongside language alternates.
+  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
 export default async function Gallery() {

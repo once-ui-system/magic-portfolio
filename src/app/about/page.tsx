@@ -21,7 +21,7 @@ import { notFound } from "next/navigation";
 import { isRouteEnabled } from "@/utils/routes";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: about.title,
     description: about.description,
     baseURL: baseURL,
@@ -29,6 +29,8 @@ export async function generateMetadata() {
     path: about.path,
     alternates: canonicalAlternates(about.path),
   });
+  // Meta.generate writes a canonical only alongside language alternates.
+  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
 export default function About() {

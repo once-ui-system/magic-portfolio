@@ -6,7 +6,7 @@ import { canonicalAlternates } from "@/utils/seo";
 import { HomeSections } from "@/components/sections/HomeSections";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: home.title,
     description: home.description,
     baseURL: baseURL,
@@ -14,6 +14,8 @@ export async function generateMetadata() {
     alternates: canonicalAlternates(home.path),
     image: home.image,
   });
+  // Meta.generate writes a canonical only alongside language alternates.
+  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
 export default function Home() {
