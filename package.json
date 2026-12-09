@@ -12,8 +12,8 @@
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
     "@next/mdx": "^16.5.0",
-    "@once-ui-system/core": "^3.4.0",
-    "@once-ui-system/fx": "^3.4.0",
+    "@once-ui-system/core": "^3.5.0",
+    "@once-ui-system/fx": "^3.5.0",
     "@upstash/redis": "^1.39.0",
     "classnames": "^2.5.1",
     "cookie": "^1.0.2",
