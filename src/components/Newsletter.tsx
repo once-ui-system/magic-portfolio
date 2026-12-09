@@ -1,8 +1,18 @@
 "use client";
 
 import { newsletter, newsletterForm } from "@/resources";
-import { Button, Heading, Input, Text, Background, Column, Row } from "@once-ui-system/core";
-import { Opacity, SpacingToken } from "@once-ui-system/core";
+import {
+  Background,
+  Column,
+  Form,
+  Heading,
+  Input,
+  Row,
+  SubmitButton,
+  Text,
+  useForm,
+} from "@once-ui-system/core";
+import type { Opacity, SpacingToken } from "@once-ui-system/core";
 import { useState } from "react";
 
 // Aveiro's public subscribe endpoint: accepts signups from any site allowed on the embed form.
@@ -37,12 +47,21 @@ async function subscribe(email: string): Promise<string> {
 }
 
 export const Newsletter: React.FC<React.ComponentProps<typeof Column>> = ({ ...flex }) => {
-  const [error, setError] = useState<string>("");
   const [submitted, setSubmitted] = useState<boolean>(false);
-  const [sending, setSending] = useState<boolean>(false);
 
-  const validate = (value: string): string =>
-    value === "" || emailPattern.test(value) ? "" : "Please enter a valid email address.";
+  const form = useForm({
+    initialValues: { email: "" },
+    validate: ({ email }) => {
+      const value = email.trim();
+      if (!value) return { email: "Please enter your email address." };
+      if (!emailPattern.test(value)) return { email: "Please enter a valid email address." };
+    },
+    onSubmit: async ({ email }) => {
+      const failure = await subscribe(email.trim());
+      if (failure) form.setError("email", failure);
+      else setSubmitted(true);
+    },
+  });
 
   if (newsletter.display === false) return null;
 
@@ -119,46 +138,26 @@ export const Newsletter: React.FC<React.ComponentProps<typeof Column>> = ({ ...f
           Thanks for subscribing!
         </Text>
       ) : (
-        <form
-          style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          noValidate
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
-            const message = email ? validate(email) : "Please enter your email address.";
-            if (message) {
-              setError(message);
-              return;
-            }
-            setError("");
-            setSending(true);
-            const failure = await subscribe(email);
-            setSending(false);
-            if (failure) setError(failure);
-            else setSubmitted(true);
-          }}
-        >
-          <Row maxWidth="24rem" s={{ direction: "column" }} gap="8">
-            <Input
-              id="newsletter-email"
-              name="email"
-              type="email"
-              label="Email"
-              autoComplete="email"
-              required
-              onChange={(e) => {
-                if (error) setError(validate(e.target.value));
-              }}
-              onBlur={(e) => setError(validate(e.target.value))}
-              errorMessage={error}
-            />
-            <Row height="48" vertical="center">
-              <Button type="submit" size="m" fillWidth loading={sending} disabled={sending}>
-                Subscribe
-              </Button>
+        <Form as="form" onSubmit={form.handleSubmit}>
+          <Row fillWidth horizontal="center">
+            <Row maxWidth="24rem" s={{ direction: "column" }} gap="8">
+              <Input
+                inputMode="email"
+                label="Email"
+                autoComplete="email"
+                aria-required
+                {...form.control("email")}
+                error={Boolean(form.error("email"))}
+                errorMessage={form.error("email")}
+              />
+              <Row height="48" vertical="center">
+                <SubmitButton size="m" fillWidth>
+                  Subscribe
+                </SubmitButton>
+              </Row>
             </Row>
           </Row>
-        </form>
+        </Form>
       )}
     </Column>
   );

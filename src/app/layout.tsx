@@ -2,31 +2,31 @@ import "@once-ui-system/core/css/styles.css";
 import "@once-ui-system/core/css/tokens.css";
 import "@/resources/custom.css";
 
-import type { Viewport } from "next";
 import classNames from "classnames";
+import type { Viewport } from "next";
 
-import { Column, Flex, Meta, ThemeInit } from "@once-ui-system/core";
-import { BackToTop, Footer, Header, RouteGuard, Providers } from "@/components";
+import { BackToTop, Footer, Header, Providers, RouteGuard } from "@/components";
 import { ServerRendered } from "@/components/ServerRendered";
 import { AestheticBackground } from "@/components/aesthetic/AestheticBackground";
 import { AestheticStyles } from "@/components/aesthetic/AestheticStyles";
 import { AestheticSwitcher } from "@/components/aesthetic/AestheticSwitcher";
-import { buildSearchIndex } from "@/utils/searchIndex";
 import { NavigationProgress } from "@/components/motion";
 import { SiteSchema } from "@/components/seo";
 import {
   aesthetic,
+  aesthetics,
   baseURL,
   dataStyle,
   display,
   features,
   fontFamilies,
-  aesthetics,
   home,
   person,
   style,
   styleOverrides,
 } from "@/resources";
+import { buildSearchIndex } from "@/utils/searchIndex";
+import { Column, Flex, Meta, ThemeInit } from "@once-ui-system/core";
 
 // Theme attributes of every aesthetic (with styleOverrides applied), so the
 // init script can restore a visitor's pick before the first paint.
@@ -123,6 +123,7 @@ export default async function RootLayout({
       suppressHydrationWarning
       as="html"
       lang={person.locale ?? "en"}
+      dir={/^(ar|he|fa|ur)\b/i.test(person.locale ?? "") ? "rtl" : "ltr"}
       data-aesthetic={aesthetic}
       fillWidth
       className={classNames(Object.values(fontFamilies).map((font) => font.variable))}
@@ -142,7 +143,7 @@ export default async function RootLayout({
           )}
         </ServerRendered>
       </head>
-      <Providers>
+      <Providers locale={person.locale ?? "en"}>
         <Column
           as="body"
           background="page"
