@@ -1,5 +1,11 @@
 import { blog, protectedRoutes, work } from "@/resources";
 import type { ContentKind } from "@/utils/contentKind";
+import {
+  PAGE_ACCESS_COOKIE,
+  clientKey,
+  isProtectedPath,
+  isValidAccessToken,
+} from "@/utils/pageAccess";
 import { getPosts } from "@/utils/utils";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -24,7 +30,8 @@ export function canAccess(request: NextRequest, kind: ContentKind, slug: string)
   slugs[kind] ??= new Set(getPosts(CONTENT[kind].dir).map((post) => post.slug));
   if (!slugs[kind].has(slug)) return false;
   const path = `${CONTENT[kind].path}/${slug}` as `/${string}`;
-  return !protectedRoutes[path] || request.cookies.get("authToken")?.value === "authenticated";
+  if (!isProtectedPath(path, protectedRoutes)) return true;
+  return isValidAccessToken(request.cookies.get(PAGE_ACCESS_COOKIE)?.value);
 }
 
 /**
@@ -49,11 +56,7 @@ export function visitorId(request: NextRequest) {
 }
 
 export function clientIp(request: NextRequest) {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
-  );
+  return clientKey(request.headers);
 }
 
 /** Uncached JSON response; with `visitor`, (re)sets the anonymous visitor cookie. */

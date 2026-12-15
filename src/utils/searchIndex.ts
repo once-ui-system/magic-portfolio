@@ -1,4 +1,5 @@
-import { blog, routes, work } from "@/resources";
+import { blog, protectedRoutes, routes, work } from "@/resources";
+import { isProtectedPath } from "@/utils/protectedPath";
 import { getSortedPosts } from "@/utils/utils";
 
 /** One post or project in the command palette. Built on the server, sent to the header. */
@@ -19,7 +20,8 @@ const keywordsOf = (metadata: { subtitle?: string; summary: string; tag?: string
 
 /**
  * Posts and projects, newest first, from front matter only (never the body), so what the header
- * sends to the browser stays small. Sections whose route is off are left out.
+ * sends to the browser stays small. Sections whose route is off and password-protected pages are
+ * left out.
  */
 export function buildSearchIndex(): SearchEntry[] {
   const posts: SearchEntry[] = routes["/blog"]
@@ -44,5 +46,6 @@ export function buildSearchIndex(): SearchEntry[] {
       }))
     : [];
 
-  return [...posts, ...projects];
+  // Every visitor gets this list, so password-protected pages stay out of it.
+  return [...posts, ...projects].filter((entry) => !isProtectedPath(entry.href, protectedRoutes));
 }

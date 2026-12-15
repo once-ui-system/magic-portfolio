@@ -63,52 +63,56 @@ export function isValidAccessToken(token: string | undefined | null, now = Date.
   return safeEqual(signature, sign(key, expires));
 }
 
-function normalizePath(pathname: string): string {
-  let path = pathname;
-  try {
-    path = decodeURIComponent(pathname);
-  } catch {
-    // keep the raw path
-  }
-  if (path.length > 1) path = path.replace(/\/+$/, "");
-  return path.toLowerCase();
-}
-
-/** True when `pathname` is listed (and set to true) in `protectedRoutes`. */
-export function isProtectedPath(
-  pathname: string,
-  protectedRoutes: Record<string, boolean>,
-): boolean {
-  const path = normalizePath(pathname);
-  return Object.entries(protectedRoutes).some(
-    ([route, enabled]) => enabled && normalizePath(route) === path,
-  );
-}
+export { isProtectedPath } from "@/utils/protectedPath";
 
 // Password attempts per client, kept in this server instance's memory.
 // On serverless hosts each instance counts on its own, so this slows guessing
 // down rather than capping it exactly.
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 10;
+// All clients together, so rotating addresses can't keep guessing at full speed.
+const MAX_ATTEMPTS_ALL = 200;
+const ALL_CLIENTS = "*";
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
+/**
+ * The client's address for rate limits. Only headers the host itself sets are trusted: Vercel
+ * overwrites `x-vercel-forwarded-for` and `x-real-ip`, so a visitor can't pick their own key.
+ * Elsewhere the rightmost `x-forwarded-for` entry is the one the nearest proxy added; the leftmost
+ * is whatever the client sent.
+ */
 export function clientKey(headers: Headers): string {
-  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || headers.get("x-real-ip") || "unknown";
+  if (process.env.VERCEL) {
+    const vercel = headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+    return vercel || headers.get("x-real-ip") || "unknown";
+  }
+  const hops = headers
+    .get("x-forwarded-for")
+    ?.split(",")
+    .map((hop) => hop.trim())
+    .filter(Boolean);
+  return hops?.at(-1) || headers.get("x-real-ip") || "unknown";
 }
 
-/** Counts one attempt for `key`. Returns the seconds to wait when over the limit, else 0. */
-export function takeAttempt(key: string, now = Date.now()): number {
-  if (attempts.size > 10_000) {
-    for (const [k, v] of attempts) if (v.resetAt <= now) attempts.delete(k);
-  }
+function count(key: string, max: number, now: number): number {
   const entry = attempts.get(key);
   if (!entry || entry.resetAt <= now) {
     attempts.set(key, { count: 1, resetAt: now + WINDOW_MS });
     return 0;
   }
   entry.count += 1;
-  return entry.count > MAX_ATTEMPTS ? Math.ceil((entry.resetAt - now) / 1000) : 0;
+  return entry.count > max ? Math.ceil((entry.resetAt - now) / 1000) : 0;
+}
+
+/**
+ * Counts one attempt for `key` and one for all clients together. Returns the seconds to wait
+ * when either is over its limit, else 0.
+ */
+export function takeAttempt(key: string, now = Date.now()): number {
+  if (attempts.size > 10_000) {
+    for (const [k, v] of attempts) if (v.resetAt <= now) attempts.delete(k);
+  }
+  return Math.max(count(key, MAX_ATTEMPTS, now), count(ALL_CLIENTS, MAX_ATTEMPTS_ALL, now));
 }
 
 export function clearAttempts(key: string): void {

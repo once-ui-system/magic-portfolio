@@ -1,18 +1,22 @@
-import { getPosts } from "@/utils/utils";
-import { baseURL, blog, person } from "@/resources";
-import { NextResponse } from "next/server";
+import { baseURL, blog, person, protectedRoutes } from "@/resources";
+import { isProtectedPath } from "@/utils/protectedPath";
 import { isRouteEnabled } from "@/utils/routes";
+import { getPosts } from "@/utils/utils";
+import { NextResponse } from "next/server";
 
 // Built once with the site, like the posts it lists.
 export const dynamic = "force-static";
 
 export async function GET() {
   // No feed while the blog is switched off in `routes`.
-  if (!isRouteEnabled("/blog")) {
+  if (!isRouteEnabled("/blog") || isProtectedPath(blog.path, protectedRoutes)) {
     return new NextResponse("Not found", { status: 404 });
   }
 
-  const posts = getPosts(["src", "app", "blog", "posts"]);
+  // Password-protected posts stay out: their titles and summaries are part of what is locked.
+  const posts = getPosts(["src", "app", "blog", "posts"]).filter(
+    (post) => !isProtectedPath(`${blog.path}/${post.slug}`, protectedRoutes),
+  );
 
   // Sort posts by date (newest first)
   const sortedPosts = posts.sort((a, b) => {

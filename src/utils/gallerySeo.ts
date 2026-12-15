@@ -1,9 +1,10 @@
 import { baseURL, gallery, person, protectedRoutes, routes } from "@/resources";
 import { getImageDimensions } from "@/utils/imageDimensions";
+import { isProtectedPath } from "@/utils/protectedPath";
 
 /** The gallery is public: switched on in `routes` and not behind a password. */
 export const galleryIsPublic = () =>
-  routes["/gallery"] === true && protectedRoutes["/gallery"] !== true;
+  routes["/gallery"] === true && !isProtectedPath("/gallery", protectedRoutes);
 
 const absolute = (src: string) => (/^https?:\/\//.test(src) ? src : `${baseURL}${src}`);
 
