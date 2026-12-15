@@ -2,6 +2,7 @@
 
 import NotFound from "@/app/not-found";
 import { protectedRoutes, routes } from "@/resources";
+import { isProtectedPath } from "@/utils/protectedPath";
 import { Button, Column, Heading, Input, Row, Spinner } from "@once-ui-system/core";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -40,7 +41,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   // waits for the access check.
   const routeEnabled = isRouteEnabled(pathname);
   const isPasswordRequired =
-    pathname === LOCKED_PATH || Boolean(protectedRoutes[pathname as keyof typeof protectedRoutes]);
+    pathname === LOCKED_PATH || (pathname !== null && isProtectedPath(pathname, protectedRoutes));
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
