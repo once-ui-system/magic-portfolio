@@ -1,7 +1,8 @@
-import type { MetadataRoute } from "next";
-import { getPosts } from "@/utils/utils";
-import { baseURL, routes as routesConfig } from "@/resources";
+import { baseURL, protectedRoutes, routes as routesConfig } from "@/resources";
+import { isProtectedPath } from "@/utils/protectedPath";
 import { isRouteEnabled } from "@/utils/routes";
+import { getPosts } from "@/utils/utils";
+import type { MetadataRoute } from "next";
 
 type Entry = ReturnType<typeof getPosts>[number];
 
@@ -15,8 +16,16 @@ const newest = (dates: string[]) =>
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Posts and projects of a switched-off section return 404, so they stay out.
-  const posts = isRouteEnabled("/blog") ? getPosts(["src", "app", "blog", "posts"]) : [];
-  const projects = isRouteEnabled("/work") ? getPosts(["src", "app", "work", "projects"]) : [];
+  // Password-protected pages stay out too: crawlers can't read them, and their URLs name them.
+  const isPublic = (path: string) => !isProtectedPath(path, protectedRoutes);
+  const posts = isRouteEnabled("/blog")
+    ? getPosts(["src", "app", "blog", "posts"]).filter((post) => isPublic(`/blog/${post.slug}`))
+    : [];
+  const projects = isRouteEnabled("/work")
+    ? getPosts(["src", "app", "work", "projects"]).filter((project) =>
+        isPublic(`/work/${project.slug}`),
+      )
+    : [];
 
   const blogs = posts.map((post) => ({
     url: `${baseURL}/blog/${post.slug}`,
@@ -37,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   const activeRoutes = Object.keys(routesConfig).filter(
-    (route) => routesConfig[route as keyof typeof routesConfig],
+    (route) => routesConfig[route as keyof typeof routesConfig] && isPublic(route),
   );
 
   const routes = activeRoutes.map((route) => {

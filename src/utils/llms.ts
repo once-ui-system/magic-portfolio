@@ -11,6 +11,7 @@ import {
   social,
   work,
 } from "@/resources";
+import { isProtectedPath } from "@/utils/protectedPath";
 import { getSortedPosts } from "@/utils/utils";
 import { textOf } from "@once-ui-system/core/mdx";
 import type { ReactNode } from "react";
@@ -29,9 +30,7 @@ const absolute = (path: string) => (/^[a-z]+:/i.test(path) ? path : `${baseURL}$
 function isPublic(path: string) {
   const section = `/${path.split("/")[1]}` as `/${string}`;
   if (routes[section] === false || routes[path as `/${string}`] === false) return false;
-  return !Object.entries(protectedRoutes).some(
-    ([route, locked]) => locked && (path === route || path.startsWith(`${route}/`)),
-  );
+  return !isProtectedPath(path, protectedRoutes);
 }
 
 const posts = () =>
