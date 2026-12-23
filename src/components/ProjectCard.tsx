@@ -9,6 +9,7 @@ import {
   SmartLink,
   Text,
 } from "@once-ui-system/core";
+import { ProjectStory, type StoryPanel } from "./work/ProjectStory";
 
 interface ProjectCardProps {
   href: string;
@@ -20,26 +21,34 @@ interface ProjectCardProps {
   description: string;
   avatars: { src: string; "aria-label"?: string }[];
   link: string;
+  /** A still cover and the three panels it turns into on scroll, in place of the carousel. */
+  story?: { cover: string; panels: StoryPanel[] };
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   href,
+  priority,
   images = [],
   title,
   hasContent,
   description,
   avatars,
   link,
+  story,
 }) => {
   return (
     <Column fillWidth gap="m">
-      <Carousel
-        sizes="(max-width: 960px) 100vw, 960px"
-        items={images.map((image) => ({
-          slide: image,
-          alt: title,
-        }))}
-      />
+      {story ? (
+        <ProjectStory image={story.cover} alt={title} panels={story.panels} priority={priority} />
+      ) : (
+        <Carousel
+          sizes="(max-width: 960px) 100vw, 960px"
+          items={images.map((image) => ({
+            slide: image,
+            alt: title,
+          }))}
+        />
+      )}
       <Flex
         s={{ direction: "column" }}
         fillWidth

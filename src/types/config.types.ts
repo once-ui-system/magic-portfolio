@@ -202,6 +202,11 @@ export type FeaturesConfig = {
   likes?: boolean;
   /** Images in posts and projects open in the photo viewer, with the other images of the page. Default true. */
   imageZoom?: boolean;
+  /**
+   * On the work page, the cover of a project with three `story` panels in its front matter splits
+   * and turns into them on scroll, in place of the carousel. Default true.
+   */
+  projectStory?: boolean;
 };
 
 /**

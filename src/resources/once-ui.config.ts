@@ -238,6 +238,9 @@ const features: FeaturesConfig = {
   // Images in posts and projects open in the photo viewer (gallery.viewer in content.tsx), with
   // the other images of the page. false enlarges one image at a time. Default: true
   imageZoom: true,
+  // On the work page, the cover of a project with three `story` panels in its front matter splits
+  // and turns into them on scroll. Projects without a story keep the carousel. Default: true
+  projectStory: true,
 };
 
 export {

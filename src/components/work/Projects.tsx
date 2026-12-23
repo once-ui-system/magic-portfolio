@@ -1,13 +1,23 @@
+import { getProjectCover } from "@/utils/projects";
 import { getPosts } from "@/utils/utils";
 import { Column } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
+import { features } from "@/resources";
 
 interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
+  /** Let projects with a `story` in their front matter tell it from the cover (the work page). */
+  stories?: boolean;
 }
 
-export function Projects({ range, exclude }: ProjectsProps) {
+function getStory({ images, story }: ReturnType<typeof getPosts>[number]["metadata"]) {
+  const cover = getProjectCover(images);
+  if (!(features.projectStory ?? true) || !cover || story.length !== 3) return undefined;
+  return { cover, panels: story };
+}
+
+export function Projects({ range, exclude, stories = false }: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
 
   // Exclude by slug (exact match)
@@ -41,6 +51,7 @@ export function Projects({ range, exclude }: ProjectsProps) {
             })) || []
           }
           link={post.metadata.link || ""}
+          story={stories ? getStory(post.metadata) : undefined}
         />
       ))}
     </Column>

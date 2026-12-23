@@ -83,6 +83,7 @@ Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfo
 - Enable or disable pages for blog, work, gallery and about / CV
 - Generate and display social links automatically
 - Set up password protection for URLs
+- Tell a project's story on the work page: give it three `story` panels in its front matter, and its cover splits and turns into them on scroll
 - Write math in posts with LaTeX between `$$` signs, rendered with KaTeX
 
 ### Newsletter
