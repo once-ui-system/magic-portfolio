@@ -238,6 +238,9 @@ const features: FeaturesConfig = {
   // Images in posts and projects open in the photo viewer (gallery.viewer in content.tsx), with
   // the other images of the page. false enlarges one image at a time. Default: true
   imageZoom: true,
+  // "Nº 07" on posts and projects, on their cards and pages. The oldest is number 1, so a new one
+  // never renumbers the rest. Default: false
+  numbering: false,
 };
 
 export {

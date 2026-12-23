@@ -202,6 +202,8 @@ export type FeaturesConfig = {
   likes?: boolean;
   /** Images in posts and projects open in the photo viewer, with the other images of the page. Default true. */
   imageZoom?: boolean;
+  /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
+  numbering?: boolean;
 };
 
 /**

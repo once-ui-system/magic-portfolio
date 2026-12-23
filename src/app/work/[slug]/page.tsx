@@ -30,6 +30,7 @@ import { MobileToc } from "@/components/blog/MobileToc";
 import { ResumeReading } from "@/components/blog/ResumeReading";
 import { QuoteShare } from "@/components/blog/QuoteShare";
 import { ArticleSchema } from "@/components/seo";
+import { getNumberLabels } from "@/utils/numbering";
 import { articleMetadata } from "@/utils/seo";
 import Post from "@/components/blog/Post";
 import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
@@ -107,6 +108,9 @@ export default async function Project({
       "aria-label": person.name,
     })) || [];
 
+  const number = getNumberLabels("work")[post.slug];
+  const postNumbers = getNumberLabels("blog");
+
   // The "On this page" sidebar, as on blog posts; the spacer keeps the content centred
   const sidebar = features.projectToc ?? true;
   // Related posts link into /blog, previous/next into /work: each hides with its route.
@@ -149,6 +153,16 @@ export default async function Project({
               <Text textVariant="label-strong-m">Projects</Text>
             </SmartLink>
             <Row gap="8" center marginBottom="12">
+              {number && (
+                <>
+                  <Text textVariant="code-default-xs" onBackground="neutral-weak">
+                    {number}
+                  </Text>
+                  <Text aria-hidden textVariant="body-default-xs" onBackground="neutral-weak">
+                    ·
+                  </Text>
+                </>
+              )}
               <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
               </Text>
@@ -204,7 +218,13 @@ export default async function Project({
                 gap="16"
               >
                 {relatedPosts.map((relatedPost) => (
-                  <Post key={relatedPost.slug} post={relatedPost} thumbnail direction="column" />
+                  <Post
+                    key={relatedPost.slug}
+                    post={relatedPost}
+                    thumbnail
+                    direction="column"
+                    number={postNumbers[relatedPost.slug]}
+                  />
                 ))}
               </Grid>
             </Column>

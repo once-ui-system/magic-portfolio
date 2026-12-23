@@ -348,6 +348,8 @@ export interface Blog extends BasePageConfig {
     /** Announced to screen readers after picking a topic. Default: "3 posts about Design" */
     results?: (count: number, tag: string) => string;
   };
+  /** A post's number (`features.numbering`). Default: number => "Nº 07" */
+  numberLabel?: (number: number) => string;
   /** The line under a post's title, next to its date */
   postMeta?: {
     /** Before the date of the last revision (front matter `updatedAt`). Default "Updated" */
@@ -377,6 +379,8 @@ export interface Blog extends BasePageConfig {
  * @description Configuration for the Work/Projects page, including metadata and navigation label.
  */
 export interface Work extends BasePageConfig {
+  /** A project's number (`features.numbering`). Default: number => "Nº 07" */
+  numberLabel?: (number: number) => string;
   /** Posts a project lists under `related` in its front matter (`features.relatedWriting`) */
   relatedWriting?: {
     /** Heading above them on the project page. Default "Related writing" */

@@ -1,3 +1,4 @@
+import { getNumberLabels } from "@/utils/numbering";
 import { getPosts } from "@/utils/utils";
 import { Column } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
@@ -19,6 +20,7 @@ export function Projects({ range, exclude }: ProjectsProps) {
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
+  const numbers = getNumberLabels("work");
   const displayedProjects = range
     ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
     : sortedProjects;
@@ -41,6 +43,7 @@ export function Projects({ range, exclude }: ProjectsProps) {
             })) || []
           }
           link={post.metadata.link || ""}
+          number={numbers[post.slug]}
         />
       ))}
     </Column>
