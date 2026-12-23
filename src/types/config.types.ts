@@ -202,6 +202,8 @@ export type FeaturesConfig = {
   likes?: boolean;
   /** Images in posts and projects open in the photo viewer, with the other images of the page. Default true. */
   imageZoom?: boolean;
+  /** A photo's `title` and `year` over it in the gallery, on hover and keyboard focus. Default true. */
+  galleryCaptions?: boolean;
 };
 
 /**

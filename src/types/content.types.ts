@@ -411,9 +411,12 @@ export interface Gallery extends BasePageConfig {
      * the thumbnail keeps the photo's own proportions, read from the file in /public.
      */
     orientation?: string;
-    /** Name of the photo for search engines (`seo.galleryStructuredData`). Defaults to the alt text */
+    /**
+     * Name of the photo, for its caption (`features.galleryCaptions`), the viewer and search engines
+     * (`seo.galleryStructuredData`, which defaults to the alt text)
+     */
     title?: string;
-    /** Year the photo was taken, e.g. "2024". Used for its date and copyright notice */
+    /** Year the photo was taken, e.g. "2024". Shown beside the title, and used for its date and copyright notice */
     year?: string;
   }>;
   /**

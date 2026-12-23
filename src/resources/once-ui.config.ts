@@ -238,6 +238,9 @@ const features: FeaturesConfig = {
   // Images in posts and projects open in the photo viewer (gallery.viewer in content.tsx), with
   // the other images of the page. false enlarges one image at a time. Default: true
   imageZoom: true,
+  // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
+  // a title (gallery.images in content.tsx) show none. Default: true
+  galleryCaptions: true,
 };
 
 export {
