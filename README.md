@@ -66,6 +66,7 @@ Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfo
 - Automatic open-graph and X image generation with next/og
 - RSS feed at `/api/rss`
 - Automatic schema and metadata generation based on the content file
+- Give a post or project a clearer title in search with `searchTitle` in its front matter; the headline on the page stays
 
 ### Aesthetics
 - Five complete looks, switched with one line (`aesthetic` in `src/resources/once-ui.config.ts`): Classic, Editorial, Swiss, Aurora and Terminal
