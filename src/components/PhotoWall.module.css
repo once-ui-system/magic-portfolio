@@ -1,0 +1,100 @@
+/*
+ * Justified rows: each photo grows in proportion to its aspect ratio,
+ * so every photo in a row ends up the same height without cropping.
+ */
+.wall {
+  --row: 9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The factor keeps the sum of a row above 1, below which flex leaves space unused. */
+.wall li {
+  flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row));
+}
+
+/* Keeps the last row from stretching. */
+.wall::after {
+  content: "";
+  flex: 100000 1 0;
+}
+
+.wall button {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--surface);
+}
+
+.wall img {
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.wall button:hover img {
+  transform: scale(1.025);
+}
+
+@media (min-width: 48rem) {
+  .wall {
+    --row: 15rem;
+    gap: 0.75rem;
+  }
+}
+
+.dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: #f2f3fb;
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.dialog::backdrop {
+  background: rgb(6 24 43 / 0.97);
+}
+
+.full {
+  align-self: center;
+  width: min(100%, calc((100dvh - 6rem) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  background-size: cover;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+}
+
+.controls button:hover {
+  color: #ffc93c;
+}
+
+.controls :focus-visible {
+  outline-color: #ffc93c;
+}

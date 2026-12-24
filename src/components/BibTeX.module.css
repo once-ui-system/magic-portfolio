@@ -1,0 +1,31 @@
+.box {
+  position: relative;
+  background: var(--surface);
+}
+
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.copy:hover {
+  background: var(--button-bg-hover);
+}
+
+.code {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  padding-top: 3rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--ink);
+}

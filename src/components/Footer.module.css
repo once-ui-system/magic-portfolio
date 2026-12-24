@@ -1,0 +1,49 @@
+.footer {
+  background: var(--footer-bg);
+  color: #f2f3fb;
+}
+
+.inner {
+  display: grid;
+  gap: 2rem;
+  padding-block: 3.5rem 2.5rem;
+}
+
+.name {
+  font-family: var(--font-head);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.place,
+.legal {
+  color: var(--footer-ink-2);
+}
+
+.place {
+  margin-top: 0.375rem;
+}
+
+.place time {
+  margin-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  color: #ffc93c;
+}
+
+.legal {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 60rem) {
+  .inner {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: 4rem;
+  }
+
+  .legal {
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,28 @@
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  margin-top: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid var(--line-strong);
+}
+
+.metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.metrics dt {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.metrics dd {
+  font-family: var(--font-head);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 2.125rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}

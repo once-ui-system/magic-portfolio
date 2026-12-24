@@ -1,99 +1,111 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPosts } from "@/utils/utils";
-import { Meta, Schema, AvatarGroup, Button, Column, Flex, Heading, Media, Text } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
-import { formatDate } from "@/utils/formatDate";
-import { ScrollToHash, CustomMDX } from "@/components";
-import { Metadata } from "next";
+import { AuthorList } from "@/components/AuthorList";
+import { BibTeX } from "@/components/BibTeX";
+import { Icon } from "@/components/Icon";
+import { Mdx } from "@/components/Mdx";
+import { getPublication, getPublications } from "@/lib/content";
+import { formatMonth } from "@/lib/formatDate";
+import { JsonLd, pageMetadata } from "@/lib/seo";
+import { baseURL, work } from "@/resources";
+import styles from "./page.module.css";
 
-export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "work", "projects"]);
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return getPublications().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}): Promise<Metadata> {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug) ? routeParams.slug.join('/') : routeParams.slug || '';
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const paper = getPublication((await params).slug);
+  if (!paper) return {};
 
-  const posts = getPosts(["src", "app", "work", "projects"])
-  let post = posts.find((post) => post.slug === slugPath);
-
-  if (!post) return {};
-
-  return Meta.generate({
-    title: post.metadata.title,
-    description: post.metadata.summary,
-    baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
-    path: `${work.path}/${post.slug}`,
+  return pageMetadata({
+    title: paper.title,
+    description: paper.summary,
+    path: `${work.path}/${paper.slug}`,
   });
 }
 
-export default async function Project({
-  params
-}: { params: Promise<{ slug: string | string[] }> }) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug) ? routeParams.slug.join('/') : routeParams.slug || '';
+export default async function Paper({ params }: Props) {
+  const paper = getPublication((await params).slug);
+  if (!paper) notFound();
 
-  let post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
-
-  if (!post) {
-    notFound();
-  }
-
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
+  const facts = [paper.rank, paper.format, formatMonth(paper.publishedAt)].filter(Boolean);
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l">
-      <Schema
-        as="blogPosting"
-        baseURL={baseURL}
-        path={`${work.path}/${post.slug}`}
-        title={post.metadata.title}
-        description={post.metadata.summary}
-        datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
-        image={post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
+    <article className={`wrap ${styles.page}`}>
+      <JsonLd
+        data={{
+          "@type": "ScholarlyArticle",
+          headline: paper.title,
+          abstract: paper.summary,
+          datePublished: paper.publishedAt,
+          author: paper.authors.split(/,\s*(?:and\s+)?|\s+and\s+/).map((name) => ({
+            "@type": "Person",
+            name,
+          })),
+          isPartOf: { "@type": "PublicationIssue", name: paper.venue },
+          url: `${baseURL}${work.path}/${paper.slug}`,
+          keywords: paper.topics.map((topic) => topic.label),
+          ...(paper.link && { sameAs: paper.link }),
         }}
       />
-      <Column maxWidth="xs" gap="16">
-        <Button data-border="rounded" href="/work" variant="tertiary" weight="default" size="s" prefixIcon="chevronLeft">
-          Projects
-        </Button>
-        <Heading variant="display-strong-s">{post.metadata.title}</Heading>
-      </Column>
-      {post.metadata.images.length > 0 && (
-        <Media
-          priority
-          aspectRatio="16 / 9"
-          radius="m"
-          alt="image"
-          src={post.metadata.images[0]}
-        />
-      )}
-      <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
-        <Flex gap="12" marginBottom="24" vertical="center">
-          {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="m" />}
-          <Text variant="body-default-s" onBackground="neutral-weak">
-            {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-          </Text>
-        </Flex>
-        <CustomMDX source={post.content} />
-      </Column>
-      <ScrollToHash />
-    </Column>
+      <Link href={work.path} className={styles.back}>
+        <Icon name="arrowLeft" />
+        {work.label}
+      </Link>
+
+      <header>
+        <h1 className={styles.title}>{paper.title}</h1>
+        <p className={`lead ${styles.authors}`}>
+          <AuthorList authors={paper.authors} />
+        </p>
+      </header>
+
+      <div className={styles.body}>
+        <dl className={styles.facts}>
+          <div>
+            <dt>Published in</dt>
+            <dd>
+              <b>{paper.venue}</b>
+              <br />
+              {facts.join(", ")}
+            </dd>
+          </div>
+          {paper.topics.length > 0 && (
+            <div>
+              <dt>Topics</dt>
+              {paper.topics.map((topic) => (
+                <dd key={topic.id}>
+                  <Link href={`${work.path}?topic=${topic.id}`} className={styles.topic}>
+                    {topic.label}
+                  </Link>
+                </dd>
+              ))}
+            </div>
+          )}
+          {paper.award && (
+            <div>
+              <dt>Award</dt>
+              <dd>{paper.award}</dd>
+            </div>
+          )}
+        </dl>
+
+        <div className={styles.main}>
+          <p>{paper.summary}</p>
+          {paper.content && <Mdx source={paper.content} />}
+          {paper.link && (
+            <a href={paper.link} className="button">
+              Read the paper
+              <Icon name="arrowUpRight" />
+            </a>
+          )}
+          {paper.bibtex && <BibTeX source={paper.bibtex} />}
+        </div>
+      </div>
+    </article>
   );
 }

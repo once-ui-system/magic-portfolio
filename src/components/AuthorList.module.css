@@ -1,0 +1,5 @@
+.owner {
+  font-weight: 600;
+  color: var(--mark-ink);
+  background: var(--mark);
+}

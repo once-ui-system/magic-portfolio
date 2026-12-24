@@ -1,446 +1,175 @@
-import {
-  Avatar,
-  Button,
-  Column,
-  Flex,
-  Heading,
-  Icon,
-  IconButton,
-  Media,
-  Tag,
-  Text,
-  Meta,
-  Schema
-} from "@once-ui-system/core";
-import { baseURL, about, person, social } from "@/resources";
-import TableOfContents from "@/components/about/TableOfContents";
-import styles from "@/components/about/about.module.scss";
-import React from "react";
+import type { ReactNode } from "react";
+import Image from "next/image";
+import ProtectedPeople from "@/components/ProtectedPeople";
+import { Icon } from "@/components/Icon";
+import { Metrics } from "@/components/Metrics";
+import { Portrait } from "@/components/Portrait";
+import { SocialLinks } from "@/components/SocialLinks";
+import { TableOfContents } from "@/components/TableOfContents";
+import { JsonLd, pageMetadata, personSchema } from "@/lib/seo";
+import { about, person } from "@/resources";
+import styles from "./page.module.css";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: about.title,
-    description: about.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,
-    path: about.path,
-  });
-}
+export const metadata = pageMetadata(about);
+
+const { intro, researchInterests, work, studies, technical, trainingMaterials, students, enemies } =
+  about;
+
+/** The page and its table of contents are both drawn from this list. */
+const sections: { id: string; title: string; display: boolean; body: ReactNode }[] = [
+  {
+    id: "introduction",
+    title: intro.title,
+    display: intro.display,
+    body: (
+      <div className={styles.bio}>
+        <p className="lead">{intro.description}</p>
+        {researchInterests.display && (
+          <div>
+            <h3 className={styles.itemTitle}>{researchInterests.title}</h3>
+            <ul className={styles.interests}>
+              {researchInterests.topics.map((topic) => (
+                <li key={topic}>{topic}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    ),
+  },
+  {
+    id: "work-experience",
+    title: work.title,
+    display: work.display,
+    body: (
+      <ol className={styles.timeline}>
+        {work.experiences.map((job) => (
+          <li key={job.company}>
+            <p className={styles.when}>{job.timeframe}</p>
+            <div>
+              <h3 className={styles.itemTitle}>{job.role}</h3>
+              <p>{job.company}</p>
+              <ul className={styles.notes}>
+                {job.achievements.map((achievement, index) => (
+                  <li key={index}>{achievement}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    ),
+  },
+  {
+    id: "studies",
+    title: studies.title,
+    display: studies.display,
+    body: (
+      <ol className={styles.stack}>
+        {studies.institutions.map((school, index) => (
+          <li key={index}>
+            <h3 className={styles.itemTitle}>{school.name}</h3>
+            <p className="muted">{school.description}</p>
+          </li>
+        ))}
+      </ol>
+    ),
+  },
+  {
+    id: "courses",
+    title: technical.title,
+    display: technical.display,
+    body: (
+      <ul className={styles.courses}>
+        {technical.skills.map((course) => (
+          <li key={course.title}>
+            <h3 className={styles.itemTitle}>{course.title}</h3>
+            <p className="muted small">{course.description}</p>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: "training-materials",
+    title: trainingMaterials.title,
+    display: trainingMaterials.display,
+    body: (
+      <ul className={styles.materials}>
+        {trainingMaterials.items.map((item) => (
+          <li key={item.title}>
+            <a href={item.link}>
+              <div>
+                <h3 className={styles.itemTitle}>{item.title}</h3>
+                <p className="muted small">{item.description}</p>
+              </div>
+              <Icon name="arrowUpRight" className={styles.arrow} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: "research-group",
+    title: students.title,
+    display: students.display && students.people.length > 0,
+    body: (
+      <ul className={styles.people}>
+        {students.people.map((student) => (
+          <li key={student.name}>
+            <div className={styles.photo}>
+              <Image src={student.avatar} alt={student.name} fill sizes="10rem" />
+            </div>
+            <h3 className={styles.itemTitle}>{student.name}</h3>
+            <p className="muted small">{student.description}</p>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: "enemies",
+    title: enemies.title,
+    display: enemies.display,
+    body: <ProtectedPeople endpoint="/api/enemies" />,
+  },
+];
 
 export default function About() {
-  const structure = [
-    {
-      title: about.intro.title,
-      display: about.intro.display,
-      items: [],
-    },
-    {
-      title: about.work.title,
-      display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
-    },
-    {
-      title: about.studies.title,
-      display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
-    },
-    {
-      title: about.technical.title,
-      display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
-    },
-    {
-      title: about.trainingMaterials.title,
-      display: about.trainingMaterials.display,
-      items: about.trainingMaterials.items.map((item) => item.title),
-    },
-    {
-      title: about.students.title,
-      display: about.students.display,
-      items: about.students.people.map((student) => student.name),
-    },
-  ];
+  const shown = sections.filter((section) => section.display);
+
   return (
-    <Column maxWidth="m">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        title={about.title}
-        description={about.description}
-        path={about.path}
-        image={`/api/og/generate?title=${encodeURIComponent(about.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
-      {about.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          hide="s"
-        >
-          <TableOfContents structure={structure} about={about} />
-        </Column>
-      )}
-      <Flex fillWidth mobileDirection="column" horizontal="center">
-        {about.avatar.display && (
-          <Column
-            className={styles.avatar}
-            position="sticky"
-            minWidth="160"
-            paddingX="l"
-            paddingBottom="xl"
-            gap="m"
-            flex={3}
-            horizontal="center"
-          >
-            <Avatar src={person.avatar} size="xl" />
-            <Flex gap="8" vertical="center">
-              <Icon onBackground="accent-weak" name="globe" />
-              {person.locationreal}
-            </Flex>
-            {person.languages.length > 0 && (
-              <Flex wrap gap="8">
-                {person.languages.map((language, index) => (
-                  <Tag key={language} size="l">
-                    {language}
-                  </Tag>
-                ))}
-              </Flex>
-            )}
-          </Column>
-        )}
-        <Column className={styles.blockAlign} flex={9} maxWidth={40}>
-          <Column
-            id={about.intro.title}
-            fillWidth
-            minHeight="160"
-            vertical="center"
-            marginBottom="32"
-          >
-            {about.calendar.display && (
-              <Flex
-                fitWidth
-                border="brand-alpha-medium"
-                className={styles.blockAlign}
-                style={{
-                  backdropFilter: "blur(var(--static-space-1))",
-                }}
-                background="brand-alpha-weak"
-                radius="full"
-                padding="4"
-                gap="8"
-                marginBottom="m"
-                vertical="center"
-              >
-                <Icon paddingLeft="12" name="calendar" onBackground="brand-weak" />
-                <Flex paddingX="8">Schedule a call</Flex>
-                <IconButton
-                  href={about.calendar.link}
-                  data-border="rounded"
-                  variant="secondary"
-                  icon="chevronRight"
-                />
-              </Flex>
-            )}
-            <Heading className={styles.textAlign} variant="display-strong-xl">
-              {person.name}
-            </Heading>
-            <Text
-              className={styles.textAlign}
-              variant="display-default-xs"
-              onBackground="neutral-weak"
-            >
-              {person.role}
-            </Text>
-            {social.length > 0 && (
-              <Flex className={styles.blockAlign} paddingTop="20" paddingBottom="8" gap="8" wrap horizontal="center" fitWidth data-border="rounded">
-                {social.map(
-                  (item) =>
-                    item.link && (
-                        <React.Fragment key={item.name}>
-                            <Button
-                                className="s-flex-hide"
-                                key={item.name}
-                                href={item.link}
-                                prefixIcon={item.icon}
-                                label={item.name}
-                                size="s"
-                                weight="default"
-                                variant="secondary"
-                            />
-                            <IconButton
-                                className="s-flex-show"
-                                size="l"
-                                key={`${item.name}-icon`}
-                                href={item.link}
-                                icon={item.icon}
-                                variant="secondary"
-                            />
-                        </React.Fragment>
-                    ),
-                )}
-              </Flex>
-            )}
-            {about.metrics.display && (
-              <Flex
-                className={`${styles.metricsGrid} ${styles.blockAlign}`}
-                fillWidth
-                paddingTop="24"
-                gap="20"
-                wrap
-                horizontal="center"
-              >
-                {about.metrics.items.map((metric) => (
-                  <Column
-                    key={metric.label}
-                    className={styles.metricItem}
-                    gap="8"
-                    horizontal="center"
-                  >
-                    <Flex
-                      className={styles.metricValue}
-                      horizontal="center"
-                      vertical="center"
-                    >
-                      {metric.value}
-                    </Flex>
-                    <Text
-                      className={styles.metricLabel}
-                      variant="label-default-s"
-                      onBackground="neutral-weak"
-                    >
-                      {metric.label}
-                    </Text>
-                  </Column>
-                ))}
-              </Flex>
-            )}
-          </Column>
+    <div className={`wrap ${styles.page}`}>
+      <JsonLd data={personSchema} />
 
-          {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="m">
-              {about.intro.description}
-            </Column>
-          )}
+      <div className={styles.portrait}>
+        <Portrait priority />
+      </div>
 
-          {about.researchInterests.display && (
-            <Flex fillWidth gap="8" wrap marginBottom="40" data-border="rounded">
-              {about.researchInterests.topics.map((topic) => (
-                <Button
-                  key={topic}
-                  label={topic}
-                  size="s"
-                  weight="default"
-                  variant="secondary"
-                  aria-disabled="true"
-                  style={{ pointerEvents: "none", cursor: "default" }}
-                />
-              ))}
-            </Flex>
-          )}
+      <header className={styles.intro}>
+        <h1 className="display">{person.name}</h1>
+        <p className="lead">{person.role}</p>
+        <SocialLinks />
+        <p className={`small ${styles.facts}`}>
+          {person.locationreal}
+          {person.languages.length > 0 && <>. Speaks {person.languages.join(" and ")}.</>}
+        </p>
+        <Metrics />
+      </header>
 
-          {about.work.display && (
-            <>
-              <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
-                {about.work.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Flex fillWidth horizontal="space-between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Flex>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                    </Text>
-                    <Column as="ul" gap="16">
-                      {experience.achievements.map((achievement: React.ReactNode, index: number) => (
-                        <Text
-                          as="li"
-                          variant="body-default-m"
-                          key={`${experience.company}-${index}`}
-                        >
-                          {achievement}
-                        </Text>
-                      ))}
-                    </Column>
-                    {experience.images.length > 0 && (
-                      <Flex fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                        {experience.images.map((image, index) => (
-                          <Flex
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            //@ts-ignore
-                            minWidth={image.width}
-                            //@ts-ignore
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              //@ts-ignore
-                              sizes={image.width.toString()}
-                              //@ts-ignore
-                              alt={image.alt}
-                              //@ts-ignore
-                              src={image.src}
-                            />
-                          </Flex>
-                        ))}
-                      </Flex>
-                    )}
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
+      <div className={styles.contents}>
+        <TableOfContents entries={shown.map(({ id, title }) => ({ id, title }))} />
+      </div>
 
-          {about.studies.display && (
-            <>
-              <Heading as="h2" id={about.studies.title} variant="display-strong-s" marginBottom="m">
-                {about.studies.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
-
-          {about.technical.display && (
-            <>
-              <Heading
-                as="h2"
-                id={about.technical.title}
-                variant="display-strong-s"
-                marginBottom="40"
-              >
-                {about.technical.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.technical.skills.map((skill, index) => (
-                  <Column key={`${skill}-${index}`} fillWidth gap="4">
-                    <Text id={skill.title} variant="heading-strong-l">{skill.title}</Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {skill.description}
-                    </Text>
-                    {skill.images && skill.images.length > 0 && (
-                      <Flex fillWidth paddingTop="m" gap="12" wrap>
-                        {skill.images.map((image, index) => (
-                          <Flex
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            //@ts-ignore
-                            minWidth={image.width}
-                            //@ts-ignore
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              //@ts-ignore
-                              sizes={image.width.toString()}
-                              //@ts-ignore
-                              alt={image.alt}
-                              //@ts-ignore
-                              src={image.src}
-                            />
-                          </Flex>
-                        ))}
-                      </Flex>
-                    )}
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
-
-          {about.trainingMaterials.display && (
-            <>
-              <Heading
-                as="h2"
-                id={about.trainingMaterials.title}
-                variant="display-strong-s"
-                marginBottom="40"
-              >
-                {about.trainingMaterials.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.trainingMaterials.items.map((item) => (
-                  <Column key={item.title} fillWidth gap="4">
-                    <Text id={item.title} variant="heading-strong-l">
-                      {item.link ? <a href={item.link}>{item.title}</a> : item.title}
-                    </Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {item.description}
-                    </Text>
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
-
-          {about.students.display && about.students.people.length > 0 && (
-            <>
-              <Heading
-                as="h2"
-                id={about.students.title}
-                variant="display-strong-s"
-                marginBottom="m"
-              >
-                {about.students.title}
-              </Heading>
-              <Column fillWidth gap="12" marginBottom="40">
-                {about.students.people.map((student) => (
-                  <Flex
-                    key={student.name}
-                    fillWidth
-                    border="neutral-medium"
-                    radius="m"
-                    padding="16"
-                    gap="16"
-                    vertical="center"
-                  >
-                    <Avatar src={student.avatar} size="xl" />
-                    <Column gap="4">
-                      <Text id={student.name} variant="heading-strong-l">
-                        {student.name}
-                      </Text>
-                      {student.description && (
-                        <Text variant="body-default-m" onBackground="neutral-weak">
-                          {student.description}
-                        </Text>
-                      )}
-                    </Column>
-                  </Flex>
-                ))}
-              </Column>
-            </>
-          )}
-
-        </Column>
-      </Flex>
-    </Column>
+      <div className={styles.sections}>
+        {shown.map(({ id, title, body }) => (
+          <section key={id} id={id}>
+            <h2 className="title">{title}</h2>
+            {body}
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }

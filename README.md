@@ -1,91 +1,67 @@
-# Magic Portfolio
+# Ho Viet Duc Luong – Portfolio
 
-Magic Portfolio is a simple, clean, beginner-friendly portfolio template. It supports an MDX-based content system for projects and blog posts, an about / CV page and a gallery.
+Personal site with publications, books, teaching and a photo gallery.
+Built with [Next.js](https://nextjs.org) and hosted on Vercel.
 
-View the demo [here](https://demo.magic-portfolio.com).
+## Run it
 
-![Magic Portfolio](public/images/og/home.jpg)
-
-## Getting started
-
-**1. Clone the repository**
-```
-git clone https://github.com/once-ui-system/magic-portfolio.git
-```
-
-**2. Install dependencies**
 ```
 npm install
-```
-
-**3. Run dev server**
-```
 npm run dev
 ```
 
-**4. Edit config**
-```
-src/resources/once-ui.config.js
-```
+## Edit the content
 
-**5. Edit content**
-```
-src/resources/content.js
-```
+| What | Where |
+| --- | --- |
+| Name, links, metrics, About page, gallery, donation text | `src/resources/content.js` |
+| Publications | `src/app/work/projects/*.mdx` and `public/bib/*.bib` |
+| Books | `src/app/blog/posts/*.mdx` |
+| Colors and type | `src/app/globals.css` |
 
-**6. Create blog posts / projects**
-```
-Add a new .mdx file to src/app/blog/posts or src/app/work/projects
-```
+### Add a publication
 
-Magic Portfolio was built with [Once UI](https://once-ui.com) for [Next.js](https://nextjs.org). It requires Node.js v18.17+.
+1. Create `src/app/work/projects/<slug>.mdx`:
 
-## Documentation
+   ```
+   ---
+   title: "Paper title"
+   summary: "One or two sentences."
+   link: "https://doi.org/..."
+   authors: "First Author, Ho Viet Duc Luong"
+   publishedAt: "2026-07-15"
+   type: "conference"
+   venue: "GECCO 2026"
+   rank: "CORE A"
+   topics: [optimization, evolutionary, networks]
+   ---
+   ```
 
-Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfolio/quick-start)
+2. Save its BibTeX as `public/bib/<slug>.bib`, with the same slug.
 
-## Features
+The page sorts papers by `publishedAt` and groups them by year.
 
-### Once UI
-- All tokens, components & features of [Once UI](https://once-ui.com)
+| Field | Values |
+| --- | --- |
+| `type` | `journal` or `conference` |
+| `topics` | Any number of labels. Methods: `optimization`, `evolutionary`, `multi-objective`, `multitask`, `exact`, `learning`. Applications: `networks`, `robotics`, `health` |
+| `rank`, `impactFactor`, `format`, `award` | Optional, for example `Q1`, `8.0`, `Full paper`, `Best Paper Award nominee` |
 
-### SEO
-- Automatic open-graph and X image generation with next/og
-- Automatic schema and metadata generation based on the content file
+To add or rename a label, edit `work.topicGroups` in `content.js`.
 
-### Design
-- Responsive layout optimized for all screen sizes
-- Timeless design without heavy animations and motion
-- Endless customization options through [data attributes](https://once-ui.com/docs/theming)
+`type` and `venue` fall back to the `.bib` file when they are left out.
 
-### Content
-- Render sections conditionally based on the content file
-- Enable or disable pages for blog, work, gallery and about / CV
-- Generate and display social links automatically
-- Set up password protection for URLs
+### Add a photo
 
-### Localization
-- A localized, earlier version of Magic Portfolio is available with the next-intl library
-- To use localization, switch to the 'i18n' branch
+Put the file in `public/images/gallery` and add its `src` and `alt` to `gallery.images` in
+`content.js`. The layout reads the size from the file.
 
-## Creators
+## Settings
 
-Lorant One: [Threads](https://www.threads.net/@lorant.one) / [LinkedIn](https://www.linkedin.com/in/lorant-one/)
-
-## Get involved
-
-- Join the Design Engineers Club on [Discord](https://discord.com/invite/5EyAQ4eNdS) and share your project with us!
-- Deployed your docs? Share it on the [Once UI Hub](https://once-ui.com/hub) too! We feature our favorite apps on our landing page.
+See `.env.example`. On Vercel the site address is detected automatically. Set
+`NEXT_PUBLIC_SITE_URL` when you use a custom domain that is not the project's main one.
 
 ## License
 
-Distributed under the CC BY-NC 4.0 License.
-- Attribution is required.
-- Commercial usage is not allowed.
-- You can extend the license to [Dopler CC](https://dopler.app/license) by purchasing a [Once UI Pro](https://once-ui.com/pricing) license.
-
-See `LICENSE.txt` for more information.
-
-## Deploy with Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&project-name=portfolio&repository-name=portfolio&redirect-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&demo-title=Magic%20Portfolio&demo-description=Showcase%20your%20designers%20or%20developer%20portfolio&demo-url=https%3A%2F%2Fdemo.magic-portfolio.com&demo-image=%2F%2Fraw.githubusercontent.com%2Fonce-ui-system%2Fmagic-portfolio%2Fmain%2Fpublic%2Fimages%2Fog%2Fhome.jpg)
+Started from [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) by Once UI,
+licensed under CC BY-NC 4.0, and since redesigned. See `LICENSE`.

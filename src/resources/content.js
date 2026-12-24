@@ -1,5 +1,3 @@
-import { Logo } from "@once-ui-system/core";
-
 const person = {
   firstName: "Ho Viet",
   lastName: "Duc Luong",
@@ -14,71 +12,26 @@ const person = {
   languages: ["English", "Vietnamese"], // optional: Leave the array empty if you don't want to display languages
 };
 
-// const newsletter = {
-//   display: true,
-//   title: <>Donate to {person.lastName}'s Work</>,
-//   description: (
-//     <>
-//       If you appreciate my work and want to support my research, consider donating.
-//       <br />
-//       Your contributions will help me continue my research and share my findings with the community.  
-//       <br />
-//       Through Internet banking at BIDV, account number 0853788995.
-//     </>
-//   ),
-// };
 const newsletter = {
   display: true,
   title: <>Donate to {person.lastName}&apos;s Work</>,
   description: (
     <>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 28,
-          flexWrap: "wrap",          // mobile sẽ tự xuống hàng
-          marginTop: 8,
-        }}
-      >
-        {/* Left: text */}
-        <div style={{ maxWidth: 560, textAlign: "center" }}>
-          If you appreciate my work and want to support my research, consider donating.
-          Your contributions will help me continue my research and share my findings with the
-          community.
-          <br />
-          Through Internet banking at BIDV, account number 0853788995.
-        </div>
-
-        {/* Right: bigger QR */}
-        <div style={{ flex: "0 0 auto" }}>
-          <img
-            src="/images/gallery/bidv-qr.jpg"
-            alt="BIDV donation QR"
-            width={240}
-            height={240}
-            style={{
-              width: 240,
-              height: 240,
-              objectFit: "cover",
-              borderRadius: 16,
-              border: "1px solid rgba(0,0,0,0.08)",
-              boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
-              background: "white",
-            }}
-          />
-        </div>
-      </div>
+      If you appreciate my work and want to support my research, consider donating.
+      Your contributions will help me continue my research and share my findings with the
+      community.
     </>
   ),
+  account: "Through Internet banking at BIDV, account number 0853788995.",
+  qr: {
+    src: "/images/gallery/bidv-qr.jpg",
+    alt: "BIDV donation QR",
+  },
 };
-
-
 
 const social = [
   // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
+  // To use a new icon, add it to src/components/Icon.tsx
   {
     name: "Scholar",
     icon: "scholar",
@@ -113,16 +66,10 @@ const social = [
 
 const home = {
   path: "/",
-  image: "/images/og/home.png",
   label: "Home",
   title: `${person.name}’s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
   headline: <>Struggling means you are learning</>,
-  featured: {
-    display: false,
-    title: <>Luong Ho</>,
-    href: "",
-  },
   subline: (
     <>
       I&apos;m {person.name}, currently a Junior Lecturer at SoICT, HUST, focusing on AI-powered optimization.
@@ -135,17 +82,6 @@ const about = {
   label: "About",
   title: `About – ${person.name}`,
   description: `Meet ${person.name}, ${person.role} from ${person.locationreal}`,
-  tableOfContent: {
-    display: true,
-    subItems: false,
-  },
-  avatar: {
-    display: true,
-  },
-  calendar: {
-    display: true,
-    link: "mailto:luonghvd@soict.hust.edu.vn",
-  },
   metrics: {
     display: true,
     items: [
@@ -203,7 +139,6 @@ const about = {
         achievements: [
           <>A lecturer in training.</>,
         ],
-        images: [],
       },
       {
         company: "Computational Intelligence and Optimization Lab, International Research Center on Artificial Intelligence (BKAI), SoICT, HUST",
@@ -213,7 +148,6 @@ const about = {
           <>Optimization algorithms theory and applications.</>,
           <>My instructor: <a href="https://users.soict.hust.edu.vn/binhht"> Prof. Huynh Thi Thanh Binh</a></>
         ],
-        images: [],
       },
       {
         company: "Modern Computer Networks and Communications Technology Lab, HUST",
@@ -223,7 +157,6 @@ const about = {
           <>Algorithms for resource management in beyond-5G communication systems.</>,
           <>My instructor: <a href="https://sites.google.com/site/chientrinhvn/home"> Dr. Trinh Van Chien</a></>
         ],
-        images: [],
       },
     ],
   },   
@@ -253,39 +186,26 @@ of Vingroup Innovation Foundation (VINIF), code VINIF.2024.ThS.32. </>,
       {
         title: "Applied Algorithms",
         description: <>Introduction to algorithms and data structures, with a focus on practical applications and problem-solving techniques.</>,
-
-        // optional: leave the array empty if you don't want to display images
-        images: [],
       },
       {
         title: "Object-Oriented Programming",
         description: <>Introduction to object-oriented programming concepts, including classes, inheritance, and polymorphism.</>,
-        // optional: leave the array empty if you don't want to display images
-        images: [],
       },
       // {
       //   title: "Discrete Math",
       //   description: <>Introduction to discrete mathematical structures and reasoning, including logic, sets, relations, functions, combinatorics, graph theory, and proof techniques.</>,
-      //   // optional: leave the array empty if you don't want to display images
-      //   images: [],
       // },
       {
         title: "Programming Technique",
         description: <>Introduction to programming techniques in C/C++ languages.</>,
-        // optional: leave the array empty if you don't want to display images
-        images: [],
       },
       {
         title: "Database",
         description: <>Practice with relational DBMS.</>,
-        // optional: leave the array empty if you don't want to display images
-        images: [],
       },
       {
         title: "Introduction to Programming",
         description: <>Introduction to programming concepts, including variables, control structures, and basic algorithms.</>,
-        // optional: leave the array empty if you don't want to display images
-        images: [],
       },
     ],
   },
@@ -323,7 +243,7 @@ of Vingroup Innovation Foundation (VINIF), code VINIF.2024.ThS.32. </>,
       {
         name: "Pham Cong Hoang",
         avatar: "/images/students/PhamCongHoang.png",
-        description: <>DSAI K69. Vibe President, 1st author in paper with absolute 4 submitted (hope) at ICLR27.</>,
+        description: <>DSAI K69. Vibe President. 1st author of a paper accepted at ICLR 2027 with an absolute score of 4.</>,
       },
       {
         name: "Vu Van An",
@@ -334,7 +254,12 @@ of Vingroup Innovation Foundation (VINIF), code VINIF.2024.ThS.32. </>,
         name: "Nguyen Tran Minh Nhat",
         avatar: "/images/students/NguyenTranMinhNhat.jpg",
         description: <>ICT K68.</>,
-      }
+      },
+      {
+        name: "Dang Huu Khanh",
+        avatar: "/images/students/DangHuuKhanh.jpg",
+        description: <>IT1 K68. 1st author of a paper accepted at ICLR 2027.</>,
+      },
     ],
   },
   enemies: {
@@ -358,6 +283,29 @@ const work = {
   label: "Publications",
   title: `Publications – ${person.name}`,
   description: `List of research papers and conference publications by ${person.name}`,
+  // Labels used to filter the papers. A paper can carry any number of them,
+  // listed in the "topics" field of its .mdx file.
+  topicGroups: [
+    {
+      label: "Methods",
+      topics: [
+        { id: "optimization", label: "Optimization" },
+        { id: "evolutionary", label: "Evolutionary computation" },
+        { id: "multi-objective", label: "Multi-objective" },
+        { id: "multitask", label: "Multitask & transfer" },
+        { id: "exact", label: "Exact & graph algorithms" },
+        { id: "learning", label: "Machine learning" },
+      ],
+    },
+    {
+      label: "Applications",
+      topics: [
+        { id: "networks", label: "Wireless & IoT networks" },
+        { id: "robotics", label: "Robotics & logistics" },
+        { id: "health", label: "Health & molecules" },
+      ],
+    },
+  ],
 };
 
 const gallery = {
@@ -365,165 +313,131 @@ const gallery = {
   label: "Gallery",
   title: `Photo gallery – ${person.name}`,
   description: `A photo collection by ${person.name}`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
   images: [
     {
       src: "/images/gallery/Hoitotnghiep.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Friends around a graduate under the parabola gate",
     },
     {
       src: "/images/gallery/CIOtotnghiep.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Large group photo at graduation under the parabola gate",
     },
     {
       src: "/images/gallery/svnckh26.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Three people at the HUST student research conference 2026",
     },
     {
       src: "/images/gallery/Gecco26deadline.JPEG",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Team dinner around the GECCO 2026 deadline",
     },
     {
       src: "/images/gallery/marinabay2025.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Portrait in front of Marina Bay Sands, Singapore, 2025",
     },
     {
       src: "/images/gallery/Meta2026.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Group photo behind the Meta sign, 2026",
     },
     {
       src: "/images/gallery/30soict-hopxuong.JPEG",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Choir on stage at the 30th anniversary of SoICT",
     },
     {
       src: "/images/gallery/metaSGP2026.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Collage from the Facebook Wall at Meta Singapore, 2026",
     },
     {
       src: "/images/gallery/ChangiCrown2026.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Collage of a hotel stay at Changi, Singapore, 2026",
     },
     {
       src: "/images/gallery/MarinaBay2026.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Collage of the Marina Bay skyline, Singapore, 2026",
     },
     {
       src: "/images/gallery/Professor2025.PNG",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Three people with flowers and a certificate in a rose garden, 2025",
     },
     {
       src: "/images/gallery/camranh2025.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Family photo on a lawn in Cam Ranh, 2025",
     },
     {
       src: "/images/gallery/soict2025.JPEG",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Certificate ceremony on stage at SOICT 2025",
     },
     {
       src: "/images/gallery/SVNCKH2025.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Three people at the HUST student research conference 2025",
     },
     {
       src: "/images/gallery/30soictprofBinh.JPEG",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Three people at the SoICT 30th anniversary exhibition",
     },
     {
       src: "/images/gallery/DamCuoiThayChien.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Group photo with the couple at a wedding",
     },
     {
       src: "/images/gallery/sinno-bd23.png",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Listening from the audience at a 2023 event",
     },
     {
       src: "/images/gallery/haidilao.PNG",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Celebration with flowers at a Haidilao restaurant",
     },
     {
       src: "/images/gallery/asiaccs1.png",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Conference banquet table at AsiaCCS",
     },
     {
       src: "/images/gallery/sinno.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Team portrait in white polo shirts on a dark backdrop",
     },
     {
       src: "/images/gallery/BPAThanksParty.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Three people holding award certificates",
     },
     {
       src: "/images/gallery/MomGrandma.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Family portrait of three generations",
     },
     {
       src: "/images/gallery/twochildren.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "The two-volume Toán THCS book set",
     },
     {
       src: "/images/gallery/KienGraduation.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Friends with a graduate in front of building C1",
     },
     {
       src: "/images/gallery/graduation.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Graduates with flowers on campus",
     },
     {
       src: "/images/gallery/nhoque.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Portrait on a boat on the Nho Que river",
     },
     {
       src: "/images/gallery/VinhandMsLanThanh.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Three people at the Cuu Phan 2024 reunion",
     },
     {
       src: "/images/gallery/Taxua.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Sunrise over a sea of clouds in Ta Xua",
     },
     {
       src: "/images/gallery/cupPhan.JPG",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Trophy and medals on a table",
     },
     {
       src: "/images/gallery/ChauinSonLa.jpg",
-      alt: "image",
-      orientation: "vertical",
+      alt: "Two people by a river in Son La",
     },
     {
       src: "/images/gallery/Champion.jpg",
-      alt: "image",
-      orientation: "horizontal",
+      alt: "Volleyball teams on court after a tournament",
     },
-    
   ],
 };
 

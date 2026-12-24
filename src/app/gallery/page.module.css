@@ -1,0 +1,7 @@
+.page {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--section);
+}
+
+.page h1 {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}

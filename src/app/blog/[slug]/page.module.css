@@ -1,0 +1,70 @@
+.page {
+  padding-block: clamp(2rem, 5vw, 3.5rem) var(--section);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  color: var(--link);
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.body {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.aside {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  max-width: 18rem;
+}
+
+.aside :global(.button) {
+  justify-content: center;
+}
+
+.main {
+  min-width: 0;
+}
+
+.title {
+  max-width: 46rem;
+  font-family: var(--font-head);
+  font-stretch: 110%;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  /* Room for stacked Vietnamese diacritics. */
+  line-height: 1.22;
+  letter-spacing: -0.024em;
+}
+
+.main > :global(.lead) {
+  margin-top: 1rem;
+}
+
+.authors {
+  margin-block: 1.25rem 3rem;
+}
+
+@media (min-width: 60rem) {
+  .body {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 5rem;
+  }
+
+  .aside {
+    position: sticky;
+    top: calc(var(--header) + 2rem);
+    align-self: start;
+    max-width: none;
+  }
+}

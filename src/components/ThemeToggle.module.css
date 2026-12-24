@@ -1,0 +1,26 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.625rem;
+  font-size: 1.1875rem;
+  color: var(--ink-2);
+  transition: color 0.15s;
+}
+
+.toggle:hover {
+  color: var(--ink);
+}
+
+.sun {
+  display: none;
+}
+
+:global([data-theme="dark"]) .sun {
+  display: block;
+}
+
+:global([data-theme="dark"]) .moon {
+  display: none;
+}

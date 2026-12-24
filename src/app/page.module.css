@@ -1,0 +1,157 @@
+/* Hero */
+
+.hero {
+  position: relative;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.heroText {
+  position: relative;
+  z-index: 1;
+  padding-block: 2.75rem 2rem;
+}
+
+.headline {
+  max-width: 8.6em;
+  font-size: clamp(2.625rem, 7.4vw, 6.25rem);
+  line-height: 0.98;
+}
+
+.subline {
+  max-width: 33rem;
+  text-wrap: balance;
+  margin-top: 1.5rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    display: grid;
+    align-items: center;
+    min-height: min(50rem, calc(100svh - var(--header)));
+    padding-bottom: 0;
+  }
+
+  /* Lets clicks through to the map everywhere except on the text itself. */
+  .heroText {
+    pointer-events: none;
+  }
+
+  .buttons {
+    width: fit-content;
+    pointer-events: auto;
+  }
+}
+
+/* Identity */
+
+.identity {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: var(--section);
+}
+
+.identityText {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+}
+
+.name {
+  font-family: var(--font-head);
+  font-stretch: 116%;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+@media (min-width: 60rem) {
+  .identity {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 5rem;
+  }
+}
+
+/* Latest publications */
+
+.topics {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.topics h3 {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.topics a {
+  display: block;
+  padding-block: 0.1875rem;
+  color: var(--ink-2);
+}
+
+.topics a:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 60rem) {
+  .topics ul {
+    display: block;
+  }
+}
+
+.more {
+  margin-top: 1rem;
+}
+
+/* Books */
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .books {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.book {
+  display: block;
+}
+
+.book h3 {
+  margin-top: 0.875rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.book:hover h3 {
+  color: var(--link);
+}
+
+.book p {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}

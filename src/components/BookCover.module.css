@@ -1,0 +1,16 @@
+.cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7 / 10;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.cover img {
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+a:hover > .cover img {
+  transform: scale(1.03);
+}

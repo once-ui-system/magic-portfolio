@@ -1,0 +1,81 @@
+.page {
+  padding-block: clamp(2rem, 5vw, 3.5rem) var(--section);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  color: var(--link);
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.title {
+  max-width: 60rem;
+  font-family: var(--font-head);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.authors {
+  max-width: 52rem;
+  margin-top: 1.25rem;
+}
+
+.body {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1.5px solid var(--line-strong);
+}
+
+.facts {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.facts dt {
+  color: var(--ink-3);
+}
+
+.topic {
+  color: var(--link);
+  font-weight: 500;
+}
+
+.topic:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.main {
+  display: grid;
+  justify-items: start;
+  gap: 1.75rem;
+  max-width: 46rem;
+  min-width: 0;
+}
+
+.main > :last-child:not(:first-child) {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 60rem) {
+  .body {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}

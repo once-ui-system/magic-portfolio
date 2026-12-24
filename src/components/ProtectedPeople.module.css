@@ -1,0 +1,43 @@
+.form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.error {
+  min-height: 1.65em;
+  color: var(--red);
+}
+
+.list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.list img {
+  object-fit: cover;
+}
+
+.list h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}

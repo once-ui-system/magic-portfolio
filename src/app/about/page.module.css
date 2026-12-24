@@ -1,0 +1,225 @@
+.page {
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(2rem, 6vw, 4rem) var(--section);
+}
+
+.portrait {
+  max-width: 13rem;
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.facts {
+  color: var(--ink-2);
+}
+
+.sections > section {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.sections > section:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 60rem) {
+  /*
+   * The portrait and the contents share the left column. The flexible second
+   * row takes up whatever the intro needs beyond the height of the portrait.
+   */
+  .page {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 5rem;
+  }
+
+  .portrait {
+    max-width: none;
+  }
+
+  .intro {
+    grid-area: 1 / 2 / 3 / 3;
+    align-content: center;
+  }
+
+  .contents {
+    grid-area: 2 / 1 / 4 / 2;
+  }
+
+  .contents > * {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+  }
+
+  .sections {
+    grid-area: 3 / 2;
+  }
+}
+
+.itemTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.bio {
+  display: grid;
+  gap: 2rem;
+  max-width: 46rem;
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.interests li {
+  padding: 0.25rem 0.75rem;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Work */
+
+.timeline,
+.stack {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 50rem;
+}
+
+.timeline > li {
+  display: grid;
+  gap: 0.25rem 2rem;
+}
+
+.when {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.notes {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+}
+
+.notes a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 48rem) {
+  .timeline > li {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+/* Courses */
+
+.courses {
+  display: grid;
+  gap: 2rem 3rem;
+}
+
+@media (min-width: 48rem) {
+  .courses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.courses p,
+.materials p {
+  margin-top: 0.25rem;
+}
+
+/* Training materials */
+
+.materials li + li {
+  border-top: 1px solid var(--line);
+}
+
+.materials a {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 1.25rem;
+}
+
+.materials li:first-child a {
+  padding-top: 0;
+}
+
+.materials a > div {
+  max-width: 44rem;
+}
+
+.materials a:hover .itemTitle {
+  color: var(--link);
+}
+
+.arrow {
+  flex: none;
+  margin-top: 0.25rem;
+  font-size: 1.25rem;
+  color: var(--link);
+  transition: transform 0.15s;
+}
+
+.materials a:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Research group */
+
+.people {
+  display: grid;
+  gap: 2rem 3rem;
+}
+
+.people li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.photo {
+  position: relative;
+  grid-row: 1 / span 2;
+  width: 5.5rem;
+  height: 5.5rem;
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+.photo img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Edge for portraits shot on white. */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}

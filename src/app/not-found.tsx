@@ -1,15 +1,15 @@
-import { Column, Heading, Text } from "@once-ui-system/core";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <Column as="section" fill center paddingBottom="160">
-      <Text marginBottom="s" variant="display-strong-xl">
-        404
-      </Text>
-      <Heading marginBottom="l" variant="display-default-xs">
-        Page Not Found
-      </Heading>
-      <Text onBackground="neutral-weak">The page you are looking for does not exist.</Text>
-    </Column>
+    <div className="wrap" style={{ display: "grid", gap: "1.25rem", paddingBlock: "var(--section)" }}>
+      <h1 className="display">Page not found</h1>
+      <p className="lead">The page you are looking for does not exist.</p>
+      <p>
+        <Link href="/" className="button">
+          Go to the home page
+        </Link>
+      </p>
+    </div>
   );
 }

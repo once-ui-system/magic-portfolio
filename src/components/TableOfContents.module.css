@@ -1,0 +1,44 @@
+.card {
+  padding: 1.125rem 0 0.75rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.title {
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.list {
+  margin-top: 0.5rem;
+}
+
+.list a {
+  position: relative;
+  display: block;
+  padding: 0.4375rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.list a:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.list a[aria-current] {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.list a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0.375rem auto 0.375rem -1px;
+  width: 3px;
+  background: var(--red);
+}

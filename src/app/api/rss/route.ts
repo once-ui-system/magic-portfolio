@@ -1,14 +1,11 @@
-import { getPosts } from '@/utils/utils';
+import { getBooks } from '@/lib/content';
 import { baseURL, blog, person } from '@/resources';
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
-  const posts = getPosts(['src', 'app', 'blog', 'posts']);
-  
-  // Sort posts by date (newest first)
-  const sortedPosts = posts.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
-  });
+  const books = getBooks();
 
   // Generate RSS XML
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -27,15 +24,15 @@ export async function GET() {
       <title>${blog.title}</title>
       <link>${baseURL}/blog</link>
     </image>
-    ${sortedPosts.map(post => `
+    ${books.map(book => `
     <item>
-      <title>${post.metadata.title}</title>
-      <link>${baseURL}/blog/${post.slug}</link>
-      <guid>${baseURL}/blog/${post.slug}</guid>
-      <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
-      <description><![CDATA[${post.metadata.summary}]]></description>
-      ${post.metadata.image ? `<enclosure url="${baseURL}${post.metadata.image}" type="image/jpeg" />` : ''}
-      ${post.metadata.tag ? `<category>${post.metadata.tag}</category>` : ''}
+      <title>${book.title}</title>
+      <link>${baseURL}/blog/${book.slug}</link>
+      <guid>${baseURL}/blog/${book.slug}</guid>
+      <pubDate>${new Date(book.publishedAt).toUTCString()}</pubDate>
+      <description><![CDATA[${book.tag}]]></description>
+      ${book.image ? `<enclosure url="${baseURL}${book.image}" type="image/jpeg" />` : ''}
+      ${book.tag ? `<category>${book.tag}</category>` : ''}
       <author>${person.email || 'noreply@example.com'} (${person.name})</author>
     </item>`).join('')}
   </channel>
