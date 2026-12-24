@@ -119,13 +119,7 @@ export function TagFilter({ tags, posts, children }: TagFilterProps) {
       {active && (
         <Grid columns="2" s={{ columns: 1 }} fillWidth marginBottom="40" gap="16">
           {filtered.map((post) => (
-            <Post
-              key={post.slug}
-              post={post}
-              thumbnail
-              direction="column"
-              number={post.number}
-            />
+            <Post key={post.slug} post={post} thumbnail direction="column" number={post.number} />
           ))}
         </Grid>
       )}
