@@ -244,6 +244,9 @@ const features: FeaturesConfig = {
   // "Nº 07" on posts and projects, on their cards and pages. The oldest is number 1, so a new one
   // never renumbers the rest. Default: false
   numbering: false,
+  // On the work page, the cover of a project with three `story` panels in its front matter splits
+  // and turns into them on scroll. Projects without a story keep the carousel. Default: true
+  projectStory: true,
 };
 
 export {

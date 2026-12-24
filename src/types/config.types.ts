@@ -206,6 +206,11 @@ export type FeaturesConfig = {
   galleryCaptions?: boolean;
   /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
   numbering?: boolean;
+  /**
+   * On the work page, the cover of a project with three `story` panels in its front matter splits
+   * and turns into them on scroll, in place of the carousel. Default true.
+   */
+  projectStory?: boolean;
 };
 
 /**
