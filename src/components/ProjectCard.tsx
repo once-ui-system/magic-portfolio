@@ -20,6 +20,8 @@ interface ProjectCardProps {
   description: string;
   avatars: { src: string; "aria-label"?: string }[];
   link: string;
+  /** "Nº 07", from getNumberLabels("work") */
+  number?: string;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -30,6 +32,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   description,
   avatars,
   link,
+  number,
 }) => {
   return (
     <Column fillWidth gap="m">
@@ -49,12 +52,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         gap="l"
       >
         {title && (
-          <Flex flex={5}>
+          <Column flex={5} gap="8">
+            {number && (
+              <Text textVariant="code-default-s" onBackground="neutral-weak">
+                {number}
+              </Text>
+            )}
             {/* A card title, not a section of the page: keep it out of "On this page" */}
             <Heading as="h2" wrap="balance" textVariant="heading-strong-xl" data-exclude-nav>
               {title}
             </Heading>
-          </Flex>
+          </Column>
         )}
         {(avatars?.length > 0 || description?.trim() || hasContent) && (
           <Column flex={7} gap="16">

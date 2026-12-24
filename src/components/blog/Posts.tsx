@@ -1,3 +1,4 @@
+import { getNumberLabels } from "@/utils/numbering";
 import { getPosts } from "@/utils/utils";
 import { Grid } from "@once-ui-system/core";
 import Post from "./Post";
@@ -28,6 +29,7 @@ export function Posts({
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
+  const numbers = getNumberLabels("blog");
   const displayedBlogs = range
     ? sortedBlogs.slice(range[0] - 1, range.length === 2 ? range[1] : sortedBlogs.length)
     : sortedBlogs;
@@ -48,6 +50,7 @@ export function Posts({
               post={{ slug: post.slug, metadata: post.metadata }}
               thumbnail={thumbnail}
               direction={direction}
+              number={numbers[post.slug]}
             />
           ))}
         </Grid>

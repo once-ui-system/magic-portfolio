@@ -84,6 +84,7 @@ Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfo
 - Generate and display social links automatically
 - Set up password protection for URLs
 - Give gallery photos a `title` and `year` in `src/resources/content.tsx` to caption them on hover and in the viewer
+- Number posts and projects ("Nº 07") by setting `features.numbering` to `true` in `src/resources/once-ui.config.ts`
 - Write math in posts with LaTeX between `$$` signs, rendered with KaTeX
 
 ### Newsletter

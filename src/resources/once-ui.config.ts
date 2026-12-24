@@ -241,6 +241,9 @@ const features: FeaturesConfig = {
   // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
   // a title (gallery.images in content.tsx) show none. Default: true
   galleryCaptions: true,
+  // "Nº 07" on posts and projects, on their cards and pages. The oldest is number 1, so a new one
+  // never renumbers the rest. Default: false
+  numbering: false,
 };
 
 export {

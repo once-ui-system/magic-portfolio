@@ -11,9 +11,11 @@ interface PostProps {
   };
   thumbnail: boolean;
   direction?: "row" | "column";
+  /** "Nº 07", from getNumberLabels("blog") */
+  number?: string;
 }
 
-export default function Post({ post, thumbnail, direction }: PostProps) {
+export default function Post({ post, thumbnail, direction, number }: PostProps) {
   return (
     <Card
       fillWidth
@@ -61,10 +63,24 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
           <Text textVariant="heading-strong-l" wrap="balance">
             {post.metadata.title}
           </Text>
-          {post.metadata.tag && (
-            <Text textVariant="label-strong-s" onBackground="neutral-weak">
-              {post.metadata.tag}
-            </Text>
+          {(number || post.metadata.tag) && (
+            <Row gap="8" vertical="center">
+              {number && (
+                <Text textVariant="code-default-s" onBackground="neutral-weak">
+                  {number}
+                </Text>
+              )}
+              {number && post.metadata.tag && (
+                <Text aria-hidden textVariant="label-default-s" onBackground="neutral-weak">
+                  ·
+                </Text>
+              )}
+              {post.metadata.tag && (
+                <Text textVariant="label-strong-s" onBackground="neutral-weak">
+                  {post.metadata.tag}
+                </Text>
+              )}
+            </Row>
           )}
         </Column>
       </Row>

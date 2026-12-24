@@ -204,6 +204,8 @@ export type FeaturesConfig = {
   imageZoom?: boolean;
   /** A photo's `title` and `year` over it in the gallery, on hover and keyboard focus. Default true. */
   galleryCaptions?: boolean;
+  /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
+  numbering?: boolean;
 };
 
 /**

@@ -21,6 +21,7 @@ export interface TagCount {
 
 export interface TagFilterPost {
   slug: string;
+  number?: string;
   metadata: { title: string; publishedAt: string; image?: string; tag?: string };
 }
 
@@ -118,7 +119,13 @@ export function TagFilter({ tags, posts, children }: TagFilterProps) {
       {active && (
         <Grid columns="2" s={{ columns: 1 }} fillWidth marginBottom="40" gap="16">
           {filtered.map((post) => (
-            <Post key={post.slug} post={post} thumbnail direction="column" />
+            <Post
+              key={post.slug}
+              post={post}
+              thumbnail
+              direction="column"
+              number={post.number}
+            />
           ))}
         </Grid>
       )}
