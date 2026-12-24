@@ -238,6 +238,15 @@ const features: FeaturesConfig = {
   // Images in posts and projects open in the photo viewer (gallery.viewer in content.tsx), with
   // the other images of the page. false enlarges one image at a time. Default: true
   imageZoom: true,
+  // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
+  // a title (gallery.images in content.tsx) show none. Default: true
+  galleryCaptions: true,
+  // "Nº 07" on posts and projects, on their cards and pages. The oldest is number 1, so a new one
+  // never renumbers the rest. Default: false
+  numbering: false,
+  // On the work page, the cover of a project with three `story` panels in its front matter splits
+  // and turns into them on scroll. Projects without a story keep the carousel. Default: true
+  projectStory: true,
 };
 
 export {

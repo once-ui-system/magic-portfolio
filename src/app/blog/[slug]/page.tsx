@@ -18,6 +18,7 @@ import {
 import { baseURL, blog, features, person, work, routes } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { countWords, getPosts, readingTime } from "@/utils/utils";
+import { getNumberLabels } from "@/utils/numbering";
 import { articleMetadata } from "@/utils/seo";
 import { ArticleSchema } from "@/components/seo";
 import { ViewCount } from "@/components/blog/ViewCount";
@@ -102,6 +103,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     })) || [];
 
   const { publishedAt, updatedAt } = post.metadata;
+  const number = getNumberLabels("blog")[post.slug];
   // Labels from blog.postMeta in content.tsx, with English defaults
   const updatedLabel = blog.postMeta?.updated ?? "Updated";
   const readingTimeLabel = blog.postMeta?.readingTime ?? ((minutes) => `${minutes} min read`);
@@ -148,6 +150,14 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
               <Text textVariant="label-strong-m">Blog</Text>
             </SmartLink>
             <Row gap="8" wrap center marginBottom="12">
+              {number && (
+                <>
+                  <Text textVariant="code-default-xs" onBackground="neutral-weak">
+                    {number}
+                  </Text>
+                  {dot}
+                </>
+              )}
               <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {publishedAt && <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>}
               </Text>

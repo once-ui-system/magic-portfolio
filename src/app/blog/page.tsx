@@ -4,6 +4,7 @@ import { isRouteEnabled } from "@/utils/routes";
 import { Newsletter } from "@/components";
 import { Posts } from "@/components/blog/Posts";
 import { type TagCount, TagFilter, type TagFilterPost } from "@/components/blog/TagFilter";
+import { getNumberLabels } from "@/utils/numbering";
 import { getSortedPosts } from "@/utils/utils";
 import { baseURL, blog, features, person, newsletter } from "@/resources";
 import { canonicalAlternates } from "@/utils/seo";
@@ -24,8 +25,10 @@ export async function generateMetadata() {
 // Topics with how many posts each has, most used first. Only the fields a post card needs are
 // sent to the browser, so the filter works without loading post bodies.
 function getTagFilterData() {
+  const numbers = getNumberLabels("blog");
   const posts: TagFilterPost[] = getSortedPosts(["src", "app", "blog", "posts"]).map((post) => ({
     slug: post.slug,
+    number: numbers[post.slug],
     metadata: {
       title: post.metadata.title,
       publishedAt: post.metadata.publishedAt,

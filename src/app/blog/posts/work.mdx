@@ -44,6 +44,31 @@ related:
 
 List blog post slugs under `related` to show them as "Related writing" on the project page. Each of those posts gets a "From the project" card linking back. Project pages also end with links to the previous and next project, in the same order as the work page. Switch either off with `features.relatedWriting` and `features.projectNavigation` in `src/resources/once-ui.config.ts`, and change their labels with `relatedWriting` and `projectNavigation` in the `work` object in `src/resources/content.tsx`.
 
+## Project story
+
+Give a project three `story` panels in its frontmatter, and on the work page its cover splits in three as visitors scroll, with each piece turning over to show one panel. It takes the place of the carousel, and uses the first image that isn't a video. An `image` is optional and fills the card behind the words. On phones and with reduced motion, the cover and the panels stack.
+
+<CodeBlock
+    marginBottom="16"
+    codes={[
+      {
+        code:
+`story:
+  - title: "The problem"
+    text: "What was in the way, in a sentence or two."
+  - title: "The idea"
+    text: "What you tried, and why."
+    image: "/images/projects/project-01/image-01.jpg"
+  - title: "The result"
+    text: "What changed."`,
+        language: "tsx",
+        label: "src/app/work/projects/project-1.mdx"
+      }
+    ]}
+/>
+
+Switch it off for every project with `features.projectStory` in `src/resources/once-ui.config.ts`.
+
 ## MDX syntax
 
 You can use MDX to write the content of your projects. It helps you write rich and dynamic content with minimal code. Some MDX elements will be automatically transformed to Once UI components to integrate better in the design and add additional functionality.

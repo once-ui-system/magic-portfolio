@@ -39,7 +39,7 @@ export default function Work() {
       <Heading marginBottom="l" textVariant="heading-strong-xl" align="center">
         {work.title}
       </Heading>
-      <Projects />
+      <Projects stories />
     </Column>
   );
 }

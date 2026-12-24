@@ -1,0 +1,48 @@
+// Mouse and keyboard only: on touch the photo opens in the viewer, which shows the same text
+.photo {
+  position: relative;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--static-space-12);
+  padding: var(--static-space-40) var(--static-space-16) var(--static-space-16);
+  border-radius: 0 0 var(--radius-m) var(--radius-m);
+  // Photos run from white to black, so the caption brings its own contrast in both themes
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+  color: var(--static-white);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--static-space-4));
+  transition:
+    opacity var(--transition-duration-micro-medium) ease,
+    transform var(--transition-duration-micro-medium) ease;
+}
+
+.year {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+@media (hover: hover) {
+  .caption {
+    display: flex;
+  }
+
+  .photo:hover .caption,
+  .photo:has(:focus-visible) .caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    transform: none;
+    transition: none;
+  }
+}

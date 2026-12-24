@@ -1,0 +1,173 @@
+@use "../breakpoints.scss" as breakpoints;
+
+$gap: var(--static-space-12);
+
+.track {
+  width: 100%;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-12);
+  width: 100%;
+}
+
+.panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.front {
+  display: none;
+}
+
+.back {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--neutral-alpha-weak);
+  border-radius: var(--radius-l);
+  background: var(--neutral-background-weak);
+  color: var(--neutral-on-background-strong);
+
+  // Words over a picture: light on dark in both themes, whatever the picture is
+  &[data-image] {
+    min-height: 20rem;
+    background: var(--static-black);
+    color: var(--static-white);
+  }
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+}
+
+.copy {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-8);
+  width: 100%;
+  padding: var(--static-space-24);
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  // Starts where the words do, however tall they run, and fades up into the picture
+  [data-image] > &::before {
+    content: "";
+    position: absolute;
+    // A little wider than the card, or a sliver of picture shows at the edge while it turns
+    inset: -4rem -2px 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.88) calc(100% - 5rem), transparent);
+  }
+}
+
+.weak {
+  opacity: 0.72;
+}
+
+@media (min-width: #{breakpoints.$s + 1px}) and (prefers-reduced-motion: no-preference) {
+  .track {
+    --progress: 0;
+    container-type: inline-size;
+
+    // One extra screen of scrolling, which the stage spends pinned to the middle of the window
+    &::after {
+      content: "";
+      display: block;
+      height: 100vh;
+    }
+  }
+
+  .stage {
+    position: sticky;
+    // Half the window less half the cover, whose height is 9/16 of the container's width
+    top: calc(50vh - 28.125cqw);
+    perspective: 1600px;
+  }
+
+  // Stays in the page for screen readers; the pieces cover it exactly
+  .cover {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .panels {
+    --split: clamp(0, (var(--progress) - 0.06) / 0.26, 1);
+    flex-direction: row;
+    gap: 0;
+    aspect-ratio: 16 / 9;
+    transform-style: preserve-3d;
+    transform: scale(calc(1 - 0.04 * var(--split)));
+  }
+
+  .panel {
+    // Each piece turns a moment after the one before it
+    --turn: clamp(0, (var(--progress) - 0.34 - 0.07 * var(--index)) / 0.36, 1);
+    --inner: calc(var(--radius-l) * var(--split));
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    transform-style: preserve-3d;
+    transform: translateX(calc((var(--index) - 1) * #{$gap} * var(--split)))
+      rotateY(calc(180deg * var(--turn)));
+  }
+
+  .front,
+  .back,
+  .back[data-image] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--inner);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .panel:first-child .front,
+  .panel:last-child .back {
+    border-radius: var(--radius-l) var(--inner) var(--inner) var(--radius-l);
+  }
+
+  .panel:last-child .front,
+  .panel:first-child .back {
+    border-radius: var(--inner) var(--radius-l) var(--radius-l) var(--inner);
+  }
+
+  // Without a picture, the number keeps the top of the card and the words the bottom
+  .back:not([data-image]) .copy {
+    height: 100%;
+
+    > :first-child {
+      margin-bottom: auto;
+    }
+  }
+
+  .slice {
+    position: absolute;
+    top: 0;
+    left: calc(-100% * var(--index));
+    width: 300%;
+    height: 100%;
+  }
+
+  .back {
+    transform: rotateY(180deg);
+  }
+}

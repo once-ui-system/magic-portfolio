@@ -25,6 +25,8 @@ type Metadata = {
   draft: boolean;
   /** Projects only: slugs of blog posts shown as "Related writing". */
   related: string[];
+  /** Projects only: the three cards the cover turns into on the work page (`features.projectStory`). */
+  story: { title: string; text: string; image?: string }[];
 };
 
 import { notFound } from "next/navigation";
@@ -36,6 +38,19 @@ function asTextList(value: unknown): string[] {
     .filter((item): item is string => typeof item === "string")
     .map((item) => item.trim())
     .filter(Boolean);
+}
+
+/** Front matter `story`: panels with both a title and a text; anything else is dropped. */
+function asStory(value: unknown): Metadata["story"] {
+  if (!Array.isArray(value)) return [];
+  const text = (item: unknown) => (typeof item === "string" ? item.trim() : "");
+  return value
+    .map((panel) => ({
+      title: text(panel?.title),
+      text: text(panel?.text),
+      image: text(panel?.image) || undefined,
+    }))
+    .filter((panel) => panel.title && panel.text);
 }
 
 function getMDXFiles(dir: string) {
@@ -68,6 +83,7 @@ function readMDXFile(filePath: string) {
     link: data.link || "",
     draft: data.draft === true,
     related: asTextList(data.related),
+    story: asStory(data.story),
   };
 
   return { metadata, content };
