@@ -392,37 +392,44 @@ const gallery: Gallery = {
     {
       src: "/images/gallery/horizontal-1.jpg",
       alt: "image",
-      // Optional: a name and year for search engines
+      // Optional: a name and year, for the caption, the viewer and search engines
       title: "Mountains above the clouds",
       year: "2024",
     },
     {
       src: "/images/gallery/vertical-4.jpg",
       alt: "image",
+      title: "A ridge in the snow",
     },
     {
       src: "/images/gallery/horizontal-3.jpg",
       alt: "image",
+      title: "A peak in the clouds",
     },
     {
       src: "/images/gallery/vertical-1.jpg",
       alt: "image",
+      title: "A cabin in winter",
     },
     {
       src: "/images/gallery/vertical-2.jpg",
       alt: "image",
+      title: "Last light on the rocks",
     },
     {
       src: "/images/gallery/horizontal-2.jpg",
       alt: "image",
+      title: "Mountains at dusk",
     },
     {
       src: "/images/gallery/horizontal-4.jpg",
       alt: "image",
+      title: "Three towers",
     },
     {
       src: "/images/gallery/vertical-3.jpg",
       alt: "image",
+      title: "A frozen clearing",
     },
   ],
 };

@@ -1,9 +1,10 @@
 "use client";
 
-import { gallery } from "@/resources";
+import { features, gallery } from "@/resources";
 import type { ImageDimensions } from "@/utils/imageDimensions";
-import { Grid, Media } from "@once-ui-system/core";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Column, Grid, Media, Text } from "@once-ui-system/core";
+import { type ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import styles from "./GalleryView.module.scss";
 import { PhotoViewer, type ViewerImage, photoSlug } from "./PhotoViewer";
 
 type GalleryImage = (typeof gallery.images)[number];
@@ -12,6 +13,27 @@ type GalleryImage = (typeof gallery.images)[number];
 function aspectRatioOf(image: GalleryImage, size?: { width: number; height: number }) {
   if (image.orientation) return image.orientation === "horizontal" ? "16 / 9" : "3 / 4";
   return size ? `${size.width} / ${size.height}` : undefined;
+}
+
+/** Shows the photo's `title` and `year` over its lower edge on hover and keyboard focus. */
+function withCaption(image: GalleryImage, photo: ReactElement) {
+  if (!(features.galleryCaptions ?? true) || !image.title) return photo;
+  return (
+    <Column key={image.src} fillWidth className={styles.photo}>
+      {photo}
+      {/* The photo's button is already named after its alt text, so this is for the eyes only */}
+      <div className={styles.caption} aria-hidden="true">
+        <Text textVariant="label-default-s" wrap="balance">
+          {image.title}
+        </Text>
+        {image.year && (
+          <Text textVariant="code-default-xs" className={styles.year}>
+            {image.year}
+          </Text>
+        )}
+      </div>
+    </Column>
+  );
 }
 
 export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDimensions }) {
@@ -62,8 +84,9 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
             src: image.src,
             alt: image.alt,
           };
-          if (!viewerOn) return <Media key={image.src} enlarge {...shared} />;
-          return (
+          if (!viewerOn) return withCaption(image, <Media key={image.src} enlarge {...shared} />);
+          return withCaption(
+            image,
             <Media
               key={image.src}
               {...shared}
@@ -82,7 +105,7 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
                   setOpenIndex(index);
                 }
               }}
-            />
+            />,
           );
         })}
       </Grid>
