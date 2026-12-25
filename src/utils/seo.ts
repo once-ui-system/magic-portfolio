@@ -28,6 +28,8 @@ export function canonicalAlternates(path: string) {
 
 type ArticleMetadataProps = {
   title: string;
+  /** Replaces `title` in the page's title tag only; shared links keep the headline. */
+  searchTitle?: string;
   description: string;
   path: string;
   image?: string;
@@ -45,6 +47,7 @@ type ArticleMetadataProps = {
  */
 export function articleMetadata({
   title,
+  searchTitle,
   description,
   path,
   image,
@@ -70,6 +73,7 @@ export function articleMetadata({
 
   return {
     ...meta,
+    ...(searchTitle ? { title: searchTitle } : {}),
     openGraph: {
       ...meta.openGraph,
       type: "article",

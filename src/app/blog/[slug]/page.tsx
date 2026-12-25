@@ -66,6 +66,7 @@ export async function generateMetadata({
 
   return articleMetadata({
     title: post.metadata.title,
+    searchTitle: post.metadata.searchTitle,
     description: post.metadata.summary,
     path: `${blog.path}/${post.slug}`,
     image: post.metadata.image,
