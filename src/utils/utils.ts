@@ -11,6 +11,8 @@ type Team = {
 
 type Metadata = {
   title: string;
+  /** The title search engines show, when the headline alone doesn't say what the page is about. */
+  searchTitle?: string;
   subtitle?: string;
   publishedAt: string;
   /** Last meaningful edit (front matter `updatedAt`). Falls back to `publishedAt` where a date is needed. */
@@ -71,6 +73,8 @@ function readMDXFile(filePath: string) {
 
   const metadata: Metadata = {
     title: data.title || "",
+    searchTitle:
+      typeof data.searchTitle === "string" ? data.searchTitle.trim() || undefined : undefined,
     subtitle: data.subtitle || "",
     publishedAt: data.publishedAt,
     updatedAt: data.updatedAt || undefined,

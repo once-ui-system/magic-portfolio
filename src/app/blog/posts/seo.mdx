@@ -10,6 +10,25 @@ tag: "SEO"
 
 Magic Portfolio automatically generates meta- and open graph tags for your pages based on the `content.js` file.
 
+### A separate title for search
+
+A good headline doesn't always say what a post is about. Add `searchTitle` to the front matter of a post or project to give search engines a clearer title. Search results and the browser tab show it, while the headline on the page, on cards and on shared links stays the same. Keep it under about 60 characters, or it may be cut off.
+
+<CodeBlock
+    marginBottom="16"
+    codes={[
+      { highlight: "3",
+        code:
+`---
+title: "The Weight of Open Loops"
+searchTitle: "Open Loops: Why Unfinished Tasks Drain Your Energy"
+---`,
+        language: "tsx",
+        label: "src/app/blog/posts/post-1.mdx"
+      }
+    ]}
+/>
+
 ## Schema
 
 Magic Portfolio automatically generates schema tags for your pages based on the `content.js` file.
