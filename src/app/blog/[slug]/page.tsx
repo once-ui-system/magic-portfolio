@@ -1,3 +1,4 @@
+import { getCoverGlow } from "@/components/light/CoverGlow";
 import { notFound } from "next/navigation";
 import { isRouteEnabled } from "@/utils/routes";
 import "katex/dist/katex.min.css";
@@ -104,6 +105,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     })) || [];
 
   const { publishedAt, updatedAt } = post.metadata;
+  const glow = await getCoverGlow(post.metadata.image);
   const number = getNumberLabels("blog")[post.slug];
   // Labels from blog.postMeta in content.tsx, with English defaults
   const updatedLabel = blog.postMeta?.updated ?? "Updated";
@@ -125,6 +127,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
       <Row maxWidth="12rem" m={{ hide: true }} />
       <Row fillWidth horizontal="center">
         <Column as="section" maxWidth="m" horizontal="center" gap="l" paddingTop="24">
+          {glow.wash}
           <ArticleSchema
             path={`${blog.path}/${post.slug}`}
             title={post.metadata.title}
@@ -211,6 +214,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
               radius="l"
               marginTop="12"
               marginBottom="8"
+              {...glow.cover}
             />
           )}
           {(features.mobileToc ?? true) && <MobileToc maxWidth="s" />}

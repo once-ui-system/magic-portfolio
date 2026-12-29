@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // Posts and projects glow in the strongest colour of their cover: around the cover and softly
+  // over the top of the page. Black and white covers don't glow. Default: false
+  coverGlow: false,
 };
 
 export {

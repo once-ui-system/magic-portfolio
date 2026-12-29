@@ -1,3 +1,4 @@
+import { getCoverGlow } from "@/components/light/CoverGlow";
 import { notFound } from "next/navigation";
 import { isRouteEnabled } from "@/utils/routes";
 import "katex/dist/katex.min.css";
@@ -109,6 +110,7 @@ export default async function Project({
       "aria-label": person.name,
     })) || [];
 
+  const glow = await getCoverGlow(getProjectCover(post.metadata.images));
   const number = getNumberLabels("work")[post.slug];
   const postNumbers = getNumberLabels("blog");
 
@@ -129,6 +131,7 @@ export default async function Project({
       {sidebar && <Row maxWidth="12rem" m={{ hide: true }} />}
       <Row fillWidth horizontal="center">
         <Column as="section" maxWidth="m" horizontal="center" gap="l">
+          {glow.wash}
           <ArticleSchema
             as="CreativeWork"
             path={`${work.path}/${post.slug}`}
@@ -195,6 +198,7 @@ export default async function Project({
               radius="m"
               alt="image"
               src={post.metadata.images[0]}
+              {...glow.cover}
             />
           )}
           {(features.mobileToc ?? true) && <MobileToc maxWidth="xs" />}
