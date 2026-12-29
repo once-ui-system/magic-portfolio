@@ -204,6 +204,9 @@ const features: FeaturesConfig = {
   readingProgress: true,
   // "On this page" list that folds open above posts and projects on phones. Default: true
   mobileToc: true,
+  // Animated figures written into a post, such as <DoublePendulum />. false leaves them out and the
+  // post reads without them. Default: false
+  interactiveFigures: false,
   // "On this page" sidebar on project pages, like the one on blog posts. Default: true
   projectToc: true,
   // Offers to jump back to where a reader stopped in a post or project. Default: true

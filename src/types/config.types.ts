@@ -165,6 +165,8 @@ export type FeaturesConfig = {
   readingProgress?: boolean;
   /** "On this page" list that folds open above posts and projects on phones. Default true. */
   mobileToc?: boolean;
+  /** Interactive figures in MDX (`<Figure>`, `<DoublePendulum />`). Off renders nothing. Default false. */
+  interactiveFigures?: boolean;
   /** "On this page" sidebar on project pages, like the one on blog posts. Default true. */
   projectToc?: boolean;
   /** Offers to jump back to where a reader stopped in a post or project. Default true. */
