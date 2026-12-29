@@ -5,7 +5,7 @@ const sections = ["/blog", "/work"] as const;
 
 // Magic Portfolio's own pages. Each one calls notFound() on the server when it's switched off,
 // which sends a real 404 status.
-const checkedOnServer = ["/", "/about", "/work", "/blog", "/gallery"];
+const checkedOnServer = ["/", "/about", "/work", "/blog", "/gallery", "/ask"];
 
 // "/blog/" and "/blog" are the same page. A background regeneration can report "/" as "/index".
 function normalize(pathname: string | null) {

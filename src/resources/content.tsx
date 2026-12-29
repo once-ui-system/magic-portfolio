@@ -1,4 +1,4 @@
-import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer } from "@/types";
+import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer, Ask } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -359,6 +359,24 @@ const work: Work = {
   },
 };
 
+// The /ask page. Switch it on with routes["/ask"] in once-ui.config.ts
+const ask: Ask = {
+  path: "/ask",
+  label: "Ask",
+  title: `Ask – ${person.name}`,
+  description: `Ask a question and read what ${person.name} has written about it`,
+  placeholder: "Your question",
+  suggestions: [
+    "How do I protect a page with a password?",
+    "How do I change the favicon?",
+    "Where did you study?",
+  ],
+  // Words your readers use for things your writing calls something else
+  synonyms: ["photo image picture gallery", "post article blog writing", "color theme style"],
+  empty: "Nothing here answers that yet.",
+  contact: "Ask me directly",
+};
+
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
@@ -434,4 +452,4 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer };
+export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer, ask };

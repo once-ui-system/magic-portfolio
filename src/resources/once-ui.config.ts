@@ -26,6 +26,9 @@ const routes: RoutesConfig = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  // Visitors type a question and get the passages of your posts and projects that answer it.
+  // Runs in their browser: no AI model, API key or database
+  "/ask": false,
 };
 
 const display: DisplayConfig = {

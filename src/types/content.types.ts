@@ -400,6 +400,23 @@ export interface Work extends BasePageConfig {
 }
 
 /**
+ * Ask page configuration (`/ask`, switched on in `routes`).
+ * @description A question box answered with passages from your own writing.
+ */
+export interface Ask extends BasePageConfig {
+  /** Name of the question field. Default "Your question" */
+  placeholder?: string;
+  /** Questions offered as buttons before anything is typed */
+  suggestions: string[];
+  /** Words that mean the same on your site, one group per string: "photo image picture" */
+  synonyms?: string[];
+  /** Shown when nothing you've written answers the question */
+  empty?: string;
+  /** Label of the link that emails the question to `person.email`. Default "Ask me directly" */
+  contact?: string;
+}
+
+/**
  * Gallery page configuration.
  * @description Configuration for the Gallery page, including metadata, navigation label, and image list.
  */

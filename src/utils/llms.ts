@@ -1,5 +1,6 @@
 import {
   about,
+  ask,
   baseURL,
   blog,
   gallery,
@@ -157,7 +158,7 @@ const contactLines = () =>
   social.filter((item) => item.link).map((item) => `- ${item.name}: ${item.link}`);
 
 const pageLines = () =>
-  [home, about, work, blog, gallery]
+  [home, about, work, blog, gallery, ask]
     .filter((page) => isPublic(page.path))
     .map((page) => `- [${page.label}](${absolute(page.path)})${note(page.description)}`);
 
