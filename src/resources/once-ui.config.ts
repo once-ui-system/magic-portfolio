@@ -12,6 +12,7 @@ import {
   SeoConfig,
   SocialSharingConfig,
   StyleConfig,
+  SubstackCopyConfig,
 } from "@/types";
 import { home, person, social } from "./content";
 import { aesthetics, type AestheticName } from "./aesthetics";
@@ -135,6 +136,13 @@ const newsletterForm: NewsletterFormConfig = {
       angle: 90,
     },
   },
+};
+
+// `npm run substack -- <post>` copies a post as rich text, ready to paste into Substack's editor
+// (Substack has no publishing API). scripts/substack.mjs reads this block. Off by default
+const substackCopy: SubstackCopyConfig = {
+  enabled: false,
+  url: "", // your publication, e.g. "https://yourname.substack.com"
 };
 
 // default schema data — pulls from content.tsx so there's one source of truth
@@ -266,4 +274,5 @@ export {
   dataStyle,
   seo,
   features,
+  substackCopy,
 };
