@@ -242,6 +242,14 @@ export type SeoConfig = {
 };
 
 /**
+ * The cross-posting script (`npm run crosspost`).
+ */
+export type CrossPostConfig = {
+  /** Let the script run. Default false */
+  enabled: boolean;
+};
+
+/**
  * Top-level config types for once-ui.config.js
  */
 export type OnceUIConfig = {
