@@ -27,6 +27,7 @@ import { Metadata } from "next";
 import React from "react";
 import { Posts } from "@/components/blog/Posts";
 import { ShareSection } from "@/components/blog/ShareSection";
+import { SubstackLine } from "@/components/blog/SubstackLine";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { MobileToc } from "@/components/blog/MobileToc";
 import { ResumeReading } from "@/components/blog/ResumeReading";
@@ -219,6 +220,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           </Column>
 
           <LikeButton slug={post.slug} fillWidth />
+
+          <SubstackLine slug={post.slug} />
 
           <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
           {(features.quoteShare ?? true) && (

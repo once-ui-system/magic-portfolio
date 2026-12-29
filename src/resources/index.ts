@@ -30,6 +30,7 @@ export {
   dataStyle,
   seo,
   features,
+  substack,
 } from "./once-ui.config";
 
 export { aesthetics, type AestheticName } from "./aesthetics";

@@ -12,6 +12,7 @@ import {
   SeoConfig,
   SocialSharingConfig,
   StyleConfig,
+  SubstackConfig,
 } from "@/types";
 import { home, person, social } from "./content";
 import { aesthetics, type AestheticName } from "./aesthetics";
@@ -135,6 +136,14 @@ const newsletterForm: NewsletterFormConfig = {
       angle: 90,
     },
   },
+};
+
+// A line under each blog post with its hearts and comments on Substack and a link to discuss it
+// there. A post is matched by address: set the Substack post's URL to the file name of the post.
+// Posts without a match show nothing. Uses Substack's unofficial public API, so it's off by default
+const substack: SubstackConfig = {
+  display: false,
+  url: "", // your publication, e.g. "https://yourname.substack.com"
 };
 
 // default schema data — pulls from content.tsx so there's one source of truth
@@ -266,4 +275,5 @@ export {
   dataStyle,
   seo,
   features,
+  substack,
 };

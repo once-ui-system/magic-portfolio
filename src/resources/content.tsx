@@ -319,6 +319,11 @@ const blog: Blog = {
     label: "Filter posts by topic",
     results: (count, tag) => `${count} ${count === 1 ? "post" : "posts"} about ${tag}`,
   },
+  // The line about a post's Substack copy (substack in once-ui.config.ts)
+  substack: {
+    join: "Join the discussion on Substack",
+    read: "Read or discuss on Substack",
+  },
   // The line under a post's title, next to its date
   postMeta: {
     updated: "Updated",

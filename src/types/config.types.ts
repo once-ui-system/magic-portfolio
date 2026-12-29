@@ -242,6 +242,16 @@ export type SeoConfig = {
 };
 
 /**
+ * Hearts and comments from Substack under blog posts.
+ */
+export type SubstackConfig = {
+  /** Show the line. Default false */
+  display: boolean;
+  /** Your publication's address, e.g. "https://yourname.substack.com" */
+  url: string;
+};
+
+/**
  * Top-level config types for once-ui.config.js
  */
 export type OnceUIConfig = {
@@ -259,4 +269,5 @@ export type OnceUIConfig = {
   dataStyle: DataStyleConfig;
   seo: SeoConfig;
   features: FeaturesConfig;
+  substack: SubstackConfig;
 };

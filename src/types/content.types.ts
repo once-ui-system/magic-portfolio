@@ -350,6 +350,15 @@ export interface Blog extends BasePageConfig {
   };
   /** A post's number (`features.numbering`). Default: number => "Nº 07" */
   numberLabel?: (number: number) => string;
+  /** The line under a post about its Substack copy (`substack` in once-ui.config.ts) */
+  substack?: {
+    /** Default: (hearts, comments) => "12 hearts · 3 comments on Substack" */
+    stats?: (hearts: number, comments: number) => string;
+    /** Link text when there are comments. Default "Join the discussion on Substack" */
+    join?: string;
+    /** Link text otherwise. Default "Read or discuss on Substack" */
+    read?: string;
+  };
   /** The line under a post's title, next to its date */
   postMeta?: {
     /** Before the date of the last revision (front matter `updatedAt`). Default "Updated" */
