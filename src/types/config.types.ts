@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** The command palette also searches the body of posts and projects. Needs `search`. Default true. */
+  fullTextSearch?: boolean;
 };
 
 /**

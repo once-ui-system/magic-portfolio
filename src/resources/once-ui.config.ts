@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // The command palette (features.search) also searches the text of posts and projects, and shows
+  // the matching line. The text is fetched only when the palette is opened. Default: true
+  fullTextSearch: true,
 };
 
 export {
