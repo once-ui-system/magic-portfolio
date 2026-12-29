@@ -1,4 +1,4 @@
-import { baseURL, protectedRoutes, routes as routesConfig } from "@/resources";
+import { baseURL, now, protectedRoutes, routes as routesConfig } from "@/resources";
 import { isProtectedPath } from "@/utils/protectedPath";
 import { isRouteEnabled } from "@/utils/routes";
 import { getPosts } from "@/utils/utils";
@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/": newest([...posts, ...projects].map(modified)),
     "/blog": newest(posts.map(modified)),
     "/work": newest(projects.map(modified)),
+    "/now": now.updatedAt,
   };
 
   const activeRoutes = Object.keys(routesConfig).filter(
