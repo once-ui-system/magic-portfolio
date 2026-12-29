@@ -211,6 +211,11 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /**
+   * Keep posts and projects with a future `publishedAt` hidden until that date. While one is waiting,
+   * pages are regenerated every few minutes so it appears without a redeploy. Default true.
+   */
+  scheduledPosts?: boolean;
 };
 
 /**

@@ -25,6 +25,7 @@ import {
   style,
   styleOverrides,
 } from "@/resources";
+import { revalidateWhileScheduled } from "@/utils/scheduled";
 import { buildSearchIndex } from "@/utils/searchIndex";
 import { Column, Flex, Meta, ThemeInit } from "@once-ui-system/core";
 
@@ -117,6 +118,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const initScript = themeInitExtras();
+  await revalidateWhileScheduled();
 
   return (
     <Flex

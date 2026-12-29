@@ -17,7 +17,7 @@ import {
 } from "@once-ui-system/core";
 import { baseURL, blog, features, person, work, routes } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
-import { countWords, getPosts, readingTime } from "@/utils/utils";
+import { countWords, getPosts, isScheduled, readingTime, showDrafts } from "@/utils/utils";
 import { getNumberLabels } from "@/utils/numbering";
 import { articleMetadata } from "@/utils/seo";
 import { ArticleSchema } from "@/components/seo";
@@ -35,6 +35,11 @@ import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectsForPost } from "@/utils/projects";
 import { LikeButton } from "@/components/blog/LikeButton";
 
+// Every entry with a page: drafts (dev only) and scheduled ones, which stay a 404 until their date.
+const getAllEntries = () =>
+  getPosts(["src", "app", "blog", "posts"], { includeDrafts: true, includeScheduled: true });
+const isHidden = (publishedAt: string) => !showDrafts && isScheduled(publishedAt);
+
 // Only the slugs built below exist: anything else (a draft in production, a
 // mistyped URL) is a real 404 instead of a not-found page served with 200.
 export const dynamicParams = false;
@@ -43,7 +48,7 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
   // A section switched off in `routes` builds no pages; every slug returns 404.
   if (!isRouteEnabled("/blog")) return [];
 
-  const posts = getPosts(["src", "app", "blog", "posts"], { includeDrafts: true });
+  const posts = getAllEntries();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -59,10 +64,10 @@ export async function generateMetadata({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  const posts = getPosts(["src", "app", "blog", "posts"], { includeDrafts: true });
+  const posts = getAllEntries();
   let post = posts.find((post) => post.slug === slugPath);
 
-  if (!post) return {};
+  if (!post || isHidden(post.metadata.publishedAt)) return {};
 
   return articleMetadata({
     title: post.metadata.title,
@@ -85,11 +90,9 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  let post = getPosts(["src", "app", "blog", "posts"], { includeDrafts: true }).find(
-    (post) => post.slug === slugPath,
-  );
+  let post = getAllEntries().find((post) => post.slug === slugPath);
 
-  if (!post || !isRouteEnabled("/blog")) {
+  if (!post || isHidden(post.metadata.publishedAt) || !isRouteEnabled("/blog")) {
     notFound();
   }
 
@@ -144,6 +147,13 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           />
           {(features.readingProgress ?? true) && <ReadingProgress />}
           <Column maxWidth="s" gap="16" horizontal="center" align="center">
+            {isScheduled(post.metadata.publishedAt) && (
+              <Tag
+                tone="warning"
+                prefixIcon="eyeOff"
+                label="Scheduled · only visible in development"
+              />
+            )}
             {post.metadata.draft && (
               <Tag tone="warning" prefixIcon="eyeOff" label="Draft · only visible in development" />
             )}
