@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // The columns footer on the home page and the minimal one on every other page, whatever
+  // footer.variant says (content.tsx). Default: false
+  homeColumnsFooter: false,
 };
 
 export {

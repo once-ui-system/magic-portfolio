@@ -89,9 +89,9 @@ function FooterColumns() {
   );
 }
 
-export const Footer = () => {
+export const Footer = ({ variant = footer.variant }: { variant?: typeof footer.variant }) => {
   const currentYear = new Date().getFullYear();
-  const columns = footer.variant === "columns";
+  const columns = variant === "columns";
 
   return (
     <Row
