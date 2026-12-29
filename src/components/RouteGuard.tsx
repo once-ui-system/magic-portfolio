@@ -14,10 +14,12 @@ interface RouteGuardProps {
 // src/proxy.ts rewrites a protected page to /locked for visitors without
 // access, so that is the pathname the server renders with.
 const LOCKED_PATH = "/locked";
+// The installed app's offline page (features.offlineReading); the page itself 404s when off
+const OFFLINE_PATH = "/offline";
 
 function isRouteEnabled(pathname: string | null): boolean {
   if (!pathname) return false;
-  if (pathname === LOCKED_PATH) return true;
+  if (pathname === LOCKED_PATH || pathname === OFFLINE_PATH) return true;
 
   if (pathname in routes) {
     return routes[pathname as keyof typeof routes];

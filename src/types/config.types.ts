@@ -175,6 +175,8 @@ export type FeaturesConfig = {
   tagFilter?: boolean;
   /** Floating button that scrolls back to the top of long pages. Default true. */
   backToTop?: boolean;
+  /** In the installed app, save opened pages for offline reading (public/sw.js). Default false. */
+  offlineReading?: boolean;
   /** ⌘K / Ctrl+K palette: pages, posts, projects, actions and social links. Default true. */
   search?: boolean;
   /** Thin bar at the top of the window while a page loads. Default true. */
