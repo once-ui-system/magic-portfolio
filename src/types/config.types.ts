@@ -183,6 +183,8 @@ export type FeaturesConfig = {
   routeTransition?: boolean;
   /** "5 min read" next to the date on blog posts. Default true. */
   readingTime?: boolean;
+  /** A sign-off (rule, name and post number) at the end of blog posts. Default false. */
+  postSignoff?: boolean;
   /**
    * "Related writing" on project pages, from the project's front matter `related: [post slugs]`,
    * and a "From the project" card back on those posts. Default true.

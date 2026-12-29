@@ -34,6 +34,7 @@ import { QuoteShare } from "@/components/blog/QuoteShare";
 import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectsForPost } from "@/utils/projects";
 import { LikeButton } from "@/components/blog/LikeButton";
+import { PostSignoff } from "@/components/blog/PostSignoff";
 
 // Only the slugs built below exist: anything else (a draft in production, a
 // mistyped URL) is a real 404 instead of a not-found page served with 200.
@@ -217,6 +218,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           <Column as="article" maxWidth="s" data-post-body>
             <CustomMDX source={post.content} />
           </Column>
+
+          {features.postSignoff && <PostSignoff name={person.name} number={number} />}
 
           <LikeButton slug={post.slug} fillWidth />
 
