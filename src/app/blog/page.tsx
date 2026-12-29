@@ -52,13 +52,13 @@ export default function Blog() {
   const filter = (features.tagFilter ?? true) ? getTagFilterData() : null;
   const listing = (
     <Column fillWidth flex={1} gap="40" s={{ gap: "24" }}>
-      <Posts range={[1, 1]} thumbnail />
-      <Posts range={[2, 3]} columns="2" thumbnail direction="column" />
+      <Posts reveal range={[1, 1]} thumbnail />
+      <Posts reveal range={[2, 3]} columns="2" thumbnail direction="column" />
       <Newsletter marginBottom="l" />
       <Heading as="h2" textVariant="heading-strong-xl" marginLeft="l">
         Earlier posts
       </Heading>
-      <Posts range={[4]} columns="2" />
+      <Posts reveal range={[4]} columns="2" />
     </Column>
   );
 

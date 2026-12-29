@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** Entries on the blog, work and gallery pages fade in as they scroll into view. Default false. */
+  scrollReveal?: boolean;
 };
 
 /**
