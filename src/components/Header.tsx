@@ -5,7 +5,7 @@ import { Fragment, useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, person, about, blog, work, gallery } from "@/resources";
+import { routes, display, features, person, about, blog, work, gallery } from "@/resources";
 import type { IconName } from "@/resources/icons";
 import type { SearchEntry } from "@/utils/searchIndex";
 import { CommandPalette } from "./search";
@@ -112,13 +112,21 @@ export const Header = ({ searchEntries }: HeaderProps) => {
             horizontal="center"
             zIndex={1}
           >
-            <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
+            <Row
+              className={features.navHighlight ? styles.items : undefined}
+              gap="4"
+              vertical="center"
+              textVariant="body-default-s"
+              suppressHydrationWarning
+            >
+              {features.navHighlight && <span className={styles.highlight} aria-hidden="true" />}
               {routes["/"] && (
                 <ToggleButton
                   prefixIcon="home"
                   href="/"
                   aria-label="Home"
                   selected={pathname === "/"}
+                  aria-current={pathname === "/" ? "page" : undefined}
                 />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
@@ -132,6 +140,7 @@ export const Header = ({ searchEntries }: HeaderProps) => {
                           href={item.href}
                           label={item.label}
                           selected={pathname.startsWith(item.href)}
+                          aria-current={pathname.startsWith(item.href) ? "page" : undefined}
                         />
                       </Row>
                       <Row hide s={{ hide: false }}>
@@ -140,6 +149,7 @@ export const Header = ({ searchEntries }: HeaderProps) => {
                           href={item.href}
                           aria-label={item.label}
                           selected={pathname.startsWith(item.href)}
+                          aria-current={pathname.startsWith(item.href) ? "page" : undefined}
                         />
                       </Row>
                     </Fragment>

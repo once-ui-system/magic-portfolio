@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** One highlight that glides between the header menu items. Default false. */
+  navHighlight?: boolean;
 };
 
 /**
