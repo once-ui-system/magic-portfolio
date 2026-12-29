@@ -8,6 +8,80 @@
     transition: opacity 220ms ease-out;
 }
 
+// features.navHighlight: one highlight glides between the items. It rests on the current page and
+// follows the pointer. CSS anchor positioning keeps it in place without measuring anything in
+// JavaScript; browsers without it keep each button's own highlight.
+.items {
+    position: relative;
+}
+
+.highlight {
+    display: none;
+}
+
+@supports (anchor-name: --nav-item) and (left: anchor(left)) {
+    .highlight {
+        display: block;
+        position: absolute;
+        position-anchor: --nav-item;
+        top: anchor(top);
+        right: anchor(right);
+        bottom: anchor(bottom);
+        left: anchor(left);
+        border-radius: var(--radius-m);
+        background: var(--neutral-alpha-medium);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+            left 320ms cubic-bezier(0.32, 0.72, 0, 1),
+            right 320ms cubic-bezier(0.32, 0.72, 0, 1),
+            opacity 160ms;
+    }
+
+    .items:has([aria-current="page"]) .highlight {
+        opacity: 1;
+    }
+
+    .items [aria-current="page"] {
+        anchor-name: --nav-item;
+    }
+
+    .items.items :is(a, button):not([role="switch"]) {
+        position: relative;
+        border-color: transparent;
+
+        &:not(:focus-visible) {
+            background: none;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .items:has(:is(a, button):not([role="switch"]):hover) {
+            .highlight {
+                opacity: 1;
+            }
+
+            [aria-current="page"]:not(:hover) {
+                anchor-name: none;
+            }
+        }
+
+        .items :is(a, button):not([role="switch"]):hover {
+            anchor-name: --nav-item;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .highlight.highlight {
+        transition: none;
+    }
+}
+
+:global(html[data-transition="none"]) .highlight.highlight {
+    transition: none;
+}
+
 // display.hideHeaderOnScroll: the header slides away while scrolling down and returns on
 // scroll up. useChromeVisibility sets the attribute on <html>.
 :global(html[data-chrome-hidden="true"]) {

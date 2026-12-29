@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // One highlight that glides between the header menu items, following the pointer and resting on
+  // the current page. Browsers without CSS anchor positioning keep the usual one. Default: false
+  navHighlight: false,
 };
 
 export {
