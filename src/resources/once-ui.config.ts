@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // Buttons on the 404 page to home and your enabled pages, so a lost visitor has somewhere to go.
+  // Default: false
+  notFoundLinks: false,
 };
 
 export {

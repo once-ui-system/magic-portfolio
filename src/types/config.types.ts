@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** Buttons on the 404 page leading to home and the enabled pages. Default false. */
+  notFoundLinks?: boolean;
 };
 
 /**
