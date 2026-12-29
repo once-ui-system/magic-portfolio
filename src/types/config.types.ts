@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** Pick the posts at the end of a post by shared topic, then closest date. Default true. */
+  readNext?: boolean;
 };
 
 /**

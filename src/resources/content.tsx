@@ -319,6 +319,10 @@ const blog: Blog = {
     label: "Filter posts by topic",
     results: (count, tag) => `${count} ${count === 1 ? "post" : "posts"} about ${tag}`,
   },
+  // Heading above the suggested posts at the end of a post (features.readNext)
+  readNext: {
+    title: "Read next",
+  },
   // The line under a post's title, next to its date
   postMeta: {
     updated: "Updated",

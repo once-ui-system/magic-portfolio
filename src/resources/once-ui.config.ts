@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // The two posts at the end of a post: same topic (`tag`) first, then closest in date, under
+  // "Read next". false shows the two most recent posts. Default: true
+  readNext: true,
 };
 
 export {

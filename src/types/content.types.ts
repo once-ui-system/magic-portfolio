@@ -350,6 +350,11 @@ export interface Blog extends BasePageConfig {
   };
   /** A post's number (`features.numbering`). Default: number => "Nº 07" */
   numberLabel?: (number: number) => string;
+  /** The posts suggested at the end of a post (`features.readNext`) */
+  readNext?: {
+    /** Heading above them. Default "Read next" */
+    title?: string;
+  };
   /** The line under a post's title, next to its date */
   postMeta?: {
     /** Before the date of the last revision (front matter `updatedAt`). Default "Updated" */

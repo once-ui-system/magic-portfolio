@@ -9,6 +9,8 @@ interface PostsProps {
   thumbnail?: boolean;
   direction?: "row" | "column";
   exclude?: string[];
+  /** Show exactly these posts, in this order. */
+  slugs?: string[];
 }
 
 export function Posts({
@@ -17,6 +19,7 @@ export function Posts({
   thumbnail = false,
   exclude = [],
   direction,
+  slugs,
 }: PostsProps) {
   let allBlogs = getPosts(["src", "app", "blog", "posts"]);
 
@@ -30,9 +33,12 @@ export function Posts({
   });
 
   const numbers = getNumberLabels("blog");
-  const displayedBlogs = range
-    ? sortedBlogs.slice(range[0] - 1, range.length === 2 ? range[1] : sortedBlogs.length)
+  const picked = slugs
+    ? slugs.flatMap((slug) => sortedBlogs.find((post) => post.slug === slug) ?? [])
     : sortedBlogs;
+  const displayedBlogs = range
+    ? picked.slice(range[0] - 1, range.length === 2 ? range[1] : picked.length)
+    : picked;
 
   return (
     <>
