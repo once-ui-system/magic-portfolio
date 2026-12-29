@@ -1,0 +1,141 @@
+// The glow of the light, in the brand colour. --core is its white middle
+.stage,
+.room {
+    --core: #fff;
+    --glow: var(--brand-on-background-weak);
+}
+
+.stage {
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--brand-on-background-weak) 16%, #07070a), #07070a 75%);
+}
+
+.ember {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--core);
+  box-shadow:
+    0 0 12px 2px color-mix(in srgb, var(--glow) 90%, transparent),
+    0 0 48px 12px color-mix(in srgb, var(--glow) 55%, transparent);
+}
+
+.room {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--static-space-32);
+  padding: var(--static-space-24);
+  overflow: hidden;
+  background: #07070a;
+  text-align: center;
+  outline: none;
+  touch-action: none;
+  animation: lights-off 1.2s ease both;
+}
+
+.room[data-phase="running"] {
+  cursor: none;
+}
+
+@keyframes lights-off {
+  from {
+    opacity: 0;
+  }
+}
+
+// Full size from the start and scaled down, so growing costs the browser nothing
+.light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    var(--core) 0%,
+    color-mix(in srgb, var(--glow) 40%, var(--core)) 3%,
+    color-mix(in srgb, var(--glow) 85%, transparent) 9%,
+    color-mix(in srgb, var(--glow) 50%, transparent) 22%,
+    color-mix(in srgb, var(--glow) 22%, transparent) 42%,
+    transparent 68%
+  );
+  scale: 0.04;
+}
+
+.room[data-phase="running"] .light {
+  animation: grow 60s linear both;
+}
+
+.room[data-phase="broken"] .light {
+  scale: 0.04;
+  opacity: 0;
+}
+
+.room[data-phase="done"] .light {
+  scale: 1;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+@keyframes grow {
+  from {
+    scale: 0.04;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+.words {
+  position: relative;
+}
+
+// While it settles the light has the middle, so the words sit under it
+.room[data-phase="settling"] .words {
+  position: absolute;
+  top: calc(50% + 5rem);
+  inset-inline: var(--static-space-24);
+  animation: hush 2.5s ease both;
+}
+
+@keyframes hush {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  25%,
+  70% {
+    opacity: 1;
+  }
+}
+
+.actions {
+  position: relative;
+}
+
+// The light comes up where it is instead of growing
+@media (prefers-reduced-motion: reduce) {
+  .room {
+    animation: none;
+  }
+
+  .room[data-phase="running"] .light {
+    scale: 0.4;
+    animation: brighten 60s linear both;
+  }
+
+  @keyframes brighten {
+    from {
+      opacity: 0.1;
+    }
+  }
+}
