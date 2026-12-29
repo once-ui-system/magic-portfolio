@@ -6,6 +6,7 @@ import classNames from "classnames";
 import type { Viewport } from "next";
 
 import { BackToTop, Footer, Header, Providers, RouteGuard } from "@/components";
+import { FooterByPage } from "@/components/FooterByPage";
 import { ServerRendered } from "@/components/ServerRendered";
 import { AestheticBackground } from "@/components/aesthetic/AestheticBackground";
 import { AestheticStyles } from "@/components/aesthetic/AestheticStyles";
@@ -163,7 +164,14 @@ export default async function RootLayout({
               <RouteGuard>{children}</RouteGuard>
             </Flex>
           </Flex>
-          <Footer />
+          {features.homeColumnsFooter ? (
+            <FooterByPage
+              home={<Footer variant="columns" />}
+              inner={<Footer variant="minimal" />}
+            />
+          ) : (
+            <Footer />
+          )}
           {(features.backToTop ?? true) && <BackToTop />}
         </Column>
       </Providers>

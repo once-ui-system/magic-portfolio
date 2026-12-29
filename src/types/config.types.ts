@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** The columns footer on the home page, the minimal one elsewhere. Default false. */
+  homeColumnsFooter?: boolean;
 };
 
 /**
