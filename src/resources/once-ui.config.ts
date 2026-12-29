@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // A light in the brand colour behind project covers that follows the mouse and catches the
+  // nearest edge. On touch screens the cover glows gently. Default: false
+  pointerLight: false,
 };
 
 export {

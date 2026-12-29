@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** A brand-coloured light behind project covers that follows the mouse. Default false. */
+  pointerLight?: boolean;
 };
 
 /**

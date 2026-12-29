@@ -1,0 +1,87 @@
+.lit {
+    --spill: 72px;
+    --edge-bottom: 0px;
+    --lamp: var(--brand-on-background-weak);
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+
+    &[data-indicators] {
+        --edge-bottom: calc(var(--static-space-8) + var(--static-space-12));
+    }
+
+    // The light on the wall behind the picture
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: calc(-1 * var(--spill));
+        background: radial-gradient(
+            30rem circle at calc(var(--x, 50%) + var(--spill)) calc(var(--y, 50%) + var(--spill)),
+            color-mix(in srgb, var(--lamp) 60%, transparent),
+            transparent 70%
+        );
+        // Fades out before its own box ends, so there is never a straight edge of light
+        mask-image:
+            linear-gradient(to right, transparent, #000 var(--spill), #000 calc(100% - var(--spill)), transparent),
+            linear-gradient(to bottom, transparent, #000 var(--spill), #000 calc(100% - var(--spill)), transparent);
+        mask-composite: intersect;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 500ms ease;
+    }
+
+    // The edge nearest the lamp
+    &::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0 0 var(--edge-bottom);
+        padding: 1.5px;
+        border-radius: var(--radius-l);
+        background: radial-gradient(
+            18rem circle at var(--x, 50%) var(--y, 50%),
+            rgb(255 255 255 / 0.9),
+            color-mix(in srgb, var(--lamp) 70%, transparent) 45%,
+            transparent 75%
+        );
+        mask:
+            linear-gradient(#000 0 0) content-box exclude,
+            linear-gradient(#000 0 0);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 500ms ease;
+    }
+
+    @media (hover: hover) {
+        &:hover::before,
+        &:hover::after {
+            opacity: 1;
+        }
+    }
+
+    // No wider than the page's own margin, or the page would scroll sideways
+    @media (hover: none), (max-width: 1120px) {
+        --spill: 20px;
+    }
+
+    @media (hover: none) {
+        &::before {
+            opacity: 0.55;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lit::before,
+    .lit::after {
+        transition: none;
+    }
+}
+
+@media print {
+    .lit::before,
+    .lit::after {
+        display: none;
+    }
+}
