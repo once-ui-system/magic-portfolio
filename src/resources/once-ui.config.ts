@@ -220,6 +220,10 @@ const features: FeaturesConfig = {
   // Thin bar at the top of the window while a page loads. It holds still with reduced motion.
   // Default: true
   navigationProgress: true,
+  // Internal links wait until the page has loaded before fetching the pages they lead to, so those
+  // requests don't compete with the first screen's pictures. A link is still fetched on hover, touch
+  // or focus. Default: false
+  patientPrefetch: false,
   // Short fade of the page content after each navigation. Skipped with reduced motion, and
   // when style.transition is "none" or "micro". Default: true
   routeTransition: true,
