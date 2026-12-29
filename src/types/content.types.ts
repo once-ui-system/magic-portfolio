@@ -49,6 +49,27 @@ export type Newsletter = {
 };
 
 /**
+ * Product shelf.
+ * @description Things picked by hand, shown at the end of blog posts (`features.productShelf`).
+ */
+export type Shelf = {
+  /** Heading above the items */
+  title: string;
+  items: Array<{
+    name: string;
+    /** A few words on why it is here */
+    line?: string;
+    href: string;
+    /** Path under public/ */
+    image?: string;
+    /** Shown as written, e.g. "$12" */
+    price?: string;
+    /** Slugs of the posts to show it under. Without it, every post */
+    posts?: string[];
+  }>;
+};
+
+/**
  * Back-to-top button.
  * @description The floating button that scrolls back up; switch it with `features.backToTop`.
  */

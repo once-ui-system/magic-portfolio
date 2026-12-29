@@ -34,6 +34,7 @@ import { QuoteShare } from "@/components/blog/QuoteShare";
 import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectsForPost } from "@/utils/projects";
 import { LikeButton } from "@/components/blog/LikeButton";
+import { ProductShelf } from "@/components/blog/ProductShelf";
 
 // Only the slugs built below exist: anything else (a draft in production, a
 // mistyped URL) is a real 404 instead of a not-found page served with 200.
@@ -224,6 +225,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           {(features.quoteShare ?? true) && (
             <QuoteShare title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
           )}
+
+          <ProductShelf slug={post.slug} />
 
           {fromProjects.length > 0 && (
             <Column maxWidth="s" gap="8">
