@@ -238,6 +238,9 @@ const features: FeaturesConfig = {
   // Images in posts and projects open in the photo viewer (gallery.viewer in content.tsx), with
   // the other images of the page. false enlarges one image at a time. Default: true
   imageZoom: true,
+  // The <Video> component in posts and projects: a silent loop with a pause button, or a player with
+  // controls. false leaves it out of the page. Default: true
+  video: true,
   // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
   // a title (gallery.images in content.tsx) show none. Default: true
   galleryCaptions: true,

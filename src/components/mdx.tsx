@@ -30,6 +30,7 @@ import {
 import { CodeBlock } from "@once-ui-system/core/code";
 import { textOf } from "@once-ui-system/core/mdx";
 import { ZoomableMedia } from "@/components/gallery/ZoomableMedia";
+import { Video } from "@/components/Video";
 import { features } from "@/resources";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -202,6 +203,8 @@ const components = {
   Icon,
   Media,
   SmartLink,
+  // <Video src="/images/clip.mp4" poster="/images/clip.jpg" /> (features.video)
+  Video: (features.video ?? true) ? Video : () => null,
 };
 
 type CustomMDXProps = MDXRemoteProps & {
