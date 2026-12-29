@@ -3,9 +3,15 @@
 import { features, gallery } from "@/resources";
 import type { ImageDimensions } from "@/utils/imageDimensions";
 import { Column, Grid, Media, Text } from "@once-ui-system/core";
+import dynamic from "next/dynamic";
 import { type ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { GalleryDoor } from "./GalleryDoor";
 import styles from "./GalleryView.module.scss";
 import { PhotoViewer, type ViewerImage, photoSlug } from "./PhotoViewer";
+
+// The hall is only downloaded by people about to walk in
+const loadWalk = () => import("./GalleryWalk");
+const GalleryWalk = dynamic(() => loadWalk().then((mod) => mod.GalleryWalk), { ssr: false });
 
 type GalleryImage = (typeof gallery.images)[number];
 
@@ -51,9 +57,20 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
     [dimensions],
   );
 
+  // features.galleryWalk. Its photos open in the viewer, so it needs the viewer on
+  const walkOn = features.galleryWalk && viewerOn && images.length > 1;
+  const [walking, setWalking] = useState(false);
+  const [door, setDoor] = useState<DOMRect>();
+  // Where the walk was left when a photo was opened from it, and where it goes on when it closes
+  const [walkAt, setWalkAt] = useState(0);
+  const walkRef = useRef<HTMLDivElement>(null);
+  const doorRef = useRef<HTMLButtonElement>(null);
+
   const getThumbnail = useCallback(
     (index: number) =>
-      gridRef.current?.querySelector<HTMLElement>(`[data-gallery-index="${index}"]`) ?? null,
+      (walkRef.current ?? gridRef.current)?.querySelector<HTMLElement>(
+        `[data-gallery-index="${index}"]`,
+      ) ?? null,
     [],
   );
 
@@ -70,9 +87,12 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
     return () => window.removeEventListener("popstate", openFromUrl);
   }, [images, param, viewerOn]);
 
-  const onClosed = useCallback(() => setOpenIndex(null), []);
+  const onClosed = useCallback((index: number) => {
+    setWalkAt(index);
+    setOpenIndex(null);
+  }, []);
 
-  return (
+  const content = (
     <>
       <Grid ref={gridRef} masonry columns={2} s={{ columns: 1 }}>
         {gallery.images.map((image, index) => {
@@ -118,8 +138,50 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
           urlParam={param}
           optimizeImages={viewer?.optimizeImages ?? true}
           labels={viewer?.labels}
+          scrollToThumbnail={!walking}
+          dark={walking}
+        />
+      )}
+      {walkOn && (
+        <GalleryDoor
+          ref={doorRef}
+          images={images}
+          optimizeImages={viewer?.optimizeImages ?? true}
+          labels={gallery.walk}
+          onNear={loadWalk}
+          onEnter={() => {
+            setDoor(doorRef.current?.getBoundingClientRect());
+            setWalkAt(0);
+            setWalking(true);
+          }}
+        />
+      )}
+      {walking && (
+        <GalleryWalk
+          ref={walkRef}
+          images={images}
+          at={walkAt}
+          paused={openIndex !== null}
+          door={door}
+          optimizeImages={viewer?.optimizeImages ?? true}
+          labels={gallery.walk}
+          onOpen={setOpenIndex}
+          onClose={() => {
+            setWalking(false);
+            // Once the hall has let go of the focus
+            setTimeout(() => doorRef.current?.focus({ preventScroll: true }));
+          }}
         />
       )}
     </>
+  );
+
+  // The page lays its children out in a row, so the door needs a column to sit under the grid
+  return walkOn ? (
+    <Column fillWidth gap="32">
+      {content}
+    </Column>
+  ) : (
+    content
   );
 }

@@ -1,0 +1,193 @@
+// A dark room in both themes, under the photo viewer (10000) and over everything else
+.room {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  overflow: hidden;
+  background: #060607;
+  color: #fff;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  // Opens out of the door it was entered by
+  animation: walk-in 900ms cubic-bezier(0.3, 0.7, 0.1, 1) both;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+// Painted by hallLight.ts, a few pixels wide and stretched over the whole room
+.light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Without it, light this soft shows up in stripes
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.hall {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #161617;
+  opacity: 0;
+  cursor: pointer;
+  will-change: transform, opacity;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+
+  img {
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 5px;
+  }
+}
+
+// The dark between you and a photo
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #060607;
+  opacity: 0.9;
+  will-change: opacity;
+}
+
+.year,
+.words {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  opacity: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.year {
+  font-size: min(24rem, 42vw);
+  letter-spacing: -0.06em;
+}
+
+.words {
+  font-size: min(6rem, 9vw);
+  letter-spacing: -0.04em;
+}
+
+.sign {
+  position: absolute;
+  inset: auto 0 calc(env(safe-area-inset-bottom) + 1.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 0 1rem #060607, 0 0 0.25rem #060607;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-wrap: balance;
+  animation: come-up 420ms ease both;
+}
+
+.count {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.hint {
+  position: absolute;
+  inset: calc(env(safe-area-inset-top) + 1.75rem) 4.5rem auto;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.8);
+  pointer-events: none;
+  transition: opacity 500ms ease;
+
+  &[data-gone] {
+    opacity: 0;
+  }
+}
+
+.touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .mouse {
+    display: none;
+  }
+
+  .touch {
+    display: inline;
+  }
+}
+
+.close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 1rem);
+  right: calc(env(safe-area-inset-right) + 1rem);
+
+  button {
+    color: #fff;
+  }
+}
+
+@keyframes walk-in {
+  from {
+    clip-path: var(--door, inset(0));
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes come-up {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room,
+  .title {
+    animation: none;
+  }
+}

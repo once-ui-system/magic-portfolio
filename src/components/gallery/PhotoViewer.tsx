@@ -49,6 +49,8 @@ export interface PhotoViewerProps {
   /** Resize photos with Next.js image optimization (true) or serve the original files (false) */
   optimizeImages?: boolean;
   labels?: PhotoViewerLabels;
+  /** Dark whatever the site theme, when it opens over a dark room (the gallery walk) */
+  dark?: boolean;
 }
 
 // `?photo=<slug>` uses the file name, which stays stable as photos are added or reordered
@@ -256,6 +258,7 @@ export function PhotoViewer({
   scrollToThumbnail = true,
   optimizeImages = true,
   labels,
+  dark = false,
 }: PhotoViewerProps) {
   const text = {
     dialog: labels?.dialog ?? "Photo viewer",
@@ -1142,6 +1145,7 @@ export function PhotoViewer({
           aria-label={text.dialog}
           aria-describedby={statusId}
           className={styles.dialog}
+          data-theme={dark ? "dark" : undefined}
           data-chrome={chromeHidden ? "hidden" : undefined}
         >
           <div ref={backdropRef} className={styles.backdrop} />
