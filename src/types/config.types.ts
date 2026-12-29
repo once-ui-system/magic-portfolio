@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** "2 of 5" and the next post on posts that belong to a series in `blog.series`. Default true. */
+  readingSeries?: boolean;
 };
 
 /**
