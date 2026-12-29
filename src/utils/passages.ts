@@ -35,7 +35,10 @@ function cut(kind: Passage["kind"], title: string, path: string, content: string
   const passages: Passage[] = [];
   const seen = new Set<string>();
   // Code blocks are left out: they make poor answers, and their "#" comments look like headings
-  const sections = mdxToText(content.replace(/```[\s\S]*?```/g, "")).split(/^#{2,3}\s+(?=\S)/m);
+  // Removed after mdxToText, which turns <CodeBlock> components into fences of their own
+  const sections = mdxToText(content)
+    .replace(/(`{3,})[\s\S]*?\1/g, "")
+    .split(/^#{2,3}\s+(?=\S)/m);
 
   sections.forEach((section, index) => {
     // The first piece is whatever comes before the first heading
