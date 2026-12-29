@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** `<OneMinute />` in posts and projects: sixty seconds with nothing to do. Default false. */
+  oneMinute?: boolean;
 };
 
 /**

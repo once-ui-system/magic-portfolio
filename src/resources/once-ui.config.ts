@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // Lets posts and projects use <OneMinute />, a pause where the page goes dark for sixty seconds
+  // with nothing to do. While off, the tag shows nothing. Default: false
+  oneMinute: false,
 };
 
 export {
