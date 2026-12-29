@@ -227,6 +227,9 @@ const features: FeaturesConfig = {
   readingTime: true,
   // "Related writing" on project pages and "From the project" on the posts they list. Default: true
   relatedWriting: true,
+  // An awards section on the About page, above work experience. Fill about.awards in content.tsx.
+  // Default: false
+  awards: false,
   // Previous / next project at the end of each project page. Default: true
   projectNavigation: true,
   // Read counts on posts and projects. Needs Upstash Redis: see .env.example and the README.

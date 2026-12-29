@@ -232,6 +232,29 @@ export interface About extends BasePageConfig {
     /** Description of the introduction section */
     description: React.ReactNode;
   };
+  /** Awards section, shown above work experience. Switch: features.awards */
+  awards?: {
+    /** Whether to display awards */
+    display: boolean;
+    /** Title for the awards section */
+    title: string;
+    /** List of awards */
+    items: Array<{
+      /** Award or competition name */
+      event: string;
+      /** When it was, e.g. "2024" */
+      timeframe: string;
+      /** What you won, one line each */
+      results: string[];
+      /** A few words about it */
+      description?: React.ReactNode;
+      /** Where to read more */
+      link?: {
+        label: string;
+        href: string;
+      };
+    }>;
+  };
   /** Work experience section */
   work: {
     /** Whether to display work experience */

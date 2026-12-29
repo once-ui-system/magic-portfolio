@@ -11,8 +11,9 @@ import {
   Meta,
   Schema,
   Row,
+  SmartLink,
 } from "@once-ui-system/core";
-import { baseURL, about, person, social } from "@/resources";
+import { baseURL, about, features, person, social } from "@/resources";
 import { canonicalAlternates } from "@/utils/seo";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
@@ -36,12 +37,17 @@ export async function generateMetadata() {
 export default function About() {
   if (!isRouteEnabled("/about")) notFound();
 
+  const awards = features.awards && about.awards?.display ? about.awards : undefined;
+
   const structure = [
     {
       title: about.intro.title,
       display: about.intro.display,
       items: [],
     },
+    ...(awards
+      ? [{ title: awards.title, display: true, items: awards.items.map((award) => award.event) }]
+      : []),
     {
       title: about.work.title,
       display: about.work.display,
@@ -213,6 +219,45 @@ export default function About() {
             <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
               {about.intro.description}
             </Column>
+          )}
+
+          {awards && (
+            <>
+              <Heading as="h2" id={awards.title} textVariant="display-strong-s" marginBottom="m">
+                {awards.title}
+              </Heading>
+              <Column fillWidth gap="l" marginBottom="40">
+                {awards.items.map((award) => (
+                  <Column key={`${award.event}-${award.timeframe}`} fillWidth>
+                    <Row fillWidth horizontal="between" vertical="end" gap="12" marginBottom="4">
+                      <Text id={award.event} textVariant="heading-strong-l">
+                        {award.event}
+                      </Text>
+                      <Text textVariant="heading-default-xs" onBackground="neutral-weak">
+                        {award.timeframe}
+                      </Text>
+                    </Row>
+                    {award.results.map((result) => (
+                      <Text key={result} textVariant="body-default-s" onBackground="brand-weak">
+                        {result}
+                      </Text>
+                    ))}
+                    {award.description && (
+                      <Text textVariant="body-default-m" marginTop="12">
+                        {award.description}
+                      </Text>
+                    )}
+                    {award.link && (
+                      <Row marginTop="8">
+                        <SmartLink href={award.link.href} suffixIcon="arrowUpRight">
+                          <Text textVariant="label-default-m">{award.link.label}</Text>
+                        </SmartLink>
+                      </Row>
+                    )}
+                  </Column>
+                ))}
+              </Column>
+            </>
           )}
 
           {about.work.display && (
