@@ -217,6 +217,11 @@ export type FeaturesConfig = {
  * What the site tells search engines and AI tools beyond meta tags.
  */
 export type SeoConfig = {
+  /**
+   * IndexNow key, served at /indexnow.txt so `scripts/indexnow.mjs` can announce changed pages.
+   * Empty (the default) turns it off.
+   */
+  indexNowKey?: string;
   /** Serve /sitemap-images.xml with the gallery photos and list it in robots.txt. Off makes it 404. */
   imageSitemap: boolean;
   /** Describe the gallery as an ImageGallery in JSON-LD, with creator, credit and copyright per photo. */
