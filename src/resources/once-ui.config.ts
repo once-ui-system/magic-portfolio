@@ -26,6 +26,9 @@ const routes: RoutesConfig = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  // Terms for using your photos, from `license` in content.tsx. When on, the gallery's structured
+  // data points to it, so image search can show a "Licensable" badge. Write your own terms first
+  "/license": false,
 };
 
 const display: DisplayConfig = {

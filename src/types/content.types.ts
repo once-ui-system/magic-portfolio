@@ -400,6 +400,22 @@ export interface Work extends BasePageConfig {
 }
 
 /**
+ * Photo license page configuration (`/license`, switched on in `routes`).
+ * @description How others may use your photos, and how to ask.
+ */
+export interface License extends BasePageConfig {
+  /** The terms, one heading and paragraph each */
+  sections: Array<{ title: string; text: React.ReactNode }>;
+  /** How to ask for a license. Gallery structured data links straight to it (`#request`) */
+  request: {
+    title: string;
+    text: React.ReactNode;
+    /** Label of the button that emails `person.email` */
+    button: string;
+  };
+}
+
+/**
  * Gallery page configuration.
  * @description Configuration for the Gallery page, including metadata, navigation label, and image list.
  */

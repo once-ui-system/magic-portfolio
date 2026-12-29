@@ -1,4 +1,4 @@
-import { baseURL, gallery, person, protectedRoutes, routes } from "@/resources";
+import { baseURL, gallery, license, person, protectedRoutes, routes } from "@/resources";
 import { getImageDimensions } from "@/utils/imageDimensions";
 import { isProtectedPath } from "@/utils/protectedPath";
 
@@ -8,11 +8,18 @@ export const galleryIsPublic = () =>
 
 const absolute = (src: string) => (/^https?:\/\//.test(src) ? src : `${baseURL}${src}`);
 
+/** The license page's address, when it's switched on and anyone can read it. */
+const licenseUrl = () =>
+  routes["/license"] === true && !isProtectedPath(license.path, protectedRoutes)
+    ? `${baseURL}${license.path}`
+    : null;
+
 /** ImageGallery JSON-LD for /gallery: every photo with its size, creator, credit and copyright. */
 export async function galleryStructuredData() {
   const dimensions = await getImageDimensions(gallery.images.map((image) => image.src));
   const notice = gallery.copyrightNotice ?? ((year: string) => `© ${year} ${person.name}`);
   const creator = { "@type": "Person", name: person.name, url: baseURL };
+  const terms = licenseUrl();
 
   return {
     "@context": "https://schema.org",
@@ -35,6 +42,7 @@ export async function galleryStructuredData() {
       ...(image.year && { dateCreated: image.year }),
       creator,
       creditText: person.name,
+      ...(terms && { license: terms, acquireLicensePage: `${terms}#request` }),
       copyrightNotice: notice(image.year || String(new Date().getFullYear())),
     })),
   };
