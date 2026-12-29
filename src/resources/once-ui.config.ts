@@ -229,6 +229,9 @@ const features: FeaturesConfig = {
   relatedWriting: true,
   // Previous / next project at the end of each project page. Default: true
   projectNavigation: true,
+  // A large faint word across the footer that lights up around the cursor. It shows your name, or
+  // footer.wordmark in content.tsx. Default: false
+  footerWordmark: false,
   // Read counts on posts and projects. Needs Upstash Redis: see .env.example and the README.
   // Default: false
   viewCounts: false,

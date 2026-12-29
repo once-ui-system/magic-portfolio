@@ -1,0 +1,16 @@
+.wordmark {
+    container-type: inline-size;
+}
+
+// Only under a pointer that is there: touch screens keep the faint word, and so does reduced
+// motion, where the mask holds still
+.reveal {
+    opacity: 0;
+    transition: opacity var(--transition-duration-long, 0.4s) ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .wordmark:hover .reveal {
+        opacity: 1;
+    }
+}
