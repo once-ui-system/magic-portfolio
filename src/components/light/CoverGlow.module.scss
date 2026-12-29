@@ -1,0 +1,38 @@
+// The wash over the top of the page
+.wash {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 80vh;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 70% 100% at 50% 0%,
+        rgb(var(--cover-light) / 0.14),
+        transparent
+    );
+}
+
+// The light the cover throws around itself
+.cover {
+    box-shadow: 0 0 6rem -0.5rem rgb(var(--cover-light) / 0.4);
+}
+
+:global([data-theme="dark"]) {
+    .wash {
+        background: radial-gradient(
+            ellipse 70% 100% at 50% 0%,
+            rgb(var(--cover-light) / 0.24),
+            transparent
+        );
+    }
+
+    .cover {
+        box-shadow: 0 0 9rem 0 rgb(var(--cover-light) / 0.34);
+    }
+}
+
+@media print {
+    .wash {
+        display: none;
+    }
+}

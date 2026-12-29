@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** Posts and projects glow in the strongest colour of their cover image. Default false. */
+  coverGlow?: boolean;
 };
 
 /**
