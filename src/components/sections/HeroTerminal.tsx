@@ -1,5 +1,6 @@
 import { Button, Column, Heading, Row, Text } from "@once-ui-system/core";
-import { RevealFx, TypeFx } from "@once-ui-system/fx";
+import { TypeFx } from "@once-ui-system/fx";
+import { HeroReveal } from "./HeroReveal";
 import { about, home, person, routes } from "@/resources";
 import { cityFromTimeZone } from "@/utils/cityFromTimeZone";
 
@@ -17,7 +18,7 @@ export function HeroTerminal() {
 
   return (
     <Column fillWidth gap="40" paddingTop="40" s={{ paddingTop: "8", gap: "32" }}>
-      <RevealFx translateY="8">
+      <HeroReveal translateY="8">
         <Column fillWidth background="surface" border radius="l" overflow="hidden">
           <Row fillWidth paddingX="16" paddingY="12" gap="8" vertical="center" borderBottom>
             <Row width={10} height={10} radius="full" solid="danger-medium" />
@@ -62,8 +63,8 @@ export function HeroTerminal() {
             )}
           </Column>
         </Column>
-      </RevealFx>
-      <RevealFx translateY="8" delay={200} horizontal="start">
+      </HeroReveal>
+      <HeroReveal translateY="8" delay={200} horizontal="start">
         <Column gap="20">
           <Heading as="h1" textVariant="display-strong-l" wrap="balance">
             {home.headline}
@@ -72,8 +73,8 @@ export function HeroTerminal() {
             {home.subline}
           </Text>
         </Column>
-      </RevealFx>
-      <RevealFx delay={300} horizontal="start">
+      </HeroReveal>
+      <HeroReveal delay={300} horizontal="start">
         <Row gap="12" wrap>
           {routes["/work"] && (
             <Button href="/work" size="m" weight="default">
@@ -86,7 +87,7 @@ export function HeroTerminal() {
             </Button>
           )}
         </Row>
-      </RevealFx>
+      </HeroReveal>
     </Column>
   );
 }

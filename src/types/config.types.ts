@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** The home hero animates in only the first time, not on each return to the page. Default false. */
+  heroEntranceOnce?: boolean;
 };
 
 /**
