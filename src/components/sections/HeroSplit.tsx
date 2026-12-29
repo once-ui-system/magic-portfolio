@@ -8,7 +8,8 @@ import {
   Tag,
   Text,
 } from "@once-ui-system/core";
-import { HoloFx, RevealFx, TiltFx } from "@once-ui-system/fx";
+import { HoloFx, TiltFx } from "@once-ui-system/fx";
+import { HeroReveal } from "./HeroReveal";
 import { about, home, person, routes } from "@/resources";
 import { isRouteEnabled } from "@/utils/routes";
 import { cityFromTimeZone } from "@/utils/cityFromTimeZone";
@@ -24,7 +25,7 @@ export function HeroSplit() {
     >
       <Column flex={7} gap="24">
         {home.featured.display && isRouteEnabled(home.featured.href) && (
-          <RevealFx horizontal="start">
+          <HeroReveal horizontal="start">
             <Tag
               variant="announce"
               background="brand-alpha-weak"
@@ -37,19 +38,19 @@ export function HeroSplit() {
             >
               <Row paddingY="2">{home.featured.title}</Row>
             </Tag>
-          </RevealFx>
+          </HeroReveal>
         )}
-        <RevealFx translateY="8" delay={100} horizontal="start">
+        <HeroReveal translateY="8" delay={100} horizontal="start">
           <Heading as="h1" textVariant="display-strong-l" wrap="balance">
             {home.headline}
           </Heading>
-        </RevealFx>
-        <RevealFx translateY="8" delay={200} horizontal="start">
+        </HeroReveal>
+        <HeroReveal translateY="8" delay={200} horizontal="start">
           <Text textVariant="heading-default-l" onBackground="neutral-weak" wrap="pretty">
             {home.subline}
           </Text>
-        </RevealFx>
-        <RevealFx delay={300} horizontal="start" paddingTop="8">
+        </HeroReveal>
+        <HeroReveal delay={300} horizontal="start" paddingTop="8">
           <Row gap="12" wrap>
             {routes["/work"] && (
               <Button href="/work" size="m" weight="default" arrowIcon>
@@ -62,10 +63,10 @@ export function HeroSplit() {
               </Button>
             )}
           </Row>
-        </RevealFx>
+        </HeroReveal>
       </Column>
       <Column flex={5} maxWidth="24rem" s={{ maxWidth: "20rem" }}>
-        <RevealFx translateY="16" delay={150}>
+        <HeroReveal translateY="16" delay={150}>
           <TiltFx fillWidth radius="xl" intensity={0.6}>
             <HoloFx fillWidth radius="xl" overflow="hidden">
               <Column fillWidth radius="xl" overflow="hidden" border="neutral-alpha-medium">
@@ -103,7 +104,7 @@ export function HeroSplit() {
               </Column>
             </HoloFx>
           </TiltFx>
-        </RevealFx>
+        </HeroReveal>
       </Column>
     </Row>
   );

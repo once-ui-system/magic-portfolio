@@ -8,7 +8,7 @@ import {
   StatusIndicator,
   Text,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { HeroReveal } from "./HeroReveal";
 import { about, home, person, routes } from "@/resources";
 import { cityFromTimeZone } from "@/utils/cityFromTimeZone";
 
@@ -17,7 +17,7 @@ export function HeroStatement() {
 
   return (
     <Column fillWidth gap="40" paddingTop="64" s={{ paddingTop: "16", gap: "24" }}>
-      <RevealFx horizontal="start">
+      <HeroReveal horizontal="start">
         <Row
           wrap
           gap="12"
@@ -40,13 +40,13 @@ export function HeroStatement() {
             </>
           )}
         </Row>
-      </RevealFx>
-      <RevealFx translateY="8" delay={100} horizontal="start">
+      </HeroReveal>
+      <HeroReveal translateY="8" delay={100} horizontal="start">
         <Heading as="h1" textVariant="display-strong-xl" wrap="balance">
           {home.headline}
         </Heading>
-      </RevealFx>
-      <RevealFx translateY="8" delay={250}>
+      </HeroReveal>
+      <HeroReveal translateY="8" delay={250}>
         <Row
           fillWidth
           gap="40"
@@ -82,7 +82,7 @@ export function HeroStatement() {
             )}
           </Row>
         </Row>
-      </RevealFx>
+      </HeroReveal>
       <Line />
     </Column>
   );

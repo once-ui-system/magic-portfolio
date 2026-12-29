@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // The home page hero animates in the first time it is shown, not again each time a visitor
+  // comes back to the home page. Default: false
+  heroEntranceOnce: false,
 };
 
 export {
