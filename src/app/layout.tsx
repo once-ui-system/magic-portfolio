@@ -96,6 +96,10 @@ export async function generateMetadata() {
       path: home.path,
       image: home.image,
     }),
+    // Makes the site installable (features.installable)
+    ...((features.installable ?? true)
+      ? { manifest: "/manifest.webmanifest", icons: { apple: "/icons/192" } }
+      : {}),
     // Optional: verify the site in Google Search Console (see .env.example)
     ...(process.env.GOOGLE_SITE_VERIFICATION
       ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }

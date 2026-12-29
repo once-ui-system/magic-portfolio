@@ -217,6 +217,9 @@ const features: FeaturesConfig = {
   backToTop: true,
   // ⌘K / Ctrl+K command palette, with a search button in the header. Default: true
   search: true,
+  // Lets visitors install the site as an app: serves /manifest.webmanifest, with icons made from
+  // person.avatar at build time (a JPG or PNG; square works best). Default: true
+  installable: true,
   // Thin bar at the top of the window while a page loads. It holds still with reduced motion.
   // Default: true
   navigationProgress: true,
