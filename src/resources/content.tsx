@@ -1,4 +1,4 @@
-import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer } from "@/types";
+import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer, Releases } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -359,6 +359,18 @@ const work: Work = {
   },
 };
 
+// The /releases page. Switch it on with routes["/releases"] in once-ui.config.ts
+const releases: Releases = {
+  path: "/releases",
+  label: "Releases",
+  title: `Releases – ${person.name}`,
+  description: `The latest releases from ${person.name}`,
+  // Replace with your own repositories
+  repos: ["once-ui-system/core", "once-ui-system/magic-portfolio"],
+  limit: 10,
+  empty: "No releases to show right now.",
+};
+
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
@@ -434,4 +446,4 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer };
+export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer, releases };

@@ -6,6 +6,7 @@ import {
   home,
   person,
   protectedRoutes,
+  releases,
   routes,
   seo,
   social,
@@ -157,7 +158,7 @@ const contactLines = () =>
   social.filter((item) => item.link).map((item) => `- ${item.name}: ${item.link}`);
 
 const pageLines = () =>
-  [home, about, work, blog, gallery]
+  [home, about, work, blog, gallery, releases]
     .filter((page) => isPublic(page.path))
     .map((page) => `- [${page.label}](${absolute(page.path)})${note(page.description)}`);
 

@@ -26,6 +26,9 @@ const routes: RoutesConfig = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  // The latest GitHub releases of the repositories listed in `releases` in content.tsx.
+  // Reads the public GitHub API, so it's off by default
+  "/releases": false,
 };
 
 const display: DisplayConfig = {
