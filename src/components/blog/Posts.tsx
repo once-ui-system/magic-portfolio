@@ -1,6 +1,7 @@
 import { getNumberLabels } from "@/utils/numbering";
 import { getPosts } from "@/utils/utils";
 import { Grid } from "@once-ui-system/core";
+import { ScrollReveal } from "../ScrollReveal";
 import Post from "./Post";
 
 interface PostsProps {
@@ -9,6 +10,8 @@ interface PostsProps {
   thumbnail?: boolean;
   direction?: "row" | "column";
   exclude?: string[];
+  /** Fade entries in on scroll (features.scrollReveal), for list pages */
+  reveal?: boolean;
 }
 
 export function Posts({
@@ -17,6 +20,7 @@ export function Posts({
   thumbnail = false,
   exclude = [],
   direction,
+  reveal,
 }: PostsProps) {
   let allBlogs = getPosts(["src", "app", "blog", "posts"]);
 
@@ -44,15 +48,18 @@ export function Posts({
           marginBottom="40"
           gap="16"
         >
-          {displayedBlogs.map((post) => (
-            <Post
-              key={post.slug}
-              post={{ slug: post.slug, metadata: post.metadata }}
-              thumbnail={thumbnail}
-              direction={direction}
-              number={numbers[post.slug]}
-            />
-          ))}
+          {displayedBlogs.map((post) => {
+            const card = (
+              <Post
+                key={post.slug}
+                post={{ slug: post.slug, metadata: post.metadata }}
+                thumbnail={thumbnail}
+                direction={direction}
+                number={numbers[post.slug]}
+              />
+            );
+            return reveal ? <ScrollReveal key={post.slug}>{card}</ScrollReveal> : card;
+          })}
         </Grid>
       )}
     </>

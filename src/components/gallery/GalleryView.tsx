@@ -4,6 +4,7 @@ import { features, gallery } from "@/resources";
 import type { ImageDimensions } from "@/utils/imageDimensions";
 import { Column, Grid, Media, Text } from "@once-ui-system/core";
 import { type ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ScrollReveal } from "../ScrollReveal";
 import styles from "./GalleryView.module.scss";
 import { PhotoViewer, type ViewerImage, photoSlug } from "./PhotoViewer";
 
@@ -84,9 +85,9 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
             src: image.src,
             alt: image.alt,
           };
-          if (!viewerOn) return withCaption(image, <Media key={image.src} enlarge {...shared} />);
-          return withCaption(
-            image,
+          const photo = !viewerOn ? (
+            <Media key={image.src} enlarge {...shared} />
+          ) : (
             <Media
               key={image.src}
               {...shared}
@@ -105,8 +106,9 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
                   setOpenIndex(index);
                 }
               }}
-            />,
+            />
           );
+          return <ScrollReveal key={image.src}>{withCaption(image, photo)}</ScrollReveal>;
         })}
       </Grid>
       {openIndex !== null && (

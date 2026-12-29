@@ -1,0 +1,21 @@
+// The attribute only ever comes from ScrollReveal's script, so without JavaScript nothing is hidden
+.reveal {
+    &[data-reveal] {
+        transition:
+            opacity 600ms ease,
+            transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    &[data-reveal="wait"] {
+        opacity: 0;
+        transform: translateY(var(--static-space-16));
+        transition: none;
+    }
+}
+
+@media print {
+    .reveal[data-reveal="wait"] {
+        opacity: 1;
+        transform: none;
+    }
+}

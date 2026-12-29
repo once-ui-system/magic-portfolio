@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // Posts, projects and photos further down the blog, work and gallery pages fade in as they scroll
+  // into view. Nothing is hidden without JavaScript or with reduced motion. Default: false
+  scrollReveal: false,
 };
 
 export {
