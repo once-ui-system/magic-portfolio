@@ -117,6 +117,8 @@ export type Footer = {
    * `columns`: your name and role, local time and link columns above that row.
    */
   variant: "minimal" | "columns";
+  /** The word of `features.footerWordmark`. Default: `person.name` */
+  wordmark?: string;
   /** Show the time where you are (from `person.location`) in the columns footer */
   localTime?: boolean;
   /** The column of your enabled pages in the columns footer. Default: shown, titled "Pages" */

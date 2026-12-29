@@ -1,5 +1,6 @@
-import { about, blog, footer, gallery, home, person, routes, social, work } from "@/resources";
+import { about, blog, features, footer, gallery, home, person, routes, social, work } from "@/resources";
 import { cityFromTimeZone } from "@/utils/cityFromTimeZone";
+import { FooterWordmark } from "./FooterWordmark";
 import { Column, Grid, Icon, IconButton, Row, SmartLink, Text } from "@once-ui-system/core";
 import styles from "./Footer.module.scss";
 import TimeDisplay from "./Header";
@@ -99,7 +100,7 @@ export const Footer = () => {
       fillWidth
       padding="8"
       horizontal="center"
-      direction={columns ? "column" : undefined}
+      direction={columns || features.footerWordmark ? "column" : undefined}
       s={{ direction: "column" }}
     >
       {columns && (
@@ -152,6 +153,7 @@ export const Footer = () => {
           </Row>
         )}
       </Row>
+      {features.footerWordmark && <FooterWordmark text={footer.wordmark ?? person.name} />}
       <Row height="80" hide s={{ hide: false }} />
     </Row>
   );
