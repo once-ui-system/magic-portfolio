@@ -1,0 +1,175 @@
+.doors {
+  --gap: var(--static-space-8);
+  --slat: 72px;
+  // What's left for the open door, which shows its cover whole
+  --wide: calc(100cqw - var(--closed) * (var(--slat) + var(--gap)));
+  --ease: 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-20);
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: var(--gap);
+  height: calc(var(--wide) * 9 / 16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.door {
+  position: relative;
+  flex: 0 0 var(--slat);
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: #0a0a0a;
+  transition: flex-basis var(--ease);
+
+  &[data-open] {
+    flex-basis: var(--wide);
+  }
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-solid-strong);
+    outline-offset: -2px;
+  }
+}
+
+// Always as large as in the open door, so opening uncovers the picture instead of stretching it.
+// Every cover has its mark in the middle: that's the part a closed door shows
+.cover {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--wide);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(-50%);
+  filter: brightness(0.5) saturate(0.7);
+  transition: filter var(--ease);
+
+  .door[data-open] & {
+    filter: none;
+  }
+}
+
+// The covers' own lettering stays out of the way of the name on a closed door
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent 70%);
+  transition: opacity var(--ease);
+
+  .door[data-open] & {
+    opacity: 0;
+  }
+}
+
+.name {
+  position: absolute;
+  z-index: 1;
+  bottom: var(--static-space-16);
+  left: 50%;
+  display: block;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: calc(100% - var(--static-space-32));
+  text-shadow: 0 0 12px rgb(0 0 0 / 0.9);
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  transition: opacity 240ms ease;
+
+  .door[data-open] & {
+    opacity: 0;
+  }
+}
+
+.captions {
+  display: grid;
+  padding: 0 var(--static-space-4);
+}
+
+.caption {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  gap: var(--static-space-8);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s 160ms;
+
+  &[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 360ms ease 120ms, transform 360ms ease 120ms;
+  }
+
+  h3 {
+    margin: 0;
+  }
+}
+
+// On a phone the doors lie down: a stack of strips, and the open one is the whole cover
+@container (max-width: 640px) {
+  .row {
+    --slat: 48px;
+    --wide: 100cqw;
+    flex-direction: column;
+    height: calc(100cqw * 9 / 16 + var(--closed) * (var(--slat) + var(--gap)));
+  }
+
+  .door[data-open] {
+    flex-basis: calc(100cqw * 9 / 16);
+  }
+
+  .cover {
+    top: 50%;
+    height: calc(100cqw * 9 / 16);
+    transform: translate(-50%, -50%);
+  }
+
+  .link::after {
+    background: linear-gradient(to right, rgb(0 0 0 / 0.75), transparent 70%);
+  }
+
+  .name {
+    top: 50%;
+    bottom: auto;
+    left: var(--static-space-16);
+    max-height: none;
+    max-width: calc(100% - var(--static-space-32));
+    writing-mode: horizontal-tb;
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .cover,
+  .link::after,
+  .name,
+  .caption,
+  .caption[data-open] {
+    transition: none;
+  }
+}
