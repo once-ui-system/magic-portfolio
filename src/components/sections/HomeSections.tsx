@@ -1,6 +1,13 @@
 import { Newsletter } from "@/components";
 import { Projects } from "@/components/work/Projects";
-import { type AestheticName, aesthetic, aesthetics, display, homeSections } from "@/resources";
+import {
+  type AestheticName,
+  aesthetic,
+  aesthetics,
+  display,
+  features,
+  homeSections,
+} from "@/resources";
 import type { HomeSection } from "@/types";
 import { galleryIsPublic } from "@/utils/gallerySeo";
 import { isRouteEnabled } from "@/utils/routes";
@@ -16,6 +23,7 @@ import { PostsGrid } from "./PostsGrid";
 import { PostsList } from "./PostsList";
 import { Ticker } from "./Ticker";
 import { WorkBento } from "./WorkBento";
+import { WorkDoors } from "./WorkDoors";
 import { WorkIndex } from "./WorkIndex";
 
 function Section({ section }: { section: HomeSection }) {
@@ -28,6 +36,7 @@ function Section({ section }: { section: HomeSection }) {
     case "ticker":
       return <Ticker />;
     case "work":
+      if (section.variant === "doors") return <WorkDoors range={section.range} />;
       if (section.variant === "index") return <WorkIndex range={section.range} />;
       if (section.variant === "bento") return <WorkBento range={section.range} />;
       return <Projects range={section.range} />;
@@ -54,8 +63,18 @@ function linksToEnabledRoute(section: HomeSection) {
   return true;
 }
 
+// features.workDoors: the aesthetic's work sections become one row of doors, where the first one was
+function withWorkDoors(sections: HomeSection[]): HomeSection[] {
+  if (!features.workDoors) return sections;
+  const first = sections.findIndex((section) => section.type === "work");
+  return sections.flatMap((section, index): HomeSection[] => {
+    if (section.type !== "work") return [section];
+    return index === first ? [{ type: "work", variant: "doors" }] : [];
+  });
+}
+
 function sectionsFor(name: AestheticName): HomeSection[] {
-  const sections = homeSections.length > 0 ? homeSections : aesthetics[name].home;
+  const sections = homeSections.length > 0 ? homeSections : withWorkDoors(aesthetics[name].home);
   return sections.filter(linksToEnabledRoute);
 }
 

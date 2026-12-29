@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** The latest work on the home page as a row of doors, one open at a time. Default false. */
+  workDoors?: boolean;
 };
 
 /**

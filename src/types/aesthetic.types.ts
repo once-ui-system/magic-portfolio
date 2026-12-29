@@ -19,7 +19,9 @@ export type WorkVariant =
   /** Numbered rows; hovering a row previews its cover next to the cursor. */
   | "index"
   /** A grid of cover tiles in mixed sizes that tilt toward the cursor. */
-  | "bento";
+  | "bento"
+  /** A row of covers with one open; pointing at another opens it. Shows five unless `range` says otherwise. */
+  | "doors";
 
 /** How blog posts are listed on the home page. */
 export type PostsVariant =
