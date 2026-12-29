@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AdapterProvider,
   type BorderStyle,
   DataThemeProvider,
   IconProvider,
@@ -19,9 +20,13 @@ import {
 import type { ChartMode, ChartVariant } from "@once-ui-system/core/data";
 import { LayoutProvider } from "@once-ui-system/core/next";
 import { useEffect, useState } from "react";
-import { dataStyle, style } from "../resources";
+import { dataStyle, features, style } from "../resources";
 import { iconLibrary } from "../resources/icons";
 import { AestheticProvider } from "./aesthetic/AestheticProvider";
+import { PatientLink } from "./PatientLink";
+
+// Replaces the link LayoutProvider installed; anything left out keeps the Next adapters
+const linkAdapters = features.patientPrefetch ? { Link: PatientLink } : {};
 
 /** Core's own words (aria labels, pickers, pagination) in the site's language.
  *  Each pack loads on its own, so a site carries only the one it uses;
@@ -58,39 +63,41 @@ export function Providers({
 }) {
   return (
     <LayoutProvider>
-      <ThemeProvider
-        brand={style.brand as Schemes}
-        accent={style.accent as Schemes}
-        neutral={style.neutral as NeutralColor}
-        solid={style.solid as SolidType}
-        solidStyle={style.solidStyle as SolidStyle}
-        border={style.border as BorderStyle}
-        surface={style.surface as SurfaceStyle}
-        transition={style.transition as TransitionStyle}
-        scaling={style.scaling as ScalingSize}
-      >
-        <DataThemeProvider
-          variant={dataStyle.variant as ChartVariant}
-          mode={dataStyle.mode as ChartMode}
-          height={`${dataStyle.height}rem`}
-          axis={{
-            stroke: dataStyle.axis.stroke,
-          }}
-          tick={{
-            fill: dataStyle.tick.fill,
-            fontSize: dataStyle.tick.fontSize,
-            line: dataStyle.tick.line,
-          }}
+      <AdapterProvider adapters={linkAdapters}>
+        <ThemeProvider
+          brand={style.brand as Schemes}
+          accent={style.accent as Schemes}
+          neutral={style.neutral as NeutralColor}
+          solid={style.solid as SolidType}
+          solidStyle={style.solidStyle as SolidStyle}
+          border={style.border as BorderStyle}
+          surface={style.surface as SurfaceStyle}
+          transition={style.transition as TransitionStyle}
+          scaling={style.scaling as ScalingSize}
         >
-          <AestheticProvider>
-            <ToastProvider>
-              <IconProvider icons={iconLibrary}>
-                <SiteLabels locale={locale}>{children}</SiteLabels>
-              </IconProvider>
-            </ToastProvider>
-          </AestheticProvider>
-        </DataThemeProvider>
-      </ThemeProvider>
+          <DataThemeProvider
+            variant={dataStyle.variant as ChartVariant}
+            mode={dataStyle.mode as ChartMode}
+            height={`${dataStyle.height}rem`}
+            axis={{
+              stroke: dataStyle.axis.stroke,
+            }}
+            tick={{
+              fill: dataStyle.tick.fill,
+              fontSize: dataStyle.tick.fontSize,
+              line: dataStyle.tick.line,
+            }}
+          >
+            <AestheticProvider>
+              <ToastProvider>
+                <IconProvider icons={iconLibrary}>
+                  <SiteLabels locale={locale}>{children}</SiteLabels>
+                </IconProvider>
+              </ToastProvider>
+            </AestheticProvider>
+          </DataThemeProvider>
+        </ThemeProvider>
+      </AdapterProvider>
     </LayoutProvider>
   );
 }

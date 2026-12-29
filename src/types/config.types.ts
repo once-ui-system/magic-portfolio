@@ -179,6 +179,8 @@ export type FeaturesConfig = {
   search?: boolean;
   /** Thin bar at the top of the window while a page loads. Default true. */
   navigationProgress?: boolean;
+  /** Hold link prefetching until the page has loaded (PatientLink). Default false. */
+  patientPrefetch?: boolean;
   /** Short fade of the page content after each navigation. Default true. */
   routeTransition?: boolean;
   /** "5 min read" next to the date on blog posts. Default true. */
