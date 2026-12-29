@@ -400,6 +400,19 @@ export interface Work extends BasePageConfig {
 }
 
 /**
+ * Releases page configuration (`/releases`, switched on in `routes`).
+ * @description The newest GitHub releases across your repositories.
+ */
+export interface Releases extends BasePageConfig {
+  /** Repositories as "owner/name" */
+  repos: string[];
+  /** How many releases to list, newest first. Default 10 */
+  limit?: number;
+  /** Shown when there is nothing to list. Default "No releases to show right now." */
+  empty?: string;
+}
+
+/**
  * Gallery page configuration.
  * @description Configuration for the Gallery page, including metadata, navigation label, and image list.
  */

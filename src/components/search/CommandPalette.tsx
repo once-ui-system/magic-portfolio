@@ -7,6 +7,7 @@ import {
   gallery,
   home,
   person,
+  releases,
   routes,
   search,
   social,
@@ -52,6 +53,7 @@ const pages: { href: keyof typeof routes; label: string; description: string; ic
   { href: "/work", label: work.label, description: work.description, icon: "grid" },
   { href: "/blog", label: blog.label, description: blog.description, icon: "book" },
   { href: "/gallery", label: gallery.label, description: gallery.description, icon: "gallery" },
+  { href: "/releases", label: releases.label, description: releases.description, icon: "rocket" },
 ];
 
 type CommandPaletteProps = {

@@ -11,6 +11,7 @@ export {
   blog,
   work,
   gallery,
+  releases,
 } from "./content";
 
 export {
