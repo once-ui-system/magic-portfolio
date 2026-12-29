@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** A walk through the gallery photos in a dark hall, entered from under the grid. Default false. */
+  galleryWalk?: boolean;
 };
 
 /**

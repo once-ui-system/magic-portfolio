@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // A door under the gallery grid that leads into a walk: a dark hall lit by your photos, newest
+  // year first. Needs gallery.viewer. Its text is in gallery.walk (content.tsx). Default: false
+  galleryWalk: false,
 };
 
 export {

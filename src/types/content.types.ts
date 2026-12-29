@@ -430,6 +430,26 @@ export interface Gallery extends BasePageConfig {
   copyrightNotice?: (year: string) => string;
   /** The full-screen photo viewer that opens when a photo is clicked or tapped */
   viewer?: PhotoViewerConfig;
+  /** Text of the gallery walk (`features.galleryWalk`) */
+  walk?: GalleryWalkLabels;
+}
+
+/** Text of the gallery walk. Each one is optional and falls back to the English default. */
+export interface GalleryWalkLabels {
+  /** Title of the way in, under the grid. Default "Walk through them" */
+  enter?: string;
+  /** Line under it. Default: count => `${count} photos` */
+  summary?: (count: number) => string;
+  /** Name of the walk for screen readers. Default "A walk through the gallery" */
+  dialog?: string;
+  /** Default "Scroll, drag or use the arrow keys to walk" */
+  hint?: string;
+  /** The hint on touch screens. Default "Swipe to walk, tap a photo to open it" */
+  touchHint?: string;
+  /** Written at the far end of the hall. Default "That’s all, so far." */
+  end?: string;
+  /** Name of the close button. Default "Leave the gallery walk" */
+  leave?: string;
 }
 
 /**
