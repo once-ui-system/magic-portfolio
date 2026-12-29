@@ -1,6 +1,7 @@
 import {
   Avatar,
   Button,
+  Carousel,
   Column,
   Heading,
   Icon,
@@ -12,7 +13,7 @@ import {
   Schema,
   Row,
 } from "@once-ui-system/core";
-import { baseURL, about, person, social } from "@/resources";
+import { baseURL, about, features, person, social } from "@/resources";
 import { canonicalAlternates } from "@/utils/seo";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
@@ -252,7 +253,21 @@ export default function About() {
                         ),
                       )}
                     </Column>
-                    {experience.images && experience.images.length > 0 && (
+                    {features.experienceCarousel && (experience.images?.length ?? 0) > 1 ? (
+                      // The pause button, hover, focus and reduced motion are Carousel's own
+                      <Column fillWidth paddingTop="m" paddingLeft="40">
+                        <Carousel
+                          aria-label={experience.company}
+                          aspectRatio={`${experience.images?.[0].width} / ${experience.images?.[0].height}`}
+                          sizes="(max-width: 768px) 100vw, 640px"
+                          play={{ auto: true, interval: 4500 }}
+                          items={(experience.images ?? []).map((image) => ({
+                            slide: image.src,
+                            alt: image.alt,
+                          }))}
+                        />
+                      </Column>
+                    ) : experience.images && experience.images.length > 0 ? (
                       <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
                         {experience.images.map((image, index) => (
                           <Row
@@ -272,7 +287,7 @@ export default function About() {
                           </Row>
                         ))}
                       </Row>
-                    )}
+                    ) : null}
                   </Column>
                 ))}
               </Column>
