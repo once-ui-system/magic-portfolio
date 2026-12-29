@@ -1,6 +1,7 @@
 "use client";
 
 import type { PhotoViewerLabels } from "@/types";
+import { smallImageLoader } from "@/utils/smallImageLoader";
 import {
   Button,
   Column,
@@ -215,6 +216,7 @@ function Photo({
         key={attempt}
         src={image.src}
         unoptimized={!optimize}
+        loader={smallImageLoader}
         alt={image.alt}
         fill
         sizes={sizes}
@@ -698,6 +700,7 @@ export function PhotoViewer({
         fill: true,
         sizes: sizesFor(rect, box),
         unoptimized: !optimizeImages,
+        loader: smallImageLoader,
         loading: "eager",
       });
       const preload = new window.Image();

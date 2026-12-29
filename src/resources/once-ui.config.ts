@@ -238,6 +238,10 @@ const features: FeaturesConfig = {
   // Images in posts and projects open in the photo viewer (gallery.viewer in content.tsx), with
   // the other images of the page. false enlarges one image at a time. Default: true
   imageZoom: true,
+  // Makes small WebP copies of the pictures in public/images when the site is built, and serves those
+  // instead of the host's image optimisation, so pictures don't count against its quota. Makes the
+  // build a little longer. Default: false
+  smallImages: false,
   // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
   // a title (gallery.images in content.tsx) show none. Default: true
   galleryCaptions: true,

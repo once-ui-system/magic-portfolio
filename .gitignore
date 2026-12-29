@@ -16,6 +16,9 @@
 # production
 /build
 
+# made by scripts/small-images.mjs
+/public/small/
+
 # misc
 .DS_Store
 *.pem
