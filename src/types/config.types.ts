@@ -211,6 +211,8 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /** The header's light and dark control as a switch instead of an icon button. Default false. */
+  themeSwitch?: boolean;
 };
 
 /**

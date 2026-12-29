@@ -247,6 +247,9 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // Shows the header's theme button as a switch with a sliding knob. Needs display.themeSwitcher.
+  // Default: false
+  themeSwitch: false,
 };
 
 export {
