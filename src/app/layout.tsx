@@ -12,6 +12,7 @@ import { AestheticBackground } from "@/components/aesthetic/AestheticBackground"
 import { AestheticStyles } from "@/components/aesthetic/AestheticStyles";
 import { AestheticSwitcher } from "@/components/aesthetic/AestheticSwitcher";
 import { NavigationProgress } from "@/components/motion";
+import { OfflineReading } from "@/components/OfflineReading";
 import { SiteSchema } from "@/components/seo";
 import {
   aesthetic,
@@ -173,6 +174,8 @@ export default async function RootLayout({
           </Flex>
           <Footer />
           {(features.backToTop ?? true) && <BackToTop />}
+          {/* Also mounted when the feature is off, to clean up after it */}
+          <OfflineReading />
         </Column>
       </Providers>
     </Flex>

@@ -219,6 +219,10 @@ const features: FeaturesConfig = {
   tagFilter: true,
   // Floating button that scrolls back to the top of long pages. Default: true
   backToTop: true,
+  // In the installed app, keeps pages a visitor has opened readable without a connection, and lists
+  // them on /offline. Ordinary browser tabs get no service worker. Switching it off again removes
+  // the worker and its copies from devices that have them. Default: false
+  offlineReading: false,
   // ⌘K / Ctrl+K command palette, with a search button in the header. Default: true
   search: true,
   // Lets visitors install the site as an app: serves /manifest.webmanifest, with icons made from
