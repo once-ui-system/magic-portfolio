@@ -1,4 +1,4 @@
-import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer } from "@/types";
+import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer, License } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -375,6 +375,40 @@ const work: Work = {
   },
 };
 
+// The /license page. Switch it on with routes["/license"] in once-ui.config.ts.
+// This is sample text, not legal advice: write the terms you actually want
+const license: License = {
+  path: "/license",
+  label: "Photo license",
+  title: `Photo license – ${person.name}`,
+  description: `How you can use photos by ${person.name}, and how to ask for a license`,
+  sections: [
+    {
+      title: "Copyright",
+      text: (
+        <>
+          The photos in the gallery are © {person.name}, all rights reserved, unless a caption
+          credits someone else.
+        </>
+      ),
+    },
+    {
+      title: "Sharing a link",
+      text: (
+        <>
+          Linking to a photo or a page here is always fine. Please don't download, edit, republish or
+          use the photos commercially without permission.
+        </>
+      ),
+    },
+  ],
+  request: {
+    title: "Asking for a license",
+    text: <>Send a link to the photo and a line about how you'd like to use it.</>,
+    button: "Email me",
+  },
+};
+
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
@@ -450,4 +484,4 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer };
+export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer, license };
