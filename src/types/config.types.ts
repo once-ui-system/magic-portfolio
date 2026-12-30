@@ -226,6 +226,8 @@ export type FeaturesConfig = {
   readNext?: boolean;
   /** "2 of 5" and the next post on posts that belong to a series in `blog.series`. Default true. */
   readingSeries?: boolean;
+  /** The command palette also searches the body of posts and projects. Needs `search`. Default true. */
+  fullTextSearch?: boolean;
 };
 
 /**

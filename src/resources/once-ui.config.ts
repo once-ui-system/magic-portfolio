@@ -265,6 +265,9 @@ const features: FeaturesConfig = {
   // Posts listed in a series (blog.series in content.tsx) show "2 of 5" and, at the end, the next
   // one. Default: true
   readingSeries: true,
+  // The command palette (features.search) also searches the text of posts and projects, and shows
+  // the matching line. The text is fetched only when the palette is opened. Default: true
+  fullTextSearch: true,
 };
 
 export {
