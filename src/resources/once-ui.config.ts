@@ -248,6 +248,10 @@ const features: FeaturesConfig = {
   // The <Video> component in posts and projects: a silent loop with a pause button, or a player with
   // controls. false leaves it out of the page. Default: true
   video: true,
+  // Makes small WebP copies of the pictures in public/images when the site is built, and serves those
+  // instead of the host's image optimisation, so pictures don't count against its quota. Makes the
+  // build a little longer. Default: false
+  smallImages: false,
   // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
   // a title (gallery.images in content.tsx) show none. Default: true
   galleryCaptions: true,

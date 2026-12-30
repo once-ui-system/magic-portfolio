@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  type AdapterImageProps,
+  AdapterProvider,
   type BorderStyle,
   DataThemeProvider,
   IconProvider,
@@ -17,11 +19,20 @@ import {
   type TransitionStyle,
 } from "@once-ui-system/core";
 import type { ChartMode, ChartVariant } from "@once-ui-system/core/data";
-import { LayoutProvider } from "@once-ui-system/core/next";
+import { LayoutProvider, nextAdapters } from "@once-ui-system/core/next";
 import { useEffect, useState } from "react";
 import { dataStyle, style } from "../resources";
 import { iconLibrary } from "../resources/icons";
+import { smallImageLoader } from "../utils/smallImageLoader";
 import { AestheticProvider } from "./aesthetic/AestheticProvider";
+
+// Core's Next image, with the build-time copies as its source (features.smallImages)
+function SmallImage(props: AdapterImageProps) {
+  return <nextAdapters.Image {...props} {...{ loader: smallImageLoader }} />;
+}
+
+// Anything left out keeps the Next adapters LayoutProvider installed
+const imageAdapters = smallImageLoader ? { Image: SmallImage } : {};
 
 /** Core's own words (aria labels, pickers, pagination) in the site's language.
  *  Each pack loads on its own, so a site carries only the one it uses;
@@ -58,39 +69,41 @@ export function Providers({
 }) {
   return (
     <LayoutProvider>
-      <ThemeProvider
-        brand={style.brand as Schemes}
-        accent={style.accent as Schemes}
-        neutral={style.neutral as NeutralColor}
-        solid={style.solid as SolidType}
-        solidStyle={style.solidStyle as SolidStyle}
-        border={style.border as BorderStyle}
-        surface={style.surface as SurfaceStyle}
-        transition={style.transition as TransitionStyle}
-        scaling={style.scaling as ScalingSize}
-      >
-        <DataThemeProvider
-          variant={dataStyle.variant as ChartVariant}
-          mode={dataStyle.mode as ChartMode}
-          height={`${dataStyle.height}rem`}
-          axis={{
-            stroke: dataStyle.axis.stroke,
-          }}
-          tick={{
-            fill: dataStyle.tick.fill,
-            fontSize: dataStyle.tick.fontSize,
-            line: dataStyle.tick.line,
-          }}
+      <AdapterProvider adapters={imageAdapters}>
+        <ThemeProvider
+          brand={style.brand as Schemes}
+          accent={style.accent as Schemes}
+          neutral={style.neutral as NeutralColor}
+          solid={style.solid as SolidType}
+          solidStyle={style.solidStyle as SolidStyle}
+          border={style.border as BorderStyle}
+          surface={style.surface as SurfaceStyle}
+          transition={style.transition as TransitionStyle}
+          scaling={style.scaling as ScalingSize}
         >
-          <AestheticProvider>
-            <ToastProvider>
-              <IconProvider icons={iconLibrary}>
-                <SiteLabels locale={locale}>{children}</SiteLabels>
-              </IconProvider>
-            </ToastProvider>
-          </AestheticProvider>
-        </DataThemeProvider>
-      </ThemeProvider>
+          <DataThemeProvider
+            variant={dataStyle.variant as ChartVariant}
+            mode={dataStyle.mode as ChartMode}
+            height={`${dataStyle.height}rem`}
+            axis={{
+              stroke: dataStyle.axis.stroke,
+            }}
+            tick={{
+              fill: dataStyle.tick.fill,
+              fontSize: dataStyle.tick.fontSize,
+              line: dataStyle.tick.line,
+            }}
+          >
+            <AestheticProvider>
+              <ToastProvider>
+                <IconProvider icons={iconLibrary}>
+                  <SiteLabels locale={locale}>{children}</SiteLabels>
+                </IconProvider>
+              </ToastProvider>
+            </AestheticProvider>
+          </DataThemeProvider>
+        </ThemeProvider>
+      </AdapterProvider>
     </LayoutProvider>
   );
 }

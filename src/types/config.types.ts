@@ -208,6 +208,8 @@ export type FeaturesConfig = {
   imageZoom?: boolean;
   /** `<Video>` in MDX: a looping clip with a poster and pause button, or one with controls. Default true. */
   video?: boolean;
+  /** Serve copies of public/images made at build time, not the host's image optimiser. Default false. */
+  smallImages?: boolean;
   /** A photo's `title` and `year` over it in the gallery, on hover and keyboard focus. Default true. */
   galleryCaptions?: boolean;
   /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
