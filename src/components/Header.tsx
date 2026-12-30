@@ -5,8 +5,7 @@ import { Fragment, useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, features, person, about, blog, work, gallery } from "@/resources";
-import { routes, display, person, about, blog, work, gallery, now } from "@/resources";
+import { routes, display, features, person, about, blog, work, gallery, now } from "@/resources";
 import type { IconName } from "@/resources/icons";
 import type { SearchEntry } from "@/utils/searchIndex";
 import { CommandPalette } from "./search";

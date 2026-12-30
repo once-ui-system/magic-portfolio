@@ -12,9 +12,8 @@ const to = path.resolve("public/small");
 // The config is TypeScript and this runs in plain Node, so the switch is read from its text
 const config = await readFile("src/resources/once-ui.config.ts", "utf8");
 
-await rm(to, { recursive: true, force: true });
-
 if (/^\s*smallImages:\s*true\b/m.test(config)) {
+  await rm(to, { recursive: true, force: true });
   const { default: sharp } = await import("sharp");
   const files = (await readdir(from, { recursive: true })).filter((file) =>
     /\.(jpe?g|png|webp)$/i.test(file),

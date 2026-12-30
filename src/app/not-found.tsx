@@ -1,9 +1,9 @@
-import { about, blog, features, gallery, home, routes, work } from "@/resources";
+import { about, blog, features, gallery, home, now, routes, work } from "@/resources";
 import { Button, Column, Heading, Row, Text } from "@once-ui-system/core";
 
 // Where a lost visitor can go (features.notFoundLinks): home and every page that is switched on
 function waysOnward() {
-  return [home, about, work, blog, gallery].filter(
+  return [home, about, work, blog, gallery, now].filter(
     (page) => routes[page.path as keyof typeof routes],
   );
 }
