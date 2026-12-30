@@ -1,4 +1,4 @@
-import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer } from "@/types";
+import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer, Now } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -375,6 +375,37 @@ const work: Work = {
   },
 };
 
+// The /now page. Switch it on with routes["/now"] in once-ui.config.ts
+const now: Now = {
+  path: "/now",
+  label: "Now",
+  title: `Now – ${person.name}`,
+  description: `What ${person.name} is focused on at the moment`,
+  updatedAt: "2026-01-15",
+  updatedLabel: "Last updated",
+  intro: <>A snapshot of what has my attention this season.</>,
+  sections: [
+    {
+      title: "Building",
+      items: [
+        {
+          text: "A design system for small teams",
+          href: "/work/building-once-ui-a-customizable-design-system",
+          note: "Writing the documentation",
+        },
+      ],
+    },
+    {
+      title: "Learning",
+      items: [{ text: "Motion design and animation curves" }],
+    },
+    {
+      title: "Reading",
+      items: [{ text: "The Design of Everyday Things by Don Norman" }],
+    },
+  ],
+};
+
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
@@ -450,4 +481,4 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer };
+export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer, now };

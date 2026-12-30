@@ -1,4 +1,4 @@
-import { about, blog, footer, gallery, home, person, routes, social, work } from "@/resources";
+import { about, blog, footer, gallery, home, now, person, routes, social, work } from "@/resources";
 import { cityFromTimeZone } from "@/utils/cityFromTimeZone";
 import { Column, Grid, Icon, IconButton, Row, SmartLink, Text } from "@once-ui-system/core";
 import styles from "./Footer.module.scss";
@@ -9,7 +9,7 @@ type FooterColumn = { title: string; links: { label: string; href: string }[] };
 // The columns footer: Pages (enabled routes) and Connect (social links), each with its title and
 // switch in footer.pages / footer.connect, then any extra columns from content.tsx.
 function linkColumns(): FooterColumn[] {
-  const pages = [home, about, work, blog, gallery]
+  const pages = [home, about, work, blog, gallery, now]
     .filter((page) => routes[page.path as keyof typeof routes])
     .map((page) => ({ label: page.label, href: page.path }));
   const connect = social

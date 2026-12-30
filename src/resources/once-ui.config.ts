@@ -26,6 +26,8 @@ const routes: RoutesConfig = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  // A "now page": what you're focused on at the moment, written in `now` in content.tsx
+  "/now": false,
 };
 
 const display: DisplayConfig = {
