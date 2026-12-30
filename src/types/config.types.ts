@@ -192,6 +192,8 @@ export type FeaturesConfig = {
    * and a "From the project" card back on those posts. Default true.
    */
   relatedWriting?: boolean;
+  /** The awards section on About, from about.awards in content.tsx. Default false. */
+  awards?: boolean;
   /** Previous and next project cards at the end of project pages, in /work order. Default true. */
   projectNavigation?: boolean;
   /**

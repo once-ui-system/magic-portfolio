@@ -168,6 +168,28 @@ const about: About = {
       </>
     ),
   },
+  awards: {
+    display: true, // shown when features.awards is on
+    title: "Awards",
+    items: [
+      {
+        event: "Design Systems Awards",
+        timeframe: "2024",
+        results: ["Best documentation", "Finalist, open source"],
+        description: <>Recognised for a component library built and documented in the open.</>,
+        link: {
+          label: "Read about it",
+          href: "https://once-ui.com",
+        },
+      },
+      {
+        event: "Jakarta Hack Weekend",
+        timeframe: "2021",
+        results: ["1st place"],
+        description: <>A booking tool for community spaces, designed and shipped in two days.</>,
+      },
+    ],
+  },
   work: {
     display: true, // set to false to hide this section
     title: "Work Experience",
