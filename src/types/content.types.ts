@@ -354,6 +354,7 @@ export interface Blog extends BasePageConfig {
   readNext?: {
     /** Heading above them. Default "Read next" */
     title?: string;
+  };
   /** Posts meant to be read in order (`features.readingSeries`) */
   series?: Array<{
     title: string;

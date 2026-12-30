@@ -322,6 +322,7 @@ const blog: Blog = {
   // Heading above the suggested posts at the end of a post (features.readNext)
   readNext: {
     title: "Read next",
+  },
   // Posts meant to be read in order (features.readingSeries). List slugs from first to last
   series: [
     {
