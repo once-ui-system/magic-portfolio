@@ -259,6 +259,16 @@ export type SeoConfig = {
 };
 
 /**
+ * The copy-for-Substack script (`npm run substack`).
+ */
+export type SubstackCopyConfig = {
+  /** Let the script run. Default false */
+  enabled: boolean;
+  /** Your publication's address, used to link its editor */
+  url: string;
+};
+
+/**
  * Top-level config types for once-ui.config.js
  */
 export type OnceUIConfig = {
