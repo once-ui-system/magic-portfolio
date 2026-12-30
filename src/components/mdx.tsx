@@ -29,6 +29,8 @@ import {
 } from "@once-ui-system/core";
 import { CodeBlock } from "@once-ui-system/core/code";
 import { textOf } from "@once-ui-system/core/mdx";
+import { DoublePendulum } from "@/components/figures/DoublePendulum";
+import { Figure } from "@/components/figures/Figure";
 import { ZoomableMedia } from "@/components/gallery/ZoomableMedia";
 import { Video } from "@/components/Video";
 import { features } from "@/resources";
@@ -187,6 +189,9 @@ const components = {
   ul: createList("ul") as any,
   li: createListItem as any,
   hr: createHR as any,
+  // Interactive figures (features.interactiveFigures)
+  Figure: features.interactiveFigures ? Figure : () => null,
+  DoublePendulum: features.interactiveFigures ? DoublePendulum : () => null,
   Heading,
   Text,
   CodeBlock,

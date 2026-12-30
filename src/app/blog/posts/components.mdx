@@ -575,6 +575,16 @@ SmartLink provides an enhanced way to link to internal and external resources. Y
 </Row>
 </Column>
 
+## Interactive figures
+
+A post can carry a small simulation or drawing that readers play with. With `features.interactiveFigures` on, the sample one appears below. Build your own with `Figure` for the frame and the `useCanvas` hook in `src/components/figures`, which keeps a canvas sharp and only animates it while it is on screen.
+
+<DoublePendulum />
+
+```mdx
+<DoublePendulum />
+```
+
 ## Math
 
 Write formulas in LaTeX between double dollar signs. Inline, $$E = mc^2$$ sits in the sentence; on lines of their own, they render as a centered block:
