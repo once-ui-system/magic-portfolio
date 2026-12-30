@@ -259,6 +259,9 @@ const features: FeaturesConfig = {
   // search until that date, then appears by itself: no redeploy needed on a Node or Vercel host.
   // A date without a time goes live at midnight UTC. Default: true
   scheduledPosts: true,
+  // The two posts at the end of a post: same topic (`tag`) first, then closest in date, under
+  // "Read next". false shows the two most recent posts. Default: true
+  readNext: true,
 };
 
 export {

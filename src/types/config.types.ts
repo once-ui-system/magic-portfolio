@@ -222,6 +222,8 @@ export type FeaturesConfig = {
    * pages are regenerated every few minutes so it appears without a redeploy. Default true.
    */
   scheduledPosts?: boolean;
+  /** Pick the posts at the end of a post by shared topic, then closest date. Default true. */
+  readNext?: boolean;
 };
 
 /**

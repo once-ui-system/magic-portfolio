@@ -19,6 +19,7 @@ import { baseURL, blog, features, person, work, routes } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { countWords, getPosts, isScheduled, readingTime, showDrafts } from "@/utils/utils";
 import { getNumberLabels } from "@/utils/numbering";
+import { getReadNext } from "@/utils/readNext";
 import { articleMetadata } from "@/utils/seo";
 import { ArticleSchema } from "@/components/seo";
 import { ViewCount } from "@/components/blog/ViewCount";
@@ -122,6 +123,9 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     (features.relatedWriting ?? true) && routes["/blog"] !== false && routes["/work"] !== false
       ? getProjectsForPost(post.slug)
       : [];
+
+  // Same topic first, then closest date (features.readNext); otherwise the latest posts
+  const readNext = (features.readNext ?? true) ? getReadNext(post.slug) : undefined;
 
   return (
     <Row fillWidth>
@@ -253,9 +257,16 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           <Column fillWidth gap="40" horizontal="center" marginTop="40">
             <Line maxWidth="40" />
             <Text as="h2" id="recent-posts" textVariant="heading-strong-xl" marginBottom="24">
-              Recent posts
+              {readNext ? (blog.readNext?.title ?? "Read next") : "Recent posts"}
             </Text>
-            <Posts exclude={[post.slug]} range={[1, 2]} columns="2" thumbnail direction="column" />
+            <Posts
+              exclude={[post.slug]}
+              slugs={readNext}
+              range={[1, 2]}
+              columns="2"
+              thumbnail
+              direction="column"
+            />
           </Column>
           <ScrollToHash />
           {(features.resumeReading ?? true) && <ResumeReading />}
