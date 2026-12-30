@@ -212,6 +212,8 @@ export type FeaturesConfig = {
   smallImages?: boolean;
   /** A photo's `title` and `year` over it in the gallery, on hover and keyboard focus. Default true. */
   galleryCaptions?: boolean;
+  /** On About, show an experience's images as a self-advancing carousel, not thumbnails. Default false. */
+  experienceCarousel?: boolean;
   /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
   numbering?: boolean;
   /**

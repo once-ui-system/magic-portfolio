@@ -255,6 +255,10 @@ const features: FeaturesConfig = {
   // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
   // a title (gallery.images in content.tsx) show none. Default: true
   galleryCaptions: true,
+  // On About, a work experience with two or more images shows them one at a time and advances on its
+  // own. It holds under the pointer, stops on keyboard focus and does not start with reduced
+  // motion. Default: false
+  experienceCarousel: false,
   // "Nº 07" on posts and projects, on their cards and pages. The oldest is number 1, so a new one
   // never renumbers the rest. Default: false
   numbering: false,
