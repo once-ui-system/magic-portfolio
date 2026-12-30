@@ -192,6 +192,8 @@ export type FeaturesConfig = {
    * and a "From the project" card back on those posts. Default true.
    */
   relatedWriting?: boolean;
+  /** Hand-picked things at the end of blog posts, from `shelf` in content.tsx. Default false. */
+  productShelf?: boolean;
   /** Previous and next project cards at the end of project pages, in /work order. Default true. */
   projectNavigation?: boolean;
   /**

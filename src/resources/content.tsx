@@ -1,4 +1,17 @@
-import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work, Search, Footer } from "@/types";
+import {
+  About,
+  BackToTop,
+  Blog,
+  Gallery,
+  Home,
+  Newsletter,
+  Person,
+  Social,
+  Work,
+  Search,
+  Footer,
+  Shelf,
+} from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -288,6 +301,32 @@ const about: About = {
   },
 };
 
+// Shown at the end of blog posts when features.productShelf is on. Sample items: replace them
+const shelf: Shelf = {
+  title: "Things I use",
+  items: [
+    {
+      name: "Dotted notebook",
+      line: "Where first drafts of most screens happen.",
+      href: "https://example.com/notebook",
+      image: "/images/gallery/horizontal-1.jpg",
+    },
+    {
+      name: "Compact keyboard",
+      line: "Quiet enough to type through a call.",
+      href: "https://example.com/keyboard",
+      image: "/images/gallery/horizontal-2.jpg",
+    },
+    {
+      name: "A book on writing",
+      line: "The one I reread before publishing.",
+      href: "https://example.com/book",
+      image: "/images/gallery/horizontal-3.jpg",
+      posts: ["blog"],
+    },
+  ],
+};
+
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
@@ -450,4 +489,17 @@ const gallery: Gallery = {
   ],
 };
 
-export { person, social, newsletter, backToTop, home, about, blog, work, gallery, search, footer };
+export {
+  person,
+  social,
+  newsletter,
+  backToTop,
+  home,
+  about,
+  blog,
+  work,
+  gallery,
+  search,
+  footer,
+  shelf,
+};

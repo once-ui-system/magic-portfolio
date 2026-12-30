@@ -36,6 +36,7 @@ import { QuoteShare } from "@/components/blog/QuoteShare";
 import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectsForPost } from "@/utils/projects";
 import { LikeButton } from "@/components/blog/LikeButton";
+import { ProductShelf } from "@/components/blog/ProductShelf";
 
 // Every entry with a page: drafts (dev only) and scheduled ones, which stay a 404 until their date.
 const getAllEntries = () =>
@@ -241,6 +242,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           {(features.quoteShare ?? true) && (
             <QuoteShare title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
           )}
+
+          <ProductShelf slug={post.slug} />
 
           {fromProjects.length > 0 && (
             <Column maxWidth="s" gap="8">

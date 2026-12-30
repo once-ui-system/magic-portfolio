@@ -6,6 +6,7 @@ export {
   backToTop,
   search,
   footer,
+  shelf,
   home,
   about,
   blog,
