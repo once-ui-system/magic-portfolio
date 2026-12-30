@@ -7,6 +7,7 @@
     "build": "next build",
     "biome-write": "npx @biomejs/biome format --write .",
     "start": "next start",
+    "indexnow": "node scripts/indexnow.mjs",
     "lint": "next lint"
   },
   "dependencies": {

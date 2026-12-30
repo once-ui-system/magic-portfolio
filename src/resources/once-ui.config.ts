@@ -172,6 +172,10 @@ const socialSharing: SocialSharingConfig = {
 // What the site tells search engines and AI tools. Password-protected and switched-off pages
 // are never included.
 const seo: SeoConfig = {
+  // Tells Bing and other IndexNow search engines about changed pages (Google doesn't take part).
+  // Off while empty. Put any 8 to 128 letters and digits here, e.g. from `openssl rand -hex 16`;
+  // it isn't a secret. .github/workflows/indexnow.yml then sends changes after each live deploy
+  indexNowKey: "",
   // /sitemap-images.xml lists your gallery photos for image search, and robots.txt points to it
   imageSitemap: true,
   // Structured data on /gallery: each photo with its size, your name as creator and credit,
