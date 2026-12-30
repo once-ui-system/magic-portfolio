@@ -200,6 +200,8 @@ const seo: SeoConfig = {
 const features: FeaturesConfig = {
   // Briefly highlight the heading a #link lands on. Default: true
   hashHighlight: true,
+  // Colours the browser's toolbar like the page, and follows the theme switcher. Default: true
+  themeColor: true,
   // Thin progress bar at the top of blog posts and project pages. Default: true
   readingProgress: true,
   // "On this page" list that folds open above posts and projects on phones. Default: true

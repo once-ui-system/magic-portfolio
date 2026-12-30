@@ -7,6 +7,7 @@ import type { Viewport } from "next";
 
 import { BackToTop, Footer, Header, Providers, RouteGuard } from "@/components";
 import { ServerRendered } from "@/components/ServerRendered";
+import { ThemeColor } from "@/components/ThemeColor";
 import { AestheticBackground } from "@/components/aesthetic/AestheticBackground";
 import { AestheticStyles } from "@/components/aesthetic/AestheticStyles";
 import { AestheticSwitcher } from "@/components/aesthetic/AestheticSwitcher";
@@ -160,6 +161,7 @@ export default async function RootLayout({
           horizontal="center"
         >
           <AestheticBackground />
+          {(features.themeColor ?? true) && <ThemeColor />}
           {(features.navigationProgress ?? true) && <NavigationProgress />}
           <Flex fillWidth minHeight="16" s={{ hide: true }} />
           {display.aestheticSwitcher && <AestheticSwitcher />}

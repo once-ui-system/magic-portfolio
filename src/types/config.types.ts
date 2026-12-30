@@ -161,6 +161,8 @@ export type SocialSharingConfig = {
 export type FeaturesConfig = {
   /** Briefly highlight the heading or element a #link lands on. Default true. */
   hashHighlight?: boolean;
+  /** Set the browser's theme-color from the page background of the chosen theme. Default true. */
+  themeColor?: boolean;
   /** Thin progress bar at the top of blog posts and project pages. Default true. */
   readingProgress?: boolean;
   /** "On this page" list that folds open above posts and projects on phones. Default true. */
