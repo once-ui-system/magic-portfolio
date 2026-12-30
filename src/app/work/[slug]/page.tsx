@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { isRouteEnabled } from "@/utils/routes";
 import "katex/dist/katex.min.css";
-import { getPosts } from "@/utils/utils";
+import { getPosts, isScheduled, showDrafts } from "@/utils/utils";
 import { canViewPath } from "@/utils/pageAccessServer";
 import {
   AvatarGroup,
@@ -37,6 +37,11 @@ import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectNeighbours, getRelatedPosts } from "@/utils/projects";
 import { LikeButton } from "@/components/blog/LikeButton";
 
+// Every entry with a page: drafts (dev only) and scheduled ones, which stay a 404 until their date.
+const getAllEntries = () =>
+  getPosts(["src", "app", "work", "projects"], { includeDrafts: true, includeScheduled: true });
+const isHidden = (publishedAt: string) => !showDrafts && isScheduled(publishedAt);
+
 // Only the slugs built below exist: anything else (a draft in production, a
 // mistyped URL) is a real 404 instead of a not-found page served with 200.
 export const dynamicParams = false;
@@ -45,7 +50,7 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
   // A section switched off in `routes` builds no pages; every slug returns 404.
   if (!isRouteEnabled("/work")) return [];
 
-  const posts = getPosts(["src", "app", "work", "projects"], { includeDrafts: true });
+  const posts = getAllEntries();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -61,10 +66,10 @@ export async function generateMetadata({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  const posts = getPosts(["src", "app", "work", "projects"], { includeDrafts: true });
+  const posts = getAllEntries();
   let post = posts.find((post) => post.slug === slugPath);
 
-  if (!post) return {};
+  if (!post || isHidden(post.metadata.publishedAt)) return {};
 
   return articleMetadata({
     title: post.metadata.title,
@@ -90,11 +95,9 @@ export default async function Project({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  let post = getPosts(["src", "app", "work", "projects"], { includeDrafts: true }).find(
-    (post) => post.slug === slugPath,
-  );
+  let post = getAllEntries().find((post) => post.slug === slugPath);
 
-  if (!post || !isRouteEnabled("/work")) {
+  if (!post || isHidden(post.metadata.publishedAt) || !isRouteEnabled("/work")) {
     notFound();
   }
 
@@ -147,6 +150,13 @@ export default async function Project({
           />
           {(features.readingProgress ?? true) && <ReadingProgress />}
           <Column maxWidth="s" gap="16" horizontal="center" align="center">
+            {isScheduled(post.metadata.publishedAt) && (
+              <Tag
+                tone="warning"
+                prefixIcon="eyeOff"
+                label="Scheduled · only visible in development"
+              />
+            )}
             {post.metadata.draft && (
               <Tag tone="warning" prefixIcon="eyeOff" label="Draft · only visible in development" />
             )}

@@ -350,6 +350,26 @@ export interface Blog extends BasePageConfig {
   };
   /** A post's number (`features.numbering`). Default: number => "Nº 07" */
   numberLabel?: (number: number) => string;
+  /** The posts suggested at the end of a post (`features.readNext`) */
+  readNext?: {
+    /** Heading above them. Default "Read next" */
+    title?: string;
+  };
+  /** Posts meant to be read in order (`features.readingSeries`) */
+  series?: Array<{
+    title: string;
+    /** Post slugs (file names without .mdx), first to last. A post belongs to one series */
+    posts: string[];
+  }>;
+  /** Text shown on posts in a series */
+  seriesLabels?: {
+    /** Default: (position, total, title) => `${position} of ${total} in ${title}` */
+    position?: (position: number, total: number, title: string) => string;
+    /** Label of the card for the next post. Default "Next in this series" */
+    next?: string;
+    /** Shown on the last post. Default "That was the last post in this series." */
+    end?: string;
+  };
   /** The line under a post's title, next to its date */
   postMeta?: {
     /** Before the date of the last revision (front matter `updatedAt`). Default "Updated" */
@@ -397,6 +417,30 @@ export interface Work extends BasePageConfig {
     /** Default "Next project" */
     next?: string;
   };
+}
+
+/**
+ * Now page configuration (`/now`, switched on in `routes`).
+ * @description What you're working on at the moment. See https://nownownow.com/about
+ */
+export interface Now extends BasePageConfig {
+  /** When you last rewrote the page, "YYYY-MM-DD". Shown on it and used in the sitemap */
+  updatedAt: string;
+  /** Label before that date. Default "Last updated" */
+  updatedLabel?: string;
+  /** A short paragraph above the sections */
+  intro?: React.ReactNode;
+  /** Groups such as "Building" or "Reading". A section without items isn't shown */
+  sections: Array<{
+    title: string;
+    items: Array<{
+      text: string;
+      /** A page of yours ("/work/...") or a full address */
+      href?: string;
+      /** A second, quieter line */
+      note?: string;
+    }>;
+  }>;
 }
 
 /**

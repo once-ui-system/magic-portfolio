@@ -4,8 +4,10 @@ import {
   about,
   blog,
   display,
+  features,
   gallery,
   home,
+  now,
   person,
   routes,
   search,
@@ -15,6 +17,8 @@ import {
 import type { IconName } from "@/resources/icons";
 import { formatDate } from "@/utils/formatDate";
 import type { SearchEntry } from "@/utils/searchIndex";
+import type { SearchText } from "@/utils/searchText";
+import { searchItems } from "./fullText";
 import {
   Button,
   IconButton,
@@ -26,7 +30,7 @@ import {
   useTheme,
   useToast,
 } from "@once-ui-system/core";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 // Another dialog, or an enlarged image, is open: the palette must not open on top of it.
 const otherOverlayOpen = () =>
@@ -52,6 +56,7 @@ const pages: { href: keyof typeof routes; label: string; description: string; ic
   { href: "/work", label: work.label, description: work.description, icon: "grid" },
   { href: "/blog", label: blog.label, description: blog.description, icon: "book" },
   { href: "/gallery", label: gallery.label, description: gallery.description, icon: "gallery" },
+  { href: "/now", label: now.label, description: now.description, icon: "calendar" },
 ];
 
 type CommandPaletteProps = {
@@ -72,6 +77,24 @@ export function CommandPalette({ entries }: CommandPaletteProps) {
     if (next && otherOverlayOpen()) return;
     setOpen(next);
   };
+
+  // The text of posts and projects (features.fullTextSearch), fetched the first time it's needed.
+  // Until it arrives, or if it fails, the palette searches titles and summaries as usual.
+  const [text, setText] = useState<SearchText>();
+  const wantsText = open && (features.fullTextSearch ?? true) && !text;
+
+  useEffect(() => {
+    if (!wantsText) return;
+    fetch("/api/search")
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then(setText)
+      .catch(() => {});
+  }, [wantsText]);
+
+  const filter = useMemo(
+    () => text && ((list: KbarItem[], query: string) => searchItems(list, query, text)),
+    [text],
+  );
 
   useHotkeys("/", () => requestOpen(true), { enabled: !open });
 
@@ -159,6 +182,7 @@ export function CommandPalette({ entries }: CommandPaletteProps) {
   return (
     <Kbar
       items={items}
+      filter={filter}
       open={open}
       onOpenChange={requestOpen}
       aria-label={labels.search}

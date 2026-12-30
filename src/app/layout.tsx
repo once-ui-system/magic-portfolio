@@ -7,6 +7,7 @@ import type { Viewport } from "next";
 
 import { BackToTop, Footer, Header, Providers, RouteGuard } from "@/components";
 import { ServerRendered } from "@/components/ServerRendered";
+import { ThemeColor } from "@/components/ThemeColor";
 import { AestheticBackground } from "@/components/aesthetic/AestheticBackground";
 import { AestheticStyles } from "@/components/aesthetic/AestheticStyles";
 import { AestheticSwitcher } from "@/components/aesthetic/AestheticSwitcher";
@@ -25,6 +26,7 @@ import {
   style,
   styleOverrides,
 } from "@/resources";
+import { revalidateWhileScheduled } from "@/utils/scheduled";
 import { buildSearchIndex } from "@/utils/searchIndex";
 import { Column, Flex, Meta, ThemeInit } from "@once-ui-system/core";
 
@@ -96,6 +98,10 @@ export async function generateMetadata() {
       path: home.path,
       image: home.image,
     }),
+    // Makes the site installable (features.installable)
+    ...((features.installable ?? true)
+      ? { manifest: "/manifest.webmanifest", icons: { apple: "/icons/192" } }
+      : {}),
     // Optional: verify the site in Google Search Console (see .env.example)
     ...(process.env.GOOGLE_SITE_VERIFICATION
       ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
@@ -117,6 +123,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const initScript = themeInitExtras();
+  await revalidateWhileScheduled();
 
   return (
     <Flex
@@ -154,6 +161,7 @@ export default async function RootLayout({
           horizontal="center"
         >
           <AestheticBackground />
+          {(features.themeColor ?? true) && <ThemeColor />}
           {(features.navigationProgress ?? true) && <NavigationProgress />}
           <Flex fillWidth minHeight="16" s={{ hide: true }} />
           {display.aestheticSwitcher && <AestheticSwitcher />}

@@ -5,10 +5,11 @@ import { Fragment, useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, person, about, blog, work, gallery } from "@/resources";
+import { routes, display, features, person, about, blog, work, gallery, now } from "@/resources";
 import type { IconName } from "@/resources/icons";
 import type { SearchEntry } from "@/utils/searchIndex";
 import { CommandPalette } from "./search";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 import { useChromeVisibility } from "./useChromeVisibility";
 import styles from "./Header.module.scss";
@@ -53,6 +54,7 @@ const navItems: { href: keyof typeof routes; icon: IconName; label: string }[] =
   { href: "/work", icon: "grid", label: work.label },
   { href: "/blog", icon: "book", label: blog.label },
   { href: "/gallery", icon: "gallery", label: gallery.label },
+  { href: "/now", icon: "calendar", label: now.label },
 ];
 
 type HeaderProps = {
@@ -154,7 +156,7 @@ export const Header = ({ searchEntries }: HeaderProps) => {
               {display.themeSwitcher && (
                 <>
                   <Line background="neutral-alpha-medium" vert maxHeight="24" />
-                  <ThemeToggle />
+                  {features.themeSwitch ? <ThemeSwitch /> : <ThemeToggle />}
                 </>
               )}
             </Row>
