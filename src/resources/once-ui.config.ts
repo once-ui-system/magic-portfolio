@@ -26,6 +26,8 @@ const routes: RoutesConfig = {
   "/work": true,
   "/blog": true,
   "/gallery": true,
+  // A "now page": what you're focused on at the moment, written in `now` in content.tsx
+  "/now": false,
 };
 
 const display: DisplayConfig = {
@@ -246,6 +248,10 @@ const features: FeaturesConfig = {
   // The <Video> component in posts and projects: a silent loop with a pause button, or a player with
   // controls. false leaves it out of the page. Default: true
   video: true,
+  // Makes small WebP copies of the pictures in public/images when the site is built, and serves those
+  // instead of the host's image optimisation, so pictures don't count against its quota. Makes the
+  // build a little longer. Default: false
+  smallImages: false,
   // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
   // a title (gallery.images in content.tsx) show none. Default: true
   galleryCaptions: true,
@@ -268,6 +274,12 @@ const features: FeaturesConfig = {
   // The command palette (features.search) also searches the text of posts and projects, and shows
   // the matching line. The text is fetched only when the palette is opened. Default: true
   fullTextSearch: true,
+  // Shows the header's theme button as a switch with a sliding knob. Needs display.themeSwitcher.
+  // Default: false
+  themeSwitch: false,
+  // Buttons on the 404 page to home and your enabled pages, so a lost visitor has somewhere to go.
+  // Default: false
+  notFoundLinks: false,
 };
 
 export {

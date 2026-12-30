@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "export": "next export",
+    "prebuild": "node scripts/small-images.mjs",
     "build": "next build",
     "biome-write": "npx @biomejs/biome format --write .",
     "start": "next start",
@@ -29,6 +30,7 @@
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "sass": "^1.86.3",
+    "sharp": "^0.35.6",
     "transliteration": "^2.3.5"
   },
   "devDependencies": {

@@ -208,6 +208,8 @@ export type FeaturesConfig = {
   imageZoom?: boolean;
   /** `<Video>` in MDX: a looping clip with a poster and pause button, or one with controls. Default true. */
   video?: boolean;
+  /** Serve copies of public/images made at build time, not the host's image optimiser. Default false. */
+  smallImages?: boolean;
   /** A photo's `title` and `year` over it in the gallery, on hover and keyboard focus. Default true. */
   galleryCaptions?: boolean;
   /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
@@ -228,6 +230,10 @@ export type FeaturesConfig = {
   readingSeries?: boolean;
   /** The command palette also searches the body of posts and projects. Needs `search`. Default true. */
   fullTextSearch?: boolean;
+  /** The header's light and dark control as a switch instead of an icon button. Default false. */
+  themeSwitch?: boolean;
+  /** Buttons on the 404 page leading to home and the enabled pages. Default false. */
+  notFoundLinks?: boolean;
 };
 
 /**

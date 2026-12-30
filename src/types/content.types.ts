@@ -420,6 +420,30 @@ export interface Work extends BasePageConfig {
 }
 
 /**
+ * Now page configuration (`/now`, switched on in `routes`).
+ * @description What you're working on at the moment. See https://nownownow.com/about
+ */
+export interface Now extends BasePageConfig {
+  /** When you last rewrote the page, "YYYY-MM-DD". Shown on it and used in the sitemap */
+  updatedAt: string;
+  /** Label before that date. Default "Last updated" */
+  updatedLabel?: string;
+  /** A short paragraph above the sections */
+  intro?: React.ReactNode;
+  /** Groups such as "Building" or "Reading". A section without items isn't shown */
+  sections: Array<{
+    title: string;
+    items: Array<{
+      text: string;
+      /** A page of yours ("/work/...") or a full address */
+      href?: string;
+      /** A second, quieter line */
+      note?: string;
+    }>;
+  }>;
+}
+
+/**
  * Gallery page configuration.
  * @description Configuration for the Gallery page, including metadata, navigation label, and image list.
  */
