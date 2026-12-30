@@ -1,6 +1,7 @@
 import { baseURL, blog, person, protectedRoutes } from "@/resources";
 import { isProtectedPath } from "@/utils/protectedPath";
 import { isRouteEnabled } from "@/utils/routes";
+import { revalidateWhileScheduled } from "@/utils/scheduled";
 import { getPosts } from "@/utils/utils";
 import { NextResponse } from "next/server";
 
@@ -12,6 +13,8 @@ export async function GET() {
   if (!isRouteEnabled("/blog") || isProtectedPath(blog.path, protectedRoutes)) {
     return new NextResponse("Not found", { status: 404 });
   }
+
+  await revalidateWhileScheduled();
 
   // Password-protected posts stay out: their titles and summaries are part of what is locked.
   const posts = getPosts(["src", "app", "blog", "posts"]).filter(

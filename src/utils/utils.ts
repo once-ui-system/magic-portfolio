@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { features } from "@/resources/once-ui.config";
 
 type Team = {
   name: string;
@@ -111,16 +112,30 @@ function getMDXData(dir: string) {
 export const showDrafts = process.env.NODE_ENV === "development";
 
 /**
- * Posts or projects in a folder. Drafts are left out, so lists, the sitemap and
- * the RSS feed never show them. Pages pass `includeDrafts` to open a draft by
- * its URL, which only works in `next dev`.
+ * Whether a `publishedAt` still lies in the future (`features.scheduledPosts`). A date without a
+ * time means midnight UTC; add a time and offset ("2026-05-01T09:00:00+02:00") to be exact.
  */
-export function getPosts(customPath = ["", "", "", ""], { includeDrafts = false } = {}) {
-  // Posts are read at build time. The ignore comment keeps Next from tracing
-  // the whole project (images and video included) into every server function.
+export function isScheduled(publishedAt: string) {
+  return (features.scheduledPosts ?? true) && new Date(publishedAt).getTime() > Date.now();
+}
+
+/**
+ * Posts or projects in a folder. Drafts and scheduled entries are left out, so lists, the sitemap
+ * and the RSS feed never show them. Pages pass `includeDrafts` to open one by its URL, which only
+ * works in `next dev`, and `includeScheduled` to build a page ahead of its date.
+ */
+export function getPosts(
+  customPath = ["", "", "", ""],
+  { includeDrafts = false, includeScheduled = false } = {},
+) {
+  // Posts are read at build time, and again while one is scheduled. The ignore comment keeps Next
+  // from tracing the whole project (images and video included) into every server function.
   const postsDir = path.join(/* turbopackIgnore: true */ process.cwd(), ...customPath);
+  const preview = includeDrafts && showDrafts;
   return getMDXData(postsDir).filter(
-    (post) => !post.metadata.draft || (includeDrafts && showDrafts),
+    (post) =>
+      (!post.metadata.draft || preview) &&
+      (includeScheduled || preview || !isScheduled(post.metadata.publishedAt)),
   );
 }
 

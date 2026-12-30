@@ -161,6 +161,8 @@ export type SocialSharingConfig = {
 export type FeaturesConfig = {
   /** Briefly highlight the heading or element a #link lands on. Default true. */
   hashHighlight?: boolean;
+  /** Set the browser's theme-color from the page background of the chosen theme. Default true. */
+  themeColor?: boolean;
   /** Thin progress bar at the top of blog posts and project pages. Default true. */
   readingProgress?: boolean;
   /** "On this page" list that folds open above posts and projects on phones. Default true. */
@@ -177,6 +179,8 @@ export type FeaturesConfig = {
   backToTop?: boolean;
   /** ⌘K / Ctrl+K palette: pages, posts, projects, actions and social links. Default true. */
   search?: boolean;
+  /** Serve a web app manifest and icons, so browsers can install the site as an app. Default true. */
+  installable?: boolean;
   /** Thin bar at the top of the window while a page loads. Default true. */
   navigationProgress?: boolean;
   /** Short fade of the page content after each navigation. Default true. */
@@ -202,6 +206,8 @@ export type FeaturesConfig = {
   likes?: boolean;
   /** Images in posts and projects open in the photo viewer, with the other images of the page. Default true. */
   imageZoom?: boolean;
+  /** `<Video>` in MDX: a looping clip with a poster and pause button, or one with controls. Default true. */
+  video?: boolean;
   /** A photo's `title` and `year` over it in the gallery, on hover and keyboard focus. Default true. */
   galleryCaptions?: boolean;
   /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
@@ -211,6 +217,17 @@ export type FeaturesConfig = {
    * and turns into them on scroll, in place of the carousel. Default true.
    */
   projectStory?: boolean;
+  /**
+   * Keep posts and projects with a future `publishedAt` hidden until that date. While one is waiting,
+   * pages are regenerated every few minutes so it appears without a redeploy. Default true.
+   */
+  scheduledPosts?: boolean;
+  /** Pick the posts at the end of a post by shared topic, then closest date. Default true. */
+  readNext?: boolean;
+  /** "2 of 5" and the next post on posts that belong to a series in `blog.series`. Default true. */
+  readingSeries?: boolean;
+  /** The command palette also searches the body of posts and projects. Needs `search`. Default true. */
+  fullTextSearch?: boolean;
 };
 
 /**

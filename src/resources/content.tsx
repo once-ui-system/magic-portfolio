@@ -319,6 +319,22 @@ const blog: Blog = {
     label: "Filter posts by topic",
     results: (count, tag) => `${count} ${count === 1 ? "post" : "posts"} about ${tag}`,
   },
+  // Heading above the suggested posts at the end of a post (features.readNext)
+  readNext: {
+    title: "Read next",
+  },
+  // Posts meant to be read in order (features.readingSeries). List slugs from first to last
+  series: [
+    {
+      title: "Getting started",
+      posts: ["quick-start", "content", "pages", "styling", "seo"],
+    },
+  ],
+  seriesLabels: {
+    position: (position, total, title) => `${position} of ${total} in ${title}`,
+    next: "Next in this series",
+    end: "That was the last post in this series.",
+  },
   // The line under a post's title, next to its date
   postMeta: {
     updated: "Updated",

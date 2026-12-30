@@ -200,6 +200,8 @@ const seo: SeoConfig = {
 const features: FeaturesConfig = {
   // Briefly highlight the heading a #link lands on. Default: true
   hashHighlight: true,
+  // Colours the browser's toolbar like the page, and follows the theme switcher. Default: true
+  themeColor: true,
   // Thin progress bar at the top of blog posts and project pages. Default: true
   readingProgress: true,
   // "On this page" list that folds open above posts and projects on phones. Default: true
@@ -217,6 +219,9 @@ const features: FeaturesConfig = {
   backToTop: true,
   // ⌘K / Ctrl+K command palette, with a search button in the header. Default: true
   search: true,
+  // Lets visitors install the site as an app: serves /manifest.webmanifest, with icons made from
+  // person.avatar at build time (a JPG or PNG; square works best). Default: true
+  installable: true,
   // Thin bar at the top of the window while a page loads. It holds still with reduced motion.
   // Default: true
   navigationProgress: true,
@@ -238,6 +243,9 @@ const features: FeaturesConfig = {
   // Images in posts and projects open in the photo viewer (gallery.viewer in content.tsx), with
   // the other images of the page. false enlarges one image at a time. Default: true
   imageZoom: true,
+  // The <Video> component in posts and projects: a silent loop with a pause button, or a player with
+  // controls. false leaves it out of the page. Default: true
+  video: true,
   // A photo's title and year over it in the gallery, on hover and keyboard focus. Photos without
   // a title (gallery.images in content.tsx) show none. Default: true
   galleryCaptions: true,
@@ -247,6 +255,19 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // A post or project dated in the future (`publishedAt`) stays out of lists, RSS, the sitemap and
+  // search until that date, then appears by itself: no redeploy needed on a Node or Vercel host.
+  // A date without a time goes live at midnight UTC. Default: true
+  scheduledPosts: true,
+  // The two posts at the end of a post: same topic (`tag`) first, then closest in date, under
+  // "Read next". false shows the two most recent posts. Default: true
+  readNext: true,
+  // Posts listed in a series (blog.series in content.tsx) show "2 of 5" and, at the end, the next
+  // one. Default: true
+  readingSeries: true,
+  // The command palette (features.search) also searches the text of posts and projects, and shows
+  // the matching line. The text is fetched only when the palette is opened. Default: true
+  fullTextSearch: true,
 };
 
 export {
