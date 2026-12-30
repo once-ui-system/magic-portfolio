@@ -206,6 +206,8 @@ export type FeaturesConfig = {
   likes?: boolean;
   /** Images in posts and projects open in the photo viewer, with the other images of the page. Default true. */
   imageZoom?: boolean;
+  /** `<Video>` in MDX: a looping clip with a poster and pause button, or one with controls. Default true. */
+  video?: boolean;
   /** A photo's `title` and `year` over it in the gallery, on hover and keyboard focus. Default true. */
   galleryCaptions?: boolean;
   /** "Nº 07" on posts and projects, counted from the oldest. Default false. */
