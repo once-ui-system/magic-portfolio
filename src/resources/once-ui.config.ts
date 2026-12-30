@@ -247,6 +247,10 @@ const features: FeaturesConfig = {
   // On the work page, the cover of a project with three `story` panels in its front matter splits
   // and turns into them on scroll. Projects without a story keep the carousel. Default: true
   projectStory: true,
+  // A post or project dated in the future (`publishedAt`) stays out of lists, RSS, the sitemap and
+  // search until that date, then appears by itself: no redeploy needed on a Node or Vercel host.
+  // A date without a time goes live at midnight UTC. Default: true
+  scheduledPosts: true,
 };
 
 export {

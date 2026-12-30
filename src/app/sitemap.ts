@@ -1,6 +1,7 @@
 import { baseURL, protectedRoutes, routes as routesConfig } from "@/resources";
 import { isProtectedPath } from "@/utils/protectedPath";
 import { isRouteEnabled } from "@/utils/routes";
+import { revalidateWhileScheduled } from "@/utils/scheduled";
 import { getPosts } from "@/utils/utils";
 import type { MetadataRoute } from "next";
 
@@ -15,6 +16,7 @@ const newest = (dates: string[]) =>
     : undefined;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await revalidateWhileScheduled();
   // Posts and projects of a switched-off section return 404, so they stay out.
   // Password-protected pages stay out too: crawlers can't read them, and their URLs name them.
   const isPublic = (path: string) => !isProtectedPath(path, protectedRoutes);
