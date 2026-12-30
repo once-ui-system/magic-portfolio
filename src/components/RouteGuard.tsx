@@ -3,6 +3,7 @@
 import NotFound from "@/app/not-found";
 import { protectedRoutes, routes } from "@/resources";
 import { isProtectedPath } from "@/utils/protectedPath";
+import { isCheckedOnServer } from "@/utils/routes";
 import { Button, Column, Heading, Input, Row, Spinner } from "@once-ui-system/core";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -39,7 +40,8 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   // Both are known from the path alone, so public pages render their content
   // on the server (crawlers and first paint see it); only a protected page
   // waits for the access check.
-  const routeEnabled = isRouteEnabled(pathname);
+  // A page that checks `routes` itself has already sent a real 404 by now, so its answer stands.
+  const routeEnabled = isCheckedOnServer(pathname) || isRouteEnabled(pathname);
   const isPasswordRequired =
     pathname === LOCKED_PATH || (pathname !== null && isProtectedPath(pathname, protectedRoutes));
   const [password, setPassword] = useState("");
