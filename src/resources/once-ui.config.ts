@@ -268,6 +268,9 @@ const features: FeaturesConfig = {
   // The command palette (features.search) also searches the text of posts and projects, and shows
   // the matching line. The text is fetched only when the palette is opened. Default: true
   fullTextSearch: true,
+  // Shows the header's theme button as a switch with a sliding knob. Needs display.themeSwitcher.
+  // Default: false
+  themeSwitch: false,
 };
 
 export {

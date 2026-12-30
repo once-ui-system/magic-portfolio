@@ -228,6 +228,8 @@ export type FeaturesConfig = {
   readingSeries?: boolean;
   /** The command palette also searches the body of posts and projects. Needs `search`. Default true. */
   fullTextSearch?: boolean;
+  /** The header's light and dark control as a switch instead of an icon button. Default false. */
+  themeSwitch?: boolean;
 };
 
 /**
