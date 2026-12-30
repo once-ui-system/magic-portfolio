@@ -2,6 +2,7 @@
 
 import {
   about,
+  ask,
   blog,
   display,
   features,
@@ -55,6 +56,7 @@ const pages: { href: keyof typeof routes; label: string; description: string; ic
   { href: "/work", label: work.label, description: work.description, icon: "grid" },
   { href: "/blog", label: blog.label, description: blog.description, icon: "book" },
   { href: "/gallery", label: gallery.label, description: gallery.description, icon: "gallery" },
+  { href: "/ask", label: ask.label, description: ask.description, icon: "sparkle" },
 ];
 
 type CommandPaletteProps = {
