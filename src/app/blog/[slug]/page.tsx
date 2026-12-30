@@ -27,6 +27,7 @@ import { canViewPath } from "@/utils/pageAccessServer";
 import { Metadata } from "next";
 import React from "react";
 import { Posts } from "@/components/blog/Posts";
+import { SeriesNav } from "@/components/blog/SeriesNav";
 import { ShareSection } from "@/components/blog/ShareSection";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { MobileToc } from "@/components/blog/MobileToc";
@@ -233,6 +234,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           </Column>
 
           <LikeButton slug={post.slug} fillWidth />
+
+          <SeriesNav slug={post.slug} />
 
           <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
           {(features.quoteShare ?? true) && (

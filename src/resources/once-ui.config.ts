@@ -262,6 +262,9 @@ const features: FeaturesConfig = {
   // The two posts at the end of a post: same topic (`tag`) first, then closest in date, under
   // "Read next". false shows the two most recent posts. Default: true
   readNext: true,
+  // Posts listed in a series (blog.series in content.tsx) show "2 of 5" and, at the end, the next
+  // one. Default: true
+  readingSeries: true,
 };
 
 export {

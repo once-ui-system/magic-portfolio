@@ -354,6 +354,20 @@ export interface Blog extends BasePageConfig {
   readNext?: {
     /** Heading above them. Default "Read next" */
     title?: string;
+  /** Posts meant to be read in order (`features.readingSeries`) */
+  series?: Array<{
+    title: string;
+    /** Post slugs (file names without .mdx), first to last. A post belongs to one series */
+    posts: string[];
+  }>;
+  /** Text shown on posts in a series */
+  seriesLabels?: {
+    /** Default: (position, total, title) => `${position} of ${total} in ${title}` */
+    position?: (position: number, total: number, title: string) => string;
+    /** Label of the card for the next post. Default "Next in this series" */
+    next?: string;
+    /** Shown on the last post. Default "That was the last post in this series." */
+    end?: string;
   };
   /** The line under a post's title, next to its date */
   postMeta?: {

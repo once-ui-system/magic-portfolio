@@ -224,6 +224,8 @@ export type FeaturesConfig = {
   scheduledPosts?: boolean;
   /** Pick the posts at the end of a post by shared topic, then closest date. Default true. */
   readNext?: boolean;
+  /** "2 of 5" and the next post on posts that belong to a series in `blog.series`. Default true. */
+  readingSeries?: boolean;
 };
 
 /**
