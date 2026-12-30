@@ -273,6 +273,9 @@ const features: FeaturesConfig = {
   // Shows the header's theme button as a switch with a sliding knob. Needs display.themeSwitcher.
   // Default: false
   themeSwitch: false,
+  // Buttons on the 404 page to home and your enabled pages, so a lost visitor has somewhere to go.
+  // Default: false
+  notFoundLinks: false,
 };
 
 export {

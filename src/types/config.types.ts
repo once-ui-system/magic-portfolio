@@ -230,6 +230,8 @@ export type FeaturesConfig = {
   fullTextSearch?: boolean;
   /** The header's light and dark control as a switch instead of an icon button. Default false. */
   themeSwitch?: boolean;
+  /** Buttons on the 404 page leading to home and the enabled pages. Default false. */
+  notFoundLinks?: boolean;
 };
 
 /**
