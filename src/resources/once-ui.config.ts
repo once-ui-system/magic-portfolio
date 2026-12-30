@@ -1,5 +1,6 @@
 import {
   Aesthetic,
+  CrossPostConfig,
   DataStyleConfig,
   DisplayConfig,
   FeaturesConfig,
@@ -135,6 +136,13 @@ const newsletterForm: NewsletterFormConfig = {
       angle: 90,
     },
   },
+};
+
+// `npm run crosspost -- <post>` writes a long excerpt of a post for LinkedIn, Medium and DEV, each
+// pointing back to your site. Nothing is sent anywhere. scripts/crosspost.mjs reads this block.
+// Off by default
+const crossPost: CrossPostConfig = {
+  enabled: false,
 };
 
 // default schema data — pulls from content.tsx so there's one source of truth
@@ -287,4 +295,5 @@ export {
   dataStyle,
   seo,
   features,
+  crossPost,
 };
