@@ -36,6 +36,7 @@ import { QuoteShare } from "@/components/blog/QuoteShare";
 import { ProjectLinkCard } from "@/components/work/ProjectLinkCard";
 import { getProjectCover, getProjectsForPost } from "@/utils/projects";
 import { LikeButton } from "@/components/blog/LikeButton";
+import { PostSignoff } from "@/components/blog/PostSignoff";
 
 // Every entry with a page: drafts (dev only) and scheduled ones, which stay a 404 until their date.
 const getAllEntries = () =>
@@ -232,6 +233,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           <Column as="article" maxWidth="s" data-post-body>
             <CustomMDX source={post.content} />
           </Column>
+
+          {features.postSignoff && <PostSignoff name={person.name} number={number} />}
 
           <LikeButton slug={post.slug} fillWidth />
 

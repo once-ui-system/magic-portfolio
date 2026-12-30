@@ -232,6 +232,9 @@ const features: FeaturesConfig = {
   routeTransition: true,
   // "5 min read" next to the date on blog posts. Default: true
   readingTime: true,
+  // A small rule with your name, and the post's number when `numbering` is on, where a blog post
+  // ends. Default: false
+  postSignoff: false,
   // "Related writing" on project pages and "From the project" on the posts they list. Default: true
   relatedWriting: true,
   // Previous / next project at the end of each project page. Default: true
